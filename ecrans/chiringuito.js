@@ -7,15 +7,15 @@
 // (jeux.js, phrasesChiringuito) ; les pièges sont fabriqués tout seuls (article, ser / estar, petit mot, personne du verbe, genre).
 // Rien ici ne touche à la révision des mots.
 
-import { esc, ICONES } from "../ui.js?v=91";
-import { EXERCICES } from "../exercices.js?v=91";
-import { conjuguer, TEMPS } from "../controles.js?v=91";
-import { tousLesVerbes } from "../verbes.js?v=91";
-import { etatJeux, garderJeux } from "../progression.js?v=91";
-import { dire, taire } from "../voix.js?v=91";
-import { chispa } from "../mascotte.js?v=91";
-import * as J from "../jeux.js?v=91";
-import { rosette } from "./jeux.js?v=91";
+import { esc, ICONES } from "../ui.js?v=92";
+import { EXERCICES } from "../exercices.js?v=92";
+import { conjuguer, TEMPS } from "../controles.js?v=92";
+import { tousLesVerbes } from "../verbes.js?v=92";
+import { etatJeux, garderJeux } from "../progression.js?v=92";
+import { dire, taire } from "../voix.js?v=92";
+import { chispa } from "../mascotte.js?v=92";
+import * as J from "../jeux.js?v=92";
+import { rosette } from "./jeux.js?v=92";
 
 const $ = (s, r = document) => r.querySelector(s);
 const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;

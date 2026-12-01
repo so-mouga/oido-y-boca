@@ -8,8 +8,8 @@
 // Une phrase : { fr, es: [réponses acceptées], expl } ; pour le présent, { fr, v, p, es } et l'explication
 // se construit toute seule à partir du verbe (v) et de la personne (p : 0 = yo … 5 = ellos).
 
-import { md } from "./ui.js?v=91";
-import { VERBES } from "./regles.js?v=91";
+import { md } from "./ui.js?v=92";
+import { VERBES } from "./regles.js?v=92";
 
 export const PERSONNES = ["yo", "tú", "él, ella", "nosotros", "vosotros", "ellos, ellas"];
 const PRONOMS = ["me", "te", "se", "nos", "os", "se"]; // les verbes en -se
@@ -43,6 +43,10 @@ const IRREGULIERS = {
   saber: ["sé", "sabes", "sabe", "sabemos", "sabéis", "saben"],
   // Ajouté pour l'unité 19 (24 nov.) : le e devient í, avec un accent (se fríe).
   "freír": ["frío", "fríes", "fríe", "freímos", "freís", "fríen"],
+  // Ajoutés le 1er déc. : l'appli calculait « supono », « siguo », « consiguo ».
+  suponer: ["supongo", "supones", "supone", "suponemos", "suponéis", "suponen"],
+  seguir: ["sigo", "sigues", "sigue", "seguimos", "seguís", "siguen"],
+  conseguir: ["consigo", "consigues", "consigue", "conseguimos", "conseguís", "consiguen"],
 };
 
 // ── Les temps du passé (unités 9 à 15) ──
@@ -106,6 +110,9 @@ const IRR_PS = {
   saber: ["supe", "supiste", "supo", "supimos", "supisteis", "supieron"],
   conducir: ["conduje", "condujiste", "condujo", "condujimos", "condujisteis", "condujeron"],
   "freír": ["freí", "freíste", "frió", "freímos", "freísteis", "frieron"],
+  suponer: ["supuse", "supusiste", "supuso", "supusimos", "supusisteis", "supusieron"], // comme poner (1er déc.)
+  seguir: ["seguí", "seguiste", "siguió", "seguimos", "seguisteis", "siguieron"], // e → i avec él et ellos (1er déc.)
+  conseguir: ["conseguí", "conseguiste", "consiguió", "conseguimos", "conseguisteis", "consiguieron"],
 };
 const LECON_IRR_PS = { ser: "U13-L1", ir: "U13-L1", tener: "U13-L2", estar: "U13-L2", hacer: "U13-L3", poder: "U13-L3",
   poner: "U13-L3", venir: "U13-L4", decir: "U13-L4", querer: "U13-L4", dar: "U13-L5" };

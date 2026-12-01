@@ -157,7 +157,11 @@ const ATTENDU = [
   ["querer", "ie", {
     fut: ["querré", "querrás", "querrá", "querremos", "querréis", "querrán"],
     cond: ["querría", "querrías", "querría", "querríamos", "querríais", "querrían"] }],
-  ["suponer", null, { fut: ["supondré", "supondrás", "supondrá", "supondremos", "supondréis", "supondrán"] }],
+  ["suponer", null, { fut: ["supondré", "supondrás", "supondrá", "supondremos", "supondréis", "supondrán"],
+    ps: ["supuse", "supusiste", "supuso", "supusimos", "supusisteis", "supusieron"] }],
+  ["seguir", null, { ps: ["seguí", "seguiste", "siguió", "seguimos", "seguisteis", "siguieron"] }], // 1er déc.
+  ["conseguir", null, { ps: ["conseguí", "conseguiste", "consiguió", "conseguimos", "conseguisteis", "consiguieron"],
+    fut: ["conseguiré", "conseguirás", "conseguirá", "conseguiremos", "conseguiréis", "conseguirán"] }],
   ["saber", null, { fut: ["sabré", "sabrás", "sabrá", "sabremos", "sabréis", "sabrán"] }],
   // freír (U19-L4) : présent dans test-irreguliers.mjs ; ici les autres temps.
   ["freír", null, {

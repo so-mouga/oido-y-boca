@@ -4,11 +4,11 @@
 // Rien ici ne touche l'écran ni la mémoire : ecrans/pratique.js note, outils/test-oreille.mjs vérifie.
 // note : 3 = Oui, 2 = Avec peine, 1 = Non (comme les autres cartes). Avec un indice, Avec peine au mieux.
 
-import { corriger, mots } from "./corriger.js?v=91";
-import { indexDe, PETITS_MOTS } from "./toucher.js?v=91";
-import { motsAMoi, memeMot } from "./dico.js?v=91";
-import { apprisEnAvance } from "./progression.js?v=91";
-import { estConnu } from "./connus.js?v=91";
+import { corriger, mots } from "./corriger.js?v=92";
+import { indexDe, PETITS_MOTS } from "./toucher.js?v=92";
+import { motsAMoi, memeMot } from "./dico.js?v=92";
+import { apprisEnAvance } from "./progression.js?v=92";
+import { estConnu } from "./connus.js?v=92";
 
 // Les petits mots qu'on n'entend presque pas (« Petit mot oublié : a »).
 export const PETITS = new Set(("a al de del en el la lo los las le les un una unos unas y e o u me te se nos os mi tu su mis tus sus "

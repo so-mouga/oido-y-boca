@@ -8,7 +8,7 @@
 // Les unités 1 à 3 sont écrites à la main. Les autres leçons sont découpées dans la grammaire du livre
 // (PROGRAMME.md, aux « ; »), en attendant d'être écrites quand on y arrive (Q18-10).
 
-import { PARTIES } from "./livre.js?v=91";
+import { PARTIES } from "./livre.js?v=92";
 
 // Les verbes : la ligne du Dico, de la carte du verbe, de la leçon et de l'explication de conjugaison (Q18-6, Q18-11).
 // Le tiret insécable (‑) garde « ‑imos » en un seul morceau en fin de ligne.
@@ -48,6 +48,9 @@ export const CE_QUI_CHANGE = {
   conocer: "Seul *yo* est irrégulier : **conozco**. Le reste suit la règle des -er.",
   saber: "Seul *yo* est irrégulier : **sé**. Le reste suit la règle des -er.",
   "freír": "Le e devient í, avec un accent (*frío, fríes, fríe*), sauf avec nosotros et vosotros (*freímos, freís*).",
+  suponer: "Comme *poner* : **supongo** avec *yo*. Le reste suit la règle des -er.",
+  seguir: "Le e devient i (*sigues, sigue, siguen*), sauf avec nosotros et vosotros ; avec *yo* : **sigo** (sans u).",
+  conseguir: "Comme *seguir* : le e devient i (*consigues*), et avec *yo* : **consigo** (sans u).",
 };
 
 const SER = ["soy", "eres", "es", "somos", "sois", "son"];

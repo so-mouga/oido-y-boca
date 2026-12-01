@@ -33,6 +33,9 @@ const ATTENDU = {
   caerse: ["me caigo", "te caes", "se cae", "nos caemos", "os caéis", "se caen"],
   conocerse: ["me conozco", "te conoces", "se conoce", "nos conocemos", "os conocéis", "se conocen"],
   "freír": ["frío", "fríes", "fríe", "freímos", "freís", "fríen"], // U19-L4 (24 nov.)
+  suponer: ["supongo", "supones", "supone", "suponemos", "suponéis", "suponen"], // 1er déc.
+  seguir: ["sigo", "sigues", "sigue", "seguimos", "seguís", "siguen"],
+  conseguir: ["consigo", "consigues", "consigue", "conseguimos", "conseguís", "consiguen"],
 };
 
 // controles.js importe ui.js (pour l'affichage) : on le charge sans cet import.

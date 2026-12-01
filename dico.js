@@ -2,10 +2,10 @@
 // Ici : les sortes de mots, la recherche, et ce que l'appli sait de chaque verbe.
 // Les écrans sont dans ecrans/dico.js.
 
-import { irregulierConnu, conjuguer } from "./controles.js?v=91";
-import { mesMots, apprisEnAvance } from "./progression.js?v=91";
-import { LECONS } from "./position.js?v=91";
-import { VERBES, CE_QUI_CHANGE, lignesDe, PAS_SUR_LA_CARTE } from "./regles.js?v=91";
+import { irregulierConnu, conjuguer } from "./controles.js?v=92";
+import { mesMots, apprisEnAvance } from "./progression.js?v=92";
+import { LECONS } from "./position.js?v=92";
+import { VERBES, CE_QUI_CHANGE, lignesDe, PAS_SUR_LA_CARTE } from "./regles.js?v=92";
 
 // Les sortes du sommaire, et les catégories du Sheet qui vont dedans.
 // « Mes mots » : les mots que j'ajoute moi-même, gardés sur le téléphone (pas dans le Sheet).
@@ -115,6 +115,7 @@ const LECON_IRREGULIER = {
   // Ajoutés le 23 nov. (unités 9 à 15) : la leçon où arrive la carte du verbe.
   saber: "U1-L5", enviar: "U9-L2", ver: "U9-L3", recoger: "U10-L1", crecer: "U10-L6", conducir: "U13-L2", caer: "U13-L3", conocer: "U6-L5",
   "freír": "U19-L4",
+  conseguir: "U16-L5", seguir: "U18-L2", suponer: "U20-L1", // 1er déc.
 };
 
 // Ce qui est irrégulier, dit précisément : CE_QUI_CHANGE (regles.js).

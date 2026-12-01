@@ -9,9 +9,9 @@
 // La mémoire de chaque carte est dans progression.js (etat.mots), sous la clé du mot pour la carte 1, « id#3 », « id#4 »
 // pour les phrases et « id#o » pour la carte 5. Chaque carte a son propre rythme ; une seule carte par mot et par jour.
 
-import { conjuguer, ORDRE_TEMPS } from "./controles.js?v=91";
-import { verbeDe } from "./dico.js?v=91";
-import { INTERVALLES, apprisEnAvance } from "./progression.js?v=91";
+import { conjuguer, ORDRE_TEMPS } from "./controles.js?v=92";
+import { verbeDe } from "./dico.js?v=92";
+import { INTERVALLES, apprisEnAvance } from "./progression.js?v=92";
 
 // Le jour d'où compte la carte 1 d'un mot jamais revu : le jour de sa leçon, de son apprentissage en avance, ou de son ajout (mes mots).
 export const departDe = ctx => m => m.moi ? m.le : apprisEnAvance(m.id) || ctx.pos.dateFaite[m.lecon];
@@ -40,7 +40,8 @@ function formesDe(m) {
       else formes.add(f.replace(/ó(n)$/, "o$1").replace(/é(s)$/, "e$1") + "es");
     }
   }
-  const vb = verbeDe(m);
+  // Une expression qui commence par un verbe (« tener hambre », « estar de acuerdo ») se conjugue aussi : « Tengo hambre ».
+  const vb = verbeDe(m) || (/^\p{L}+[aeií]r(se)?(\s|$)/u.test(brut.trim()) ? verbeDe({ ...m, categorie: "verbe" }) : null);
   if (vb) {
     const reste = brut.replace(/…/g, " ").trim().split(/\s+/).slice(1).join(" ").toLowerCase();
     // L'infinitif avec un pronom collé : « preocuparme », « felicitarlos », « respetarte ».
