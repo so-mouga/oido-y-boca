@@ -1065,7 +1065,7 @@ mark .tx-mot.touche { box-shadow: none; }
 .deux-fois { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 11px 14px; font-size: 15px; font-weight: 500; }
 .x2 { flex: none; font-size: 12.5px; font-weight: 600; line-height: 1.6; background: var(--marine); color: var(--sun-ground); border-radius: 999px; padding: 1px 9px; }
 .suite-auto { display: flex; flex-direction: column; gap: 6px; min-height: 22px; margin-bottom: -8px; }
-.suite-auto .txt { font-size: 13px; color: var(--muted); text-align: center; }
+.suite-auto .txt { font-size: 14px; color: var(--marine-soft); text-align: center; }
 .piste-auto { height: 5px; border-radius: 999px; background: var(--hair); overflow: hidden; }
 .piste-auto i { display: block; height: 100%; background: var(--marine-soft); border-radius: 999px; transform-origin: left; }
 

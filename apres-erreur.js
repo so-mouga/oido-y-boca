@@ -6,7 +6,7 @@
 //   le compte : on lit, puis « Suivant » comme avant. Avec le mouvement réduit, un texte « Suite dans 8 s » à la place de la barre.
 // Les écrans (pratique, Mes mots en cours, verbes) donnent le texte à dire, la zone du compte et l'action « Suivant ».
 
-import { dire } from "./voix.js?v=88";
+import { dire } from "./voix.js?v=89";
 
 export const SAIS_PAS_APRES = 5000;
 export const PAR_MOT = 500;
@@ -114,7 +114,7 @@ export function apresErreur({ textes, bouton, zone, suivre }) {
   const estimee = dureeEstimee(textes);
   const debut = performance.now();
   bouton?.classList.add("on"); bouton?.setAttribute("aria-pressed", "true");
-  const parle = dire(textes, { fin: () => demarrer(performance.now() - debut) });
+  const parle = dire(textes, { fin: () => demarrer(Math.max(performance.now() - debut, estimee)) }); // jamais moins que la durée estimée (voix en panne ou coupée)
   if (!parle) return demarrer(estimee);
   // Certaines voix Android n'annoncent jamais la fin : au pire, on démarre avec la durée estimée.
   c.garde = setTimeout(() => demarrer(estimee), estimee * 3 + 4000);
