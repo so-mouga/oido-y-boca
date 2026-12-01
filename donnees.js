@@ -70,9 +70,11 @@ function phrasesDesLignes(lignes) {
   }).filter(Boolean));
 }
 
+// Chantier 29 : « exemple (aide) », le seul mot nouveau de l'exemple, écrit par le prof (« pequeña = petite (U4-L1) ») : exAide.
+// Facultative : une vieille copie hors ligne sans elle donne "" (pas d'aide).
 export function versMots(lignes) {
   const phrases = phrasesDesLignes(lignes);
-  return versObjets(lignes, { es: "espagnol", fr: "français", ex: "exemple", lecon: "leçon", categorie: "catégorie", role: "rôle" })
+  return versObjets(lignes, { es: "espagnol", fr: "français", ex: "exemple", exAide: "exemple (aide)", lecon: "leçon", categorie: "catégorie", role: "rôle" })
     .map((m, i) => ({ ...m, phrases: phrases[i], role: m.role.toLowerCase() }))
     .filter(m => m.es && m.fr && m.lecon)
     .map(m => ({ ...m, id: `${m.lecon}|${m.es}` }));

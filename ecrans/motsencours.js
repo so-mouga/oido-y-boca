@@ -3,16 +3,17 @@
 // Le but : retrouver le mot soi-même (du français à l'espagnol, à l'oreille, dans ses phrases), plus un peu de conjugaison
 // pour un verbe. Sans chrono. La séance ne touche pas « Tes mots à revoir » (Q77).
 
-import { esc, md, ICONES } from "../ui.js?v=90";
-import { PERSONNES, formesSurlignees, TEMPS } from "../controles.js?v=90";
-import { tempsVu } from "../verbes.js?v=90";
-import { motsEnCours, motsDeLaSeance, resoudre, tirerSeance, corrigerMot, bilanParMot, sensJuste, mettreMotEnCours, sortirDesCours } from "../motsencours.js?v=90";
-import { verbesEnCours, seriesJustes, noterSerieVerbes, difficile, garderAstuce, cocher } from "../progression.js?v=90";
-import { motsAMoi } from "../dico.js?v=90";
-import { ligneDe } from "../astuces.js?v=90";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=90";
-import { vibrer, son } from "../retours.js?v=90";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=90";
+import { esc, md, ICONES } from "../ui.js?v=91";
+import { PERSONNES, formesSurlignees, TEMPS } from "../controles.js?v=91";
+import { tempsVu } from "../verbes.js?v=91";
+import { motsEnCours, motsDeLaSeance, resoudre, tirerSeance, corrigerMot, bilanParMot, sensJuste, mettreMotEnCours, sortirDesCours } from "../motsencours.js?v=91";
+import { verbesEnCours, seriesJustes, noterSerieVerbes, difficile, garderAstuce, cocher } from "../progression.js?v=91";
+import { motsAMoi } from "../dico.js?v=91";
+import { ligneDe } from "../astuces.js?v=91";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=91";
+import { vibrer, son } from "../retours.js?v=91";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=91";
+import { pastilleAide } from "./pratique.js?v=91";
 
 let s = null; // la séance en cours
 
@@ -56,7 +57,7 @@ function tete(ctx, q) {
         <div class="mc-ecoute">${ecouter(q.dire, "grand")}</div>`;
     case "trou":
       return `${sorte("Mes mots · le mot qui manque")}<p class="consigne">Écris le mot qui manque.</p>
-        <p class="enonce" lang="es">${trouee(q, fini ? q.es[0] : null)}</p><p class="sens">(${esc(q.aide)})</p>`;
+        <p class="enonce" lang="es">${trouee(q, fini ? q.es[0] : null)}</p><p class="sens">(${esc(q.aide)})</p>${pastilleAide(q.motNouveau)}`;
     case "phrase":
       return `${sorte("Mes mots · traduis la phrase")}<p class="consigne">Écris toute la phrase en espagnol.</p>
         <p class="enonce">${esc(q.fr)}</p>${q.aide ? `<p class="sens">${esc(q.aide)}</p>` : ""}`;

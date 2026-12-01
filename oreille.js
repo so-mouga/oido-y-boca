@@ -4,7 +4,11 @@
 // Rien ici ne touche l'écran ni la mémoire : ecrans/pratique.js note, outils/test-oreille.mjs vérifie.
 // note : 3 = Oui, 2 = Avec peine, 1 = Non (comme les autres cartes). Avec un indice, Avec peine au mieux.
 
-import { corriger, mots } from "./corriger.js?v=90";
+import { corriger, mots } from "./corriger.js?v=91";
+import { indexDe, PETITS_MOTS } from "./toucher.js?v=91";
+import { motsAMoi, memeMot } from "./dico.js?v=91";
+import { apprisEnAvance } from "./progression.js?v=91";
+import { estConnu } from "./connus.js?v=91";
 
 // Les petits mots qu'on n'entend presque pas (« Petit mot oublié : a »).
 export const PETITS = new Set(("a al de del en el la lo los las le les un una unos unas y e o u me te se nos os mi tu su mis tus sus "
@@ -69,3 +73,55 @@ function motsSansAccent(tape, phrase) {
 
 // L'indice de la carte 5 (Q24-16), une étape par appui : le nombre de mots, le mot de la carte en français, les premières lettres.
 export const nbMots = phrase => mots(phrase, true).length;
+
+// ——— Chantier 29 : l'aide du mot nouveau de l'exemple (colonne « exemple (aide) », écrite par le prof) ———
+// Format : « mot = sens (leçon) », « pequeña = petite (U4-L1) ». La leçon est celle où j'apprends vraiment le mot
+// (pas forcément celle de sa carte). Elle ne s'affiche pas. Un seul mot nouveau par exemple, donc une seule aide.
+// Renvoie { es, fr, lecon } ou null (rien d'écrit).
+export function lireAide(texte) {
+  let t = (texte || "").trim();
+  if (!t) return null;
+  let lecon = "";
+  const l = t.match(/\s*\(((?:U\d+|Noël)-L\d+)\)\s*$/);
+  if (l) { lecon = l[1]; t = t.slice(0, l.index).trim(); }
+  const i = t.indexOf("=");
+  if (i < 0) return { es: "", fr: t, lecon };
+  return { es: t.slice(0, i).trim(), fr: t.slice(i + 1).trim(), lecon };
+}
+
+// Les cartes que l'aide désigne, retrouvées comme la bulle (toucher.js) : la forme exacte (« pequeña » → pequeño / pequeña),
+// un verbe conjugué (« aprendo » → aprender), et, pour un groupe que l'index n'a pas (« me gusta »), chacun de ses mots.
+// Sans les cartes trouvées par un seul mot d'une expression (« partiel »).
+export function cartesDeLAide(ctx, es) {
+  const index = indexDe(ctx);
+  const cle = (es || "").toLocaleLowerCase("es").replace(/[¿?¡!.,…«»"]/g, "").replace(/^(el|la|los|las|un|una|unos|unas)\s+/, "").replace(/\s+/g, " ").trim();
+  if (!cle) return [];
+  const de = k => (index.get(k) || []).flatMap(e => e.sorte === "carte" && !e.partiel ? [e.m] : e.sorte === "verbe" ? [e.x.carte] : []);
+  let cartes = de(cle);
+  if (!cartes.length && cle.includes(" ")) cartes = cle.split(" ").filter(w => w.length >= 3 && !PETITS_MOTS[w]).flatMap(de);
+  return [...new Set(cartes.filter(Boolean))];
+}
+
+// L'aide se cache toute seule (Kevin, 1er déc.) quand : la leçon de l'aide est faite ; ou j'ai appris le mot en avance
+// (« L'apprendre maintenant », ou « M'entraîner sur ce mot » qui le fait aussi) ; ou le mot est dans Mes mots.
+// Sinon elle reste. Pas de bouton « je connais ».
+// Et aussi quand le mot est dans « mes mots connus » (connus.js) : tous ses mots, sauf les tout petits (« cerca de » : cerca).
+export function aideCachee(ctx, aide) {
+  if (aide.lecon && ctx.pos.faites.has(aide.lecon)) return true;
+  if (!aide.es) return false;
+  const pleins = mots(aide.es, false).filter(w => !PETITS.has(w));
+  if (pleins.length && pleins.every(estConnu)) return true;
+  const cartes = cartesDeLAide(ctx, aide.es);
+  if (cartes.some(c => c.moi || (!c.moi && apprisEnAvance(c.id)))) return true;
+  const miens = motsAMoi();
+  return [aide.es, ...cartes.map(c => c.es)].some(es => miens.some(m => memeMot(m.es, es)));
+}
+
+// L'aide à montrer pour l'exemple du mot m, ou null (pas d'aide, ou cachée). carte : la carte du livre qu'on peut
+// « apprendre maintenant » en touchant le mot (pas vue), pour la phrase d'après la réponse.
+export function aideOreille(ctx, m) {
+  const aide = lireAide(m?.exAide);
+  if (!aide || aideCachee(ctx, aide)) return null;
+  const carte = cartesDeLAide(ctx, aide.es).find(c => !c.moi && !ctx.pos.faites.has(c.lecon) && !apprisEnAvance(c.id)) || null;
+  return { ...aide, carte };
+}

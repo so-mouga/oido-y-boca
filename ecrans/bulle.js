@@ -9,12 +9,12 @@
 // - rien de trouvé → « Ajouter à Mes mots » (l'espagnol déjà écrit, le français à écrire soi-même).
 // Toucher un mot ne change rien à la révision : seul le bouton agit. On reste sur l'écran.
 
-import { esc, ICONES, id } from "../ui.js?v=90";
-import { sens, statut, personneEtTemps, lireExtras } from "../toucher.js?v=90";
-import { noterMot, apprendreEnAvance, apprisEnAvance, mettreEnCours, verbeEnCours, ajouterMonMot } from "../progression.js?v=90";
-import { motEnCours, mettreMotEnCours } from "../motsencours.js?v=90";
-import { motVu, memeMot, motsAMoi } from "../dico.js?v=90";
-import { vibrer } from "../retours.js?v=90";
+import { esc, ICONES, id } from "../ui.js?v=91";
+import { sens, statut, personneEtTemps, lireExtras } from "../toucher.js?v=91";
+import { noterMot, apprendreEnAvance, apprisEnAvance, mettreEnCours, verbeEnCours, ajouterMonMot } from "../progression.js?v=91";
+import { motEnCours, mettreMotEnCours } from "../motsencours.js?v=91";
+import { motVu, memeMot, motsAMoi } from "../dico.js?v=91";
+import { vibrer } from "../retours.js?v=91";
 
 let ouvert = null;            // { mot, ph, bulle }
 const revusIci = new Set();   // les cartes mises « à revoir demain » depuis l'ouverture de l'appli
@@ -80,30 +80,32 @@ function contenu(ctx, mot, ph) {
 
 const fait = texte => `<p class="bm-fait" role="status">${texte}</p>`;
 // Les boutons pour garder le mot. prefill : null quand le mot est connu, sinon le français à proposer (« Ajouter à Mes mots »).
-// D'abord « M'entraîner sur ce mot » (Mes mots en cours, Q19-3), puis, dessous, ce qu'il y avait avant :
-// « Je l'avais oublié · à revoir demain » ou « L'apprendre maintenant ».
+// Chaque bouton dit, en petit, ce qui va se passer (1er déc., maquette .impeccable/mocks/bulle-boutons.html) :
+// - un mot pas encore appris (plus loin dans le livre) : un seul bouton, « L'apprendre maintenant » ; s'il ne rentre pas
+//   ensuite, l'appli le met toute seule dans Mes mots en cours (3 « Non ») ;
+// - un mot déjà appris : d'abord « Je l'avais oublié » (le cas courant), puis « Il ne rentre pas : m'entraîner ».
+const DEMAIN = "Tu le revois demain dans tes cartes.";
+const CHAQUE_JOUR = "Chaque jour dans Mes mots en cours, jusqu'à ce que tu le saches.";
+const btn = (cls, attr, titre, petit) => `<button class="bm-garder${cls}" ${attr}>${titre}<small>${petit}</small></button>`;
 function bouton(ctx, s, t, prefill) {
   const v = s.verbes.find(x => !x.x.gustar);
   // Un verbe des exercices sans carte (« buscar ») : seulement « M'entraîner sur ce mot ».
   if (v && !v.x.carte && !s.carte) {
     return verbeEnCours(v.x.v)
       ? fait(`<b lang="es">${esc(v.x.v)}</b> est dans tes mots en cours.`)
-      : `<button class="bm-garder" data-tx-verbe="${esc(v.x.v)}">M'entraîner sur ce mot</button>`;
+      : btn("", `data-tx-verbe="${esc(v.x.v)}"`, "M'entraîner sur ce mot", CHAQUE_JOUR);
   }
   const m = (s.carte && !s.carte.verbe ? s.carte.m : null) || v?.x.carte || s.carte?.m;
   if (m) {
-    const cours = motEnCours(ctx, m)
-      ? fait(`<b lang="es">${esc(m.es)}</b> est dans tes mots en cours.`)
-      : `<button class="bm-garder" data-tx-cours="${esc(m.id)}">M'entraîner sur ce mot</button>`;
+    const enCours = motEnCours(ctx, m) ? fait(`<b lang="es">${esc(m.es)}</b> est dans tes mots en cours.`) : "";
     const st = statut(ctx, m);
-    let second;
     // Appris en avance (et sa leçon pas encore faite) : rien de plus à faire, il est déjà dans la révision.
-    if (!m.moi && !ctx.pos.faites.has(m.lecon) && apprisEnAvance(m.id) && !revusIci.has(m.id)) second = fait("Appris en avance : il est dans « Tes cartes à revoir ».");
-    else if (st.cas === "loin") second = `<button class="bm-garder bm-second" data-tx-apprendre="${esc(m.id)}">L'apprendre maintenant</button>`;
-    else second = revusIci.has(m.id)
+    if (!m.moi && !ctx.pos.faites.has(m.lecon) && apprisEnAvance(m.id) && !revusIci.has(m.id)) return enCours + fait("Appris en avance : il est dans « Tes cartes à revoir ».");
+    if (st.cas === "loin") return enCours + btn("", `data-tx-apprendre="${esc(m.id)}"`, "L'apprendre maintenant", DEMAIN);
+    const revoir = revusIci.has(m.id)
       ? fait("Revient demain dans « Tes cartes à revoir ».")
-      : `<button class="bm-garder bm-second" data-tx-revoir="${esc(m.id)}">${st.cas === "moi" ? "À revoir demain" : "Je l'avais oublié · à revoir demain"}</button>`;
-    return cours + second;
+      : btn("", `data-tx-revoir="${esc(m.id)}"`, st.cas === "moi" ? "À revoir demain" : "Je l'avais oublié", DEMAIN);
+    return revoir + (enCours || btn(" bm-second", `data-tx-cours="${esc(m.id)}"`, "Il ne rentre pas : m'entraîner", CHAQUE_JOUR));
   }
   if (prefill === null) return "";
   return `<button class="bm-garder" data-tx-ajouter="${esc(prefill)}">Ajouter à Mes mots</button>`;

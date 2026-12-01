@@ -7,31 +7,31 @@
 // Sert aussi à la partie écrite d'un contrôle blanc (#/controle/U1/ecrit) : sans indice,
 // avec l'explication de la règle après chaque réponse, et un bilan par thème à la fin.
 
-import { esc, md, id, ICONES } from "../ui.js?v=90";
-import { lecon as trouver } from "../position.js?v=90";
-import { EXERCICES } from "../exercices.js?v=90";
-import { corriger } from "../corriger.js?v=90";
-import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon } from "../progression.js?v=90";
-import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=90";
-import { jugerMot, jugerOreille, reponsesMot } from "../oreille.js?v=90";
-import { dire } from "../voix.js?v=90";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=90";
-import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=90";
+import { esc, md, id, ICONES } from "../ui.js?v=91";
+import { lecon as trouver } from "../position.js?v=91";
+import { EXERCICES } from "../exercices.js?v=91";
+import { corriger } from "../corriger.js?v=91";
+import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon } from "../progression.js?v=91";
+import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=91";
+import { jugerMot, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=91";
+import { dire } from "../voix.js?v=91";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=91";
+import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=91";
 // Le micro « On me comprend ? » répond plus tard : l'écran se redessine par cet événement (écouté dans app.js).
 const redessiner = () => window.dispatchEvent(new Event("oyb-redessiner"));
-import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=90";
-import { RESERVE } from "../erreurs-phrases.js?v=90";
-import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=90";
-import { BONUS } from "../bonus.js?v=90";
-import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=90";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=90";
-import { entrerSiBloque } from "../motsencours.js?v=90";
-import { phraseTouchable, marquesDe } from "../toucher.js?v=90";
-import { vibrer, son } from "../retours.js?v=90";
+import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=91";
+import { RESERVE } from "../erreurs-phrases.js?v=91";
+import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=91";
+import { BONUS } from "../bonus.js?v=91";
+import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=91";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=91";
+import { entrerSiBloque } from "../motsencours.js?v=91";
+import { phraseTouchable, marquesDe } from "../toucher.js?v=91";
+import { vibrer, son } from "../retours.js?v=91";
 import {
   enregistrementPossible, demarrerEnregistrement, arreterEnregistrement,
   effacerEnregistrement, aUnEnregistrement,
-} from "../enregistrement.js?v=90";
+} from "../enregistrement.js?v=91";
 
 const mouvementReduit = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -647,12 +647,25 @@ const resteEcoutes = () => {
   return `${Array.from({ length: REECOUTES }, (_, k) => `<i class="${k < n ? "" : "vide"}"></i>`).join("")}<span>${n ? `${n} réécoute${n > 1 ? "s" : ""}` : "Plus de réécoute : écris ce que tu as retenu"}</span>`;
 };
 const PICTO_LENT = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h15a3 3 0 0 0 3-3v-1M5 16c0-4 3-7 7-7s6 3 6 7"/><circle cx="20" cy="10" r="1.6"/></svg>`;
+// Chantier 29 : l'aide du mot nouveau de l'exemple (« pequeña = petite »), sans sa leçon. Pendant la question, avant d'écrire ;
+// après la réponse, avec le geste pour le connaître (le toucher, « L'apprendre maintenant ») si sa carte est plus loin dans le livre.
+// Aussi dans Mes mots en cours (la phrase à trou). aide : aideOreille (oreille.js), null quand elle est cachée.
+export function pastilleAide(aide, apres = false) {
+  if (!aide) return "";
+  const mot = aide.es ? `<b lang="es">${esc(aide.es)}</b> = ${esc(aide.fr)}` : esc(aide.fr);
+  const geste = apres && aide.carte ? `<em>Touche-le dans la phrase pour l'apprendre maintenant.</em>` : "";
+  return `<p class="aide-o"><small>${apres ? "Le mot nouveau" : "Un mot nouveau dans la phrase"}</small><span>${mot}</span>${geste}</p>`;
+}
+
 function vueOreille(it, enTete) {
   const tete = sorte(`${it.repasse ? "On la revoit" : "Tes cartes à revoir"} · carte 5 · à l'oreille`);
+  // Calculée une fois par passage : apprendre le mot dans la bulle après la réponse ne la fait pas sauter de l'écran,
+  // mais la carte revue en fin de paquet (une copie) ne l'a plus.
+  if (it.aidePour !== !!it.repasse) { it.aide = aideOreille(ctxVue, it.mot); it.aidePour = !!it.repasse; }
   if (s.phase === "question") {
     const fini = (s.ecoutes || 0) >= REECOUTES ? " disabled" : "";
     return `<div class="defile">${enTete}${tete}
-        <p class="sous">Écoute la phrase, puis écris-la en entier.</p>
+        <p class="sous">Écoute la phrase, puis écris-la en entier.</p>${pastilleAide(it.aide)}
         <div class="oreilles">
           <button type="button" data-p="reecoute" aria-label="Réécouter la phrase"${fini}>${ICONES.lecture}<span>Réécouter</span></button>
           <button type="button" class="lent" data-p="reecoute" data-lent aria-label="Réécouter la phrase lentement"${fini}>${PICTO_LENT}<span>Lente</span></button>
@@ -683,6 +696,7 @@ function vueOreille(it, enTete) {
     </div>
     ${rappels ? `<p class="rappel-o">${rappels}</p>` : ""}
     <p class="sous">Le mot de la carte : <span lang="es">${esc(it.mot.es)}</span> · ${esc(it.mot.fr)}</p>
+    ${pastilleAide(it.aide, true)}
     <div class="reec">
       <button type="button" data-dire="${esc(it.phrase)}" aria-pressed="false">${ICONES.lecture}Réécouter</button>
       <button type="button" data-dire="${esc(it.phrase)}" data-lent aria-pressed="false">${PICTO_LENT}Lente</button>

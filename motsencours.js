@@ -11,12 +11,13 @@
 // en tout sur ses cartes) ; entrer ne change plus les cartes ; une séance = 3 questions par mot (10 au plus), sans « choisir
 // le sens » ni tableau à dire. La séance ne touche pas « Tes mots à revoir » (Q77).
 
-import { corriger } from "./corriger.js?v=90";
-import { trouDe, phrasesDe } from "./cartes.js?v=90";
-import { verbeDe, sorteDe, motVu, motsAMoi, normaliser } from "./dico.js?v=90";
-import { trouverVerbe, phrasesDe as phrasesDuVerbe, sensDe, tempsVus } from "./verbes.js?v=90";
-import { conjuguer } from "./controles.js?v=90";
-import { verbesEnCours, derniereSerie, mettreEnCours, retirerDesCours, apprendreEnAvance, fichesCartes, difficile, marquerEntre, marquerSorti } from "./progression.js?v=90";
+import { corriger } from "./corriger.js?v=91";
+import { aideOreille } from "./oreille.js?v=91";
+import { trouDe, phrasesDe } from "./cartes.js?v=91";
+import { verbeDe, sorteDe, motVu, motsAMoi, normaliser } from "./dico.js?v=91";
+import { trouverVerbe, phrasesDe as phrasesDuVerbe, sensDe, tempsVus } from "./verbes.js?v=91";
+import { conjuguer } from "./controles.js?v=91";
+import { verbesEnCours, derniereSerie, mettreEnCours, retirerDesCours, apprendreEnAvance, fichesCartes, difficile, marquerEntre, marquerSorti } from "./progression.js?v=91";
 
 export const MOTS_PAR_SEANCE = 5;
 export const QUESTIONS = 10; // au plus
@@ -135,7 +136,7 @@ function questionsDuMot(ctx, item, h, tour) {
   if (item.x) return [fres, ...conjugaison(ctx, item, h)].slice(0, PAR_MOT);
   const ecoute = ellipse ? null : { type: "ecoute", cle, dire, es, nom };
   const t = m && !m.moi ? trouDe(m) : null;
-  const trou = t ? (() => { const [avant, apres] = t.phrase.split("___"); return { type: "trou", cle, avant, apres, es: [t.reponse], aide: sansParentheses(item.fr) }; })() : null;
+  const trou = t ? (() => { const [avant, apres] = t.phrase.split("___"); return { type: "trou", cle, avant, apres, es: [t.reponse], aide: sansParentheses(item.fr), motNouveau: (a => a && { es: a.es, fr: a.fr })(aideOreille(ctx, m)) }; })() : null;
   const ph = m && !m.moi ? phrasesDe(m).map((p, i) => ({ type: "phrase", cle, fr: p.fr, es: p.es, aide: p.aide || "", n: i + 3 })) : [];
   const deuxieme = trou || ecoute;
   const autres = [deuxieme === trou ? ecoute : null, ...ph].filter(Boolean);
