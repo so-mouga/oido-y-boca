@@ -11,11 +11,11 @@
 // ni le texte entre parenthèses (« (estar, yo) » : c'est la consigne). Rien de trouvé : « Pas dans ton livre ».
 // L'affichage de la bulle est dans ecrans/bulle.js. Vérifié par outils/test-toucher.mjs.
 
-import { esc } from "./ui.js?v=95";
-import { conjuguer, ORDRE_TEMPS, TEMPS, PERSONNES } from "./controles.js?v=95";
-import { verbeDe, motsAMoi, motVu, normaliser } from "./dico.js?v=95";
-import { verbesConnus } from "./verbes.js?v=95";
-import { GLOSE, NOMS } from "./lectures.js?v=95";
+import { esc } from "./ui.js?v=96";
+import { conjuguer, ORDRE_TEMPS, TEMPS, PERSONNES } from "./controles.js?v=96";
+import { verbeDe, motsAMoi, motVu, normaliser } from "./dico.js?v=96";
+import { verbesConnus } from "./verbes.js?v=96";
+import { GLOSE, NOMS } from "./lectures.js?v=96";
 
 // Les petits mots que le Sheet n'a pas (ou pas seuls) : pronoms, articles, prépositions, nombres, jours…
 // GLOSE (les lectures) d'abord, puis ceux-ci. Un mot du Sheet passe toujours avant.
@@ -58,7 +58,7 @@ export const PETITS_MOTS = {
 
 const min = s => (s || "").toLocaleLowerCase("es");
 // Le gérondif (« trabajando », « haciendo », « leyendo ») et les impératifs irréguliers avec tú (U8).
-const GERONDIFS = { dormir: "durmiendo", pedir: "pidiendo", servir: "sirviendo", vestir: "vistiendo", decir: "diciendo", venir: "viniendo", poder: "pudiendo", preferir: "prefiriendo", ir: "yendo", leer: "leyendo", traer: "trayendo", oír: "oyendo" };
+const GERONDIFS = { "reír": "riendo", "sonreír": "sonriendo", morir: "muriendo", dormir: "durmiendo", pedir: "pidiendo", servir: "sirviendo", vestir: "vistiendo", decir: "diciendo", venir: "viniendo", poder: "pudiendo", preferir: "prefiriendo", ir: "yendo", leer: "leyendo", traer: "trayendo", oír: "oyendo" };
 const gerondif = inf => GERONDIFS[inf] || (inf.endsWith("ar") ? inf.slice(0, -2) + "ando" : /[aeo]$/.test(inf.slice(0, -2)) ? inf.slice(0, -2) + "yendo" : inf.slice(0, -2) + "iendo");
 const IMPERATIFS = { haz: "hacer", pon: "poner", ten: "tener", sal: "salir", ven: "venir", di: "decir", ve: "ir", "sé": "ser" };
 // Un pronom collé à la fin (« verme », « buscarla », « lávate », « cógela ») : on le retire pour retrouver le verbe.
@@ -76,12 +76,15 @@ function ajouter(index, cle, entree) {
   const l = index.get(cle) || index.set(cle, []).get(cle);
   if (!l.some(e => e.sorte === entree.sorte && (e.m === entree.m && e.x === entree.x) && e.p === entree.p && e.t === entree.t)) l.push(entree);
 }
-const pluriels = w => /[aeiouáéó]$/.test(w) ? [w + "s"] : w.endsWith("z") ? [w.slice(0, -1) + "ces"] : [w + "es"];
+// « habitación » → habitaciones, « autobús » → autobuses : l'accent de la dernière syllabe tombe au pluriel (chantier 31).
+const pluriels = w => /[aeiouáéó]$/.test(w) ? [w + "s"] : w.endsWith("z") ? [w.slice(0, -1) + "ces"]
+  : /[áéíóú][ns]$/.test(w) ? [w.slice(0, -2) + sansAccent(w.at(-2)) + w.at(-1) + "es"] : [w + "es"];
 const singuliers = w => [w.endsWith("es") && w.slice(0, -2), w.endsWith("s") && w.slice(0, -1), w.endsWith("ces") && w.slice(0, -3) + "z"].filter(Boolean);
 
 function construire(ctx) {
   const index = new Map();
-  const mots = [...ctx.mots, ...motsAMoi()];
+  // Chantier 31 : les mots « Hors du livre » se touchent comme ceux du livre (une carte, avec « L'apprendre maintenant »).
+  const mots = [...ctx.mots, ...(ctx.hors || []), ...motsAMoi()];
   // Les verbes : toutes leurs formes, à tous les temps que l'appli connaît.
   for (const x of verbesConnus(ctx)) {
     ajouter(index, x.v, { sorte: "verbe", x, p: -1 });
@@ -102,7 +105,7 @@ function construire(ctx) {
     if (x) ajouter(index, f, { sorte: "verbe", x, p: -4 });
   }
   // Les verbes comme gustar (« me gusta », « les encantan ») : leurs formes, sans entraînement (le bouton est celui de la carte).
-  for (const m of ctx.mots) {
+  for (const m of [...ctx.mots, ...(ctx.hors || [])]) {
     const vb = verbeDe(m);
     if (!vb?.gustar) continue;
     const x = { v: vb.v, inf: vb.inf, d: vb.d, fr: m.fr, carte: m, cartes: [m], gustar: true };
@@ -143,7 +146,7 @@ function construire(ctx) {
   return index;
 }
 export function indexDe(ctx) {
-  const cle = `${ctx.mots.length}|${motsAMoi().length}|${ctx.mots[0]?.id}`;
+  const cle = `${ctx.mots.length}|${(ctx.hors || []).length}|${motsAMoi().length}|${ctx.mots[0]?.id}`;
   if (cache.cle !== cle) cache = { cle, index: construire(ctx) };
   return cache.index;
 }
@@ -215,8 +218,10 @@ export function sens(ctx, cle, extras = {}) {
 }
 
 // Le statut d'une carte : « déjà appris », « plus loin dans le livre » (et sa leçon), « Mes mots ».
+// Chantier 31 : un mot « Hors du livre » pas encore appris → { cas: "hors" } ; appris → « appris », sans leçon.
 export function statut(ctx, m) {
   if (m.moi) return { cas: "moi" };
+  if (m.hors) return motVu(ctx, m) ? { cas: "appris", hors: true } : { cas: "hors" };
   return motVu(ctx, m) ? { cas: "appris", lecon: m.lecon } : { cas: "loin", lecon: m.lecon };
 }
 
@@ -237,7 +242,8 @@ export const pourLaVoix = phrase => phrase.replace(/\s*\([^)]*\)/g, "").replace(
 // options : fr (la traduction écrite par l'auteur, si elle peut se montrer), extras (texte « es = fr · … »),
 // gloses ([{ t, g }] : les traductions de l'auteur, morceau par morceau, pour les lectures),
 // marques ([{ debut, fin, cls }] : des passages à surligner, comme la bonne réponse ou une erreur).
-export function phraseTouchable(ctx, phrase, { fr = "", extras = "", gloses = null, marques = [] } = {}) {
+// via (chantier 31) : d'où vient la phrase (« Mi novela, ch. 12 »), gardé avec le mot appris pour « Appris en plus ».
+export function phraseTouchable(ctx, phrase, { fr = "", extras = "", gloses = null, marques = [], via = "" } = {}) {
   const ex = lireExtras(extras);
   const morceaux = gloses
     ? (() => { let k = 0; return gloses.map(g => { const d = phrase.indexOf(g.t, k); k = d + g.t.length; return { t: g.t, debut: d, cle: g.g !== undefined ? min(g.t) : undefined, g: g.g, nouveau: g.nouveau }; }); })()
@@ -250,7 +256,7 @@ export function phraseTouchable(ctx, phrase, { fr = "", extras = "", gloses = nu
     const mot = `<span class="tx-mot${m.nouveau ? " nouveau" : ""}" role="button" tabindex="0" data-tx="${esc(m.cle)}"${m.g ? ` data-g="${esc(m.g)}"` : ""}>${texte}</span>`;
     return marque ? `<mark class="${marque.cls}">${mot}</mark>` : mot;
   }).join("");
-  return `<span class="tx-ph" lang="es" data-tx-voix="${esc(pourLaVoix(phrase))}"${fr ? ` data-tx-fr="${esc(fr)}"` : ""}${extras ? ` data-tx-extras="${esc(extras)}"` : ""}>${html}</span>`;
+  return `<span class="tx-ph" lang="es" data-tx-voix="${esc(pourLaVoix(phrase))}"${fr ? ` data-tx-fr="${esc(fr)}"` : ""}${extras ? ` data-tx-extras="${esc(extras)}"` : ""}${via ? ` data-tx-via="${esc(via)}"` : ""}>${html}</span>`;
 }
 
 // Les passages faux d'une réponse corrigée (corriger.js : [{ brut, juste }]) → des marques pour phraseTouchable.

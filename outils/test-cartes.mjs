@@ -53,6 +53,8 @@ for (const [inf, se, attendu] of [["lavar", true, "lávate"], ["sentar", true, "
   egal(C.imperatifTu(inf, d, se), attendu, `impératif de ${inf}${se ? "se" : ""}`);
 }
 egal(C.trouDe({ es: "lavarse las manos", ex: "¡Lávate las manos antes de comer!", categorie: "verbe" })?.reponse, "Lávate las manos", "trou d'un impératif en -se");
+// Un infinitif avec un pronom collé (U12-L6, 1er déc.) : le pronom passe devant le verbe conjugué.
+egal(C.trouDe({ es: "pasarlo bien", ex: "El sábado lo pasamos bien.", categorie: "expression" })?.reponse, "lo pasamos bien", "trou d'un infinitif avec pronom collé");
 egal(C.trouDe({ es: "darse prisa", ex: "¡Date prisa, Léo, que llegamos tarde!", categorie: "expression" })?.reponse, "Date prisa", "trou d'une expression à l'impératif");
 egal(C.trouDe({ es: "al lado de", ex: "El baño está al lado del dormitorio.", categorie: "mot-outil" })?.reponse, "al lado del", "de → del");
 egal(C.trouDe({ es: "hace frío", ex: "Hoy hace mucho frío.", categorie: "expression" }), null, "mot introuvable : pas de phrase à trou (ni carte 5)");

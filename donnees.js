@@ -80,6 +80,19 @@ export function versMots(lignes) {
     .map(m => ({ ...m, id: `${m.lecon}|${m.es}` }));
 }
 
+// Chantier 31 : l'onglet « Hors du livre », des mots courants que le livre n'enseigne jamais (cerveza, coger, no pasa nada…).
+// Mêmes titres que « Vocabulaire » (espagnol, français, catégorie, exemple, exemple (aide)), sans leçon. Facultatif.
+// Chaque mot a l'id « HL|cerveza » et lecon "" : il n'est « vu » que si je l'apprends (« L'apprendre maintenant », apprisEnAvance).
+// Un onglet absent renvoie le 1er onglet (« Vocabulaire ») : reconnu à sa colonne « leçon », il donne [].
+export const PREFIXE_HORS = "HL|";
+export function versHors(lignes) {
+  const titres = (lignes[0] || []).map(t => t.trim().toLowerCase());
+  if (titres.includes("leçon") || !titres.includes("espagnol")) return [];
+  return versObjets(lignes, { es: "espagnol", fr: "français", ex: "exemple", exAide: "exemple (aide)", categorie: "catégorie" })
+    .filter(m => m.es && m.fr)
+    .map(m => ({ ...m, lecon: "", role: "", phrases: [], hors: true, id: `${PREFIXE_HORS}${m.es}` }));
+}
+
 // Chantier 27 (décisions du 28 nov., 7 bis.1) : la colonne « rôle » de « Vocabulaire » dit ce qu'est chaque mot dans sa leçon :
 // « mot » (les 5 mots de la page), « verbe » (le verbe de grammaire), « en plus » (les mots fréquents ajoutés le 23 nov.).
 // Le soir, Blanca voit les mots et le verbe, que Kevin doit dire, puis les mots en plus, qu'elle peut placer.
@@ -171,16 +184,20 @@ export async function chargerTableau() {
   try {
     // « Astuces » est facultatif : hors du Promise.all, son échec ne bloque rien (on garde alors celui de la copie).
     const astucesLues = lireOnglet("Astuces", ctrl.signal).then(versAstuces).catch(() => null);
+    // « Hors du livre » (chantier 31) : facultatif aussi ; un onglet vide ou en échec garde celui de la copie.
+    const horsLus = lireOnglet("Hors du livre", ctrl.signal).then(versHors).catch(() => null);
     const [vocab, suivi, soir] = await Promise.all(["Vocabulaire", "Suivi", "Soir"].map(n => lireOnglet(n, ctrl.signal)));
     const mots = versMots(vocab);
     if (!mots.length) throw new Error("vocabulaire vide ou colonnes introuvables");
     const astuces = (await astucesLues) || lireCopie()?.astuces || {};
-    const copie = { mots, suivi: versSuivi(suivi), soir: versSoir(soir), astuces, lu: new Date().toISOString() };
+    const lus = await horsLus;
+    const hors = lus?.length ? lus : lireCopie()?.hors || [];
+    const copie = { mots, suivi: versSuivi(suivi), soir: versSoir(soir), astuces, hors, lu: new Date().toISOString() };
     garderCopie(copie);
     return { ...copie, horsLigne: false };
   } catch (err) {
     const copie = lireCopie();
-    if (copie) return { astuces: {}, ...copie, horsLigne: true };
+    if (copie) return { astuces: {}, hors: [], ...copie, horsLigne: true };
     throw err;
   } finally {
     clearTimeout(minuteur);

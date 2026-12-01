@@ -4,20 +4,22 @@
 // Les temps (chantier 16) : chaque question porte son temps (« present », « pc », « ps », « imp », « fut », « cond »).
 // Une série mélangée prend les temps vus (leurs leçons faites) ; depuis la fiche d'un verbe, un seul temps, même pas encore vu.
 
-import { conjuguer, sixFormes, PERSONNES, irregulierConnu, TEMPS, ORDRE_TEMPS } from "./controles.js?v=95";
-import { verbeDe, motVu, rangLecon, normaliser } from "./dico.js?v=95";
-import { verbesEnCours } from "./progression.js?v=95";
-import { EXERCICES } from "./exercices.js?v=95";
-import { BONUS } from "./bonus.js?v=95";
+import { conjuguer, sixFormes, PERSONNES, irregulierConnu, TEMPS, ORDRE_TEMPS } from "./controles.js?v=96";
+import { verbeDe, motVu, rangLecon, normaliser } from "./dico.js?v=96";
+import { verbesEnCours } from "./progression.js?v=96";
+import { EXERCICES } from "./exercices.js?v=96";
+import { BONUS } from "./bonus.js?v=96";
 
 // ── Les verbes ──
 // Un verbe qu'on peut travailler : l'appli connaît ses 6 formes, et il ne se construit pas comme gustar.
 // Plusieurs cartes du Sheet peuvent donner le même verbe (« tener », « tener … años », « tener prisa ») :
 // on garde un seul verbe, avec toutes ses cartes. Le sens vient de la carte du verbe seul (« tener » = avoir).
 //   { v, inf, d, irr, fr, cartes: [mots du Sheet], carte: la carte du verbe seul (ou la 1re), rang: sa leçon dans le livre }
+// Chantier 31 : avec les verbes « Hors du livre » (coger, tomar…), après ceux du livre : ils se conjuguent et se touchent,
+// et comptent dans « Tous mes verbes » une fois appris, mais ne sont jamais proposés dans « À apprendre ensuite » (suggestions).
 export function tousLesVerbes(ctx) {
   const parVerbe = new Map();
-  for (const m of ctx.mots) {
+  for (const m of [...ctx.mots, ...(ctx.hors || [])]) {
     const vb = verbeDe(m);
     if (!vb?.formes || vb.gustar) continue;
     let x = parVerbe.get(vb.v);
@@ -71,7 +73,7 @@ export const verbesCours = ctx => { const tous = verbesConnus(ctx); return verbe
 // « À apprendre ensuite » : les prochains verbes du livre, pas encore vus ni en cours.
 export function suggestions(ctx, n = 3) {
   const cours = new Set(verbesEnCours());
-  return tousLesVerbes(ctx).filter(x => !cours.has(x.v) && !vuDe(ctx, x)).sort((a, b) => a.rang - b.rang || b.irr - a.irr).slice(0, n);
+  return tousLesVerbes(ctx).filter(x => !cours.has(x.v) && !vuDe(ctx, x) && !x.carte?.hors).sort((a, b) => a.rang - b.rang || b.irr - a.irr).slice(0, n);
 }
 
 // Le sens à afficher (« hacer = faire »), sauf s'il est le même mot (« venir = venir »).

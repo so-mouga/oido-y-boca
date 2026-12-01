@@ -163,6 +163,14 @@ const ATTENDU = [
   ["conseguir", null, { ps: ["conseguí", "conseguiste", "consiguió", "conseguimos", "conseguisteis", "consiguieron"],
     fut: ["conseguiré", "conseguirás", "conseguirá", "conseguiremos", "conseguiréis", "conseguirán"] }],
   ["saber", null, { fut: ["sabré", "sabrás", "sabrá", "sabremos", "sabréis", "sabrán"] }],
+  // Chantier 31 (1er déc.) : les irréguliers « Hors du livre » aux autres temps.
+  ["oír", null, { pc: ["he oído", "has oído", "ha oído", "hemos oído", "habéis oído", "han oído"],
+    ps: ["oí", "oíste", "oyó", "oímos", "oísteis", "oyeron"], fut: ["oiré", "oirás", "oirá", "oiremos", "oiréis", "oirán"] }],
+  ["reír", null, { ps: ["reí", "reíste", "rió", "reímos", "reísteis", "rieron"], imp: ["reía", "reías", "reía", "reíamos", "reíais", "reían"] }],
+  ["sonreír", null, { ps: ["sonreí", "sonreíste", "sonrió", "sonreímos", "sonreísteis", "sonrieron"] }],
+  ["morir", "ue", { pc: ["he muerto", "has muerto", "ha muerto", "hemos muerto", "habéis muerto", "han muerto"],
+    ps: ["morí", "moriste", "murió", "morimos", "moristeis", "murieron"] }],
+  ["coger", null, { ps: ["cogí", "cogiste", "cogió", "cogimos", "cogisteis", "cogieron"] }],
   // freír (U19-L4) : présent dans test-irreguliers.mjs ; ici les autres temps.
   ["freír", null, {
     pc: ["he frito", "has frito", "ha frito", "hemos frito", "habéis frito", "han frito"],

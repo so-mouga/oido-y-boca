@@ -7,14 +7,14 @@
 // Pas de chrono, pas de points, pas de record. Seulement des mots déjà vus (chantier 28) : pas de « Je le garde ».
 // Le moteur (pluriel, genre, pièges, choix du jour, correction) est dans missions.js.
 
-import { esc, ICONES, barreOnglets } from "../ui.js?v=95";
-import { apprisEnAvance, etatJeux, garderJeux } from "../progression.js?v=95";
-import { dire, taire } from "../voix.js?v=95";
-import { chispa } from "../mascotte.js?v=95";
-import * as J from "../jeux.js?v=95";
-import { hasardDuJour } from "../charla.js?v=95";
-import * as M from "../missions.js?v=95";
-import { DUOS } from "../duos.js?v=95";
+import { esc, ICONES, barreOnglets } from "../ui.js?v=96";
+import { apprisEnAvance, etatJeux, garderJeux } from "../progression.js?v=96";
+import { dire, taire } from "../voix.js?v=96";
+import { chispa } from "../mascotte.js?v=96";
+import * as J from "../jeux.js?v=96";
+import { hasardDuJour } from "../charla.js?v=96";
+import * as M from "../missions.js?v=96";
+import { DUOS } from "../duos.js?v=96";
 
 const $ = (s, r = document) => r.querySelector(s);
 const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -64,7 +64,8 @@ const vibrer = ms => { try { navigator.vibrate?.(ms); } catch { /* rien */ } };
 // Un mot appris en avance aujourd'hui (le Dico) ne compte que demain : la mission ne change pas dans la journée.
 export function missionDuJour(ctx) {
   const vu = m => ctx.pos.faites.has(m.lecon) || (apprisEnAvance(m.id) && apprisEnAvance(m.id) < ctx.jour);
-  return M.missionDuJour({ mots: ctx.mots, vu, faites: ctx.pos.faites, etat: jeux().missions, jour: ctx.jour, hasard: hasardDuJour(ctx.jour, "mision"), duos: DUOS });
+  // Chantier 31 : avec les mots « Hors du livre » appris (avant aujourd'hui, comme un mot du livre appris en avance : Q28-7).
+  return M.missionDuJour({ mots: [...ctx.mots, ...(ctx.hors || [])], vu, faites: ctx.pos.faites, etat: jeux().missions, jour: ctx.jour, hasard: hasardDuJour(ctx.jour, "mision"), duos: DUOS });
 }
 const ampouleAllumee = ctx => (jeux().jours || []).includes(ctx.jour);
 const nTaches = m => m.forme === "lista" ? m.lignes.length : m.forme === "duos" ? m.phrases.length : m.colis.length + m.etiquettes.length;

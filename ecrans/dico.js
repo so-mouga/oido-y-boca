@@ -3,16 +3,16 @@
 // Les mots vus (leçons faites, appris en avance, mes mots) ; ceux des leçons à venir seulement dans la recherche,
 // sous « Plus loin dans le livre », et en bas de chaque page, dans « Pas encore vus ». Pas de révision ici : on revoit les mots mélangés, dans « Tes mots à revoir ».
 
-import { esc, md, id, titre, ICONES, barreOnglets, dateCourte } from "../ui.js?v=95";
-import { lecon as trouver } from "../position.js?v=95";
-import { PERSONNES, formesSurlignees, conjuguer, TEMPS, ORDRE_TEMPS, reglesDetaillees } from "../controles.js?v=95";
-import { etatRevision, apprisEnAvance, difficile } from "../progression.js?v=95";
-import { SORTES, sorteDe, motsDuDico, motsAVenir, motVu, chercher, verbeDe, etiquette, REGLES, origineMonMot, rangLecon } from "../dico.js?v=95";
-import { mesVerbes, suggestions } from "../verbes.js?v=95";
-import { motsEnCours, motEnCours, cleDe, MOTS_PAR_SEANCE, nbQuestions, PAR_MOT } from "../motsencours.js?v=95";
-import { htmlCartes } from "./cartesmot.js?v=95";
-import { ligneDe, nouvellesDuProf, blocages } from "../astuces.js?v=95";
-import { phraseTouchable } from "../toucher.js?v=95";
+import { esc, md, id, titre, ICONES, barreOnglets, dateCourte } from "../ui.js?v=96";
+import { lecon as trouver } from "../position.js?v=96";
+import { PERSONNES, formesSurlignees, conjuguer, TEMPS, ORDRE_TEMPS, reglesDetaillees } from "../controles.js?v=96";
+import { etatRevision, apprisEnAvance, difficile, sourceAvance, tousAppris, oublierAvance, remettreAvance } from "../progression.js?v=96";
+import { SORTES, sorteDe, motsDuDico, motsAVenir, motVu, chercher, verbeDe, etiquette, REGLES, origineMonMot, rangLecon, motsHors, dansMesExemples } from "../dico.js?v=96";
+import { mesVerbes, suggestions } from "../verbes.js?v=96";
+import { motsEnCours, motEnCours, cleDe, MOTS_PAR_SEANCE, nbQuestions, PAR_MOT } from "../motsencours.js?v=96";
+import { htmlCartes } from "./cartesmot.js?v=96";
+import { ligneDe, nouvellesDuProf, blocages } from "../astuces.js?v=96";
+import { phraseTouchable } from "../toucher.js?v=96";
 
 // La recherche tapée reste là quand on revient d'une fiche.
 let recherche = "";
@@ -27,10 +27,15 @@ const ligneAVenir = (m, depuis) => `<li class="a-venir"><a href="${lienMot(m, de
     <span class="l1"><span class="es" lang="es">${esc(m.es)}</span><span class="fr">${esc(m.fr)}</span></span>
     <small>arrive en ${id(m.lecon)}</small>
   </a></li>`;
+// Chantier 31 : un mot « Hors du livre » pas encore appris : où je vais le croiser, à la place de la leçon.
+const ligneHors = ctx => (m, depuis) => `<li class="a-venir"><a href="${lienMot(m, depuis)}">
+    <span class="l1"><span class="es" lang="es">${esc(m.es)}</span><span class="fr">${esc(m.fr)}</span></span>
+    <small>${dansMesExemples(ctx, m) ? "dans tes exemples de cartes" : "mot courant, pas dans ton livre"}</small>
+  </a></li>`;
 // Les 8 premiers, puis « Voir les N autres » qui déplie le reste.
 const MONTRES = 8;
-function listeAVenir(mots, depuis) {
-  const lignes = mots.map(m => ligneAVenir(m, depuis));
+function listeAVenir(mots, depuis, ligne = ligneAVenir) {
+  const lignes = mots.map(m => ligne(m, depuis));
   return `<ul class="liste">${lignes.slice(0, MONTRES).join("")}</ul>${mots.length > MONTRES
     ? `<details class="autres"><summary>Voir les ${mots.length - MONTRES} autres</summary><ul class="liste">${lignes.slice(MONTRES).join("")}</ul></details>` : ""}`;
 }
@@ -53,22 +58,29 @@ function zoneSommaire(ctx) {
     const trouves = chercher(mots, recherche);
     // Puis les mots des leçons à venir, de la plus proche à la plus lointaine.
     const plusLoin = chercher(motsAVenir(ctx), recherche, m => rangLecon(m.lecon));
-    if (!trouves.length && !plusLoin.length) return `<p class="sous">Aucun mot trouvé, ni dans tes leçons, ni plus loin dans le livre.</p>`;
+    // Puis les mots « Hors du livre » pas encore appris (chantier 31).
+    const hors = chercher(motsHors(ctx), recherche);
+    if (!trouves.length && !plusLoin.length && !hors.length) return `<p class="sous">Aucun mot trouvé, ni dans tes leçons, ni plus loin dans le livre.</p>`;
     return `${trouves.length ? `<ul class="liste res">${trouves.map(m => ligneMot(m, "dico", sorteDe(m).tag)).join("")}</ul>`
         : `<p class="sous">Rien dans tes leçons faites.</p>`}
-      ${plusLoin.length ? `<section class="plus-loin"><h2>Plus loin dans le livre</h2>${listeAVenir(plusLoin, "dico")}</section>` : ""}`;
+      ${plusLoin.length ? `<section class="plus-loin"><h2>Plus loin dans le livre</h2>${listeAVenir(plusLoin, "dico")}</section>` : ""}
+      ${hors.length ? `<section class="plus-loin"><h2>Hors du livre</h2>${listeAVenir(hors, "dico", ligneHors(ctx))}</section>` : ""}`;
   }
   const groupes = parSorte(mots);
   const aVenir = parSorte(motsAVenir(ctx));
   // « Mes mots » est toujours là, même vide : c'est par là qu'on ajoute un mot (entendu, ou donné par le prof).
   // Une sorte sans mot vu reste là si le livre en a plus loin (sa page montre « Pas encore vus ») ; le nombre ne compte que les vus.
+  // Chantier 31 : « Mes mots » compte aussi les mots appris en plus (en avance ou hors du livre), et le dit.
+  const enPlus = appris(ctx).length;
   const lignes = SORTES.filter(s => groupes[s.cle].length || aVenir[s.cle].length || s.cle === "mes-mots").map(s => {
     const g = groupes[s.cle];
-    const apercu = g.length ? `<small lang="es">${esc(g.slice(0, 3).map(m => m.es).join(", "))}${g.length > 3 ? "…" : ""}</small>`
+    const n = s.cle === "mes-mots" ? g.length + enPlus : g.length;
+    const apercu = s.cle === "mes-mots" && n ? `<small>Tes mots et ceux appris en plus</small>`
+      : g.length ? `<small lang="es">${esc(g.slice(0, 3).map(m => m.es).join(", "))}${g.length > 3 ? "…" : ""}</small>`
       : s.cle === "mes-mots" ? `<small>Ajoute un mot entendu ou donné par le prof</small>` : `<small>Aucun vu pour l'instant</small>`;
     return `<li><a href="#/dico/${s.cle}">
         <span class="t">${esc(s.nom)}${apercu}</span>
-        ${g.length ? `<span class="n">${g.length}</span>` : ""}${ICONES.chevron}
+        ${n ? `<span class="n">${n}</span>` : ""}${ICONES.chevron}
       </a></li>`;
   }).join("");
   const vide = mots.some(m => !m.moi) ? "" : `<p class="sous">Ton dico se remplit à chaque leçon faite avec le prof.</p>`;
@@ -118,7 +130,42 @@ const recherchePage = {};
 const NOMS_RECHERCHE = { verbes: "les verbes", noms: "les noms", adjectifs: "les adjectifs", expressions: "les expressions", "petits-mots": "les petits mots", "mes-mots": "tes mots" };
 // L'article tapé ne compte pas : « el piso » et « piso » trouvent la même chose.
 const sansArticle = q => q.trim().replace(/^(el|la|los|las|un|una|unos|unas)\s+/i, "");
-const tagVerbe = m => { const vb = verbeDe(m); return vb ? etiquette(vb) : ""; };
+const tagVerbe = m => { const vb = verbeDe(m); return [m.hors && "hors du livre", vb && etiquette(vb)].filter(Boolean).join(" · "); };
+
+// ── « Appris en plus » (chantier 31, Kevin le 1er déc. : pas de limite par jour, mais un seul endroit pour tout retrouver) ──
+// Les mots appris avec « L'apprendre maintenant » (Dico, bulle, roman, jeux…) : un mot du livre dont la leçon n'est pas faite,
+// ou un mot « Hors du livre ». Du plus récent au plus ancien, avec d'où il vient et une croix qui le sort de mes cartes.
+export function appris(ctx) {
+  const dates = tousAppris();
+  return [...ctx.mots.filter(m => !ctx.pos.faites.has(m.lecon)), ...(ctx.hors || [])]
+    .filter(m => dates[m.id]).sort((a, b) => (dates[b.id] > dates[a.id]) - (dates[b.id] < dates[a.id]));
+}
+const SOURCES = { bulle: "en touchant un mot", Dico: "Dico", Jeu: "Jeu", Verbes: "Verbes", "Mes mots en cours": "Mes mots en cours" };
+function ligneAppris(ctx, m) {
+  const quoi = m.hors ? "Hors du livre" : `${id(m.lecon)}, en avance`;
+  const via = sourceAvance(m.id);
+  const petit = [quoi, via && (SOURCES[via] || via), `le ${dateCourte(apprisEnAvance(m.id))}`].filter(Boolean).join(" · ");
+  return `<li class="a-venir appris"><a href="${lienMot(m, "mes-mots")}">
+      <span class="l1"><span class="es" lang="es">${esc(m.es)}</span><span class="fr">${esc(m.fr)}</span></span><small>${esc(petit)}</small></a>
+    <button class="oublier" data-avance-oublier="${esc(m.id)}" aria-label="Sortir ${esc(m.es)} de mes cartes">×</button></li>`;
+}
+const ligneMonMot = m => `<li class="a-venir"><a href="${lienMot(m, "mes-mots")}">
+    <span class="l1"><span class="es" lang="es">${esc(m.es)}</span><span class="fr">${esc(m.fr)}</span></span><small>${esc(origineMonMot(m))}${
+      m.via && !["ecoute", "dico", "toucher"].includes(m.via) ? ` · ${esc(m.via)}` : ""}</small></a></li>`;
+// La croix, et « Annuler » juste après (tant qu'on reste sur la page).
+let dernierOubli = null;
+const toastOubli = () => dernierOubli ? `<p class="toast-oubli" role="status">« <span lang="es">${esc(dernierOubli.es)}</span> » sort de tes cartes · <button data-avance-remettre>Annuler</button></p>` : "";
+export function actionDico(ctx, e) {
+  const oubli = e.target.closest("[data-avance-oublier]");
+  if (oubli) {
+    const m = [...ctx.mots, ...(ctx.hors || [])].find(x => x.id === oubli.dataset.avanceOublier);
+    const avant = oublierAvance(oubli.dataset.avanceOublier);
+    dernierOubli = avant && { ...avant, es: m?.es || "" };
+    return true;
+  }
+  if (e.target.closest("[data-avance-remettre]")) { remettreAvance(dernierOubli); dernierOubli = null; return true; }
+  return null;
+}
 
 // Le corps d'une page, sans ou avec recherche.
 function corpsPage(ctx, sorte) {
@@ -126,10 +173,15 @@ function corpsPage(ctx, sorte) {
   const tous = parSorte(motsDuDico(ctx))[sorte.cle];
   const mots = texte ? chercher(tous, texte) : tous;
   const aVenirTous = sorte.cle === "mes-mots" ? [] : parSorte(motsAVenir(ctx))[sorte.cle];
+  const horsTous = sorte.cle === "mes-mots" ? [] : parSorte(motsHors(ctx))[sorte.cle];
   let corps;
   if (sorte.cle === "mes-mots") {
-    // Du plus récent au plus ancien.
-    corps = mots.length ? `<ul class="liste">${mots.map(m => ligneMot(m, sorte.cle)).join("")}</ul>` : "";
+    // Chantier 31 : « Appris en plus » (en avance ou hors du livre, d'où qu'ils viennent), puis mes mots, du plus récent au plus ancien.
+    const plus = texte ? chercher(appris(ctx), texte) : appris(ctx);
+    corps = `${toastOubli()}${plus.length ? `<details class="sec" open><summary><h2><span>Appris en plus · ${plus.length}</span><small>dans tes cartes</small>${ICONES.chevron}</h2></summary>
+        <ul class="liste">${plus.map(m => ligneAppris(ctx, m)).join("")}</ul></details>` : ""}
+      ${mots.length ? `<section class="sec"><h2><span>Mes mots à moi · ${mots.length}</span><small>écrits par toi</small></h2>
+        <ul class="liste">${mots.map(m => ligneMonMot(m)).join("")}</ul></section>` : ""}`.trim();
   } else if (sorte.cle === "verbes") {
     // Rangés par famille de conjugaison, chacune avec la leçon de sa règle.
     corps = FAMILLES.map(f => {
@@ -149,15 +201,20 @@ function corpsPage(ctx, sorte) {
       g.mots.push(m);
     }
     unites.sort((a, b) => b.rang - a.rang);
-    corps = unites.map((g, i) => section(ctx, g.u.n ? `Unité ${g.u.n} · ${titre(g.u.titre)}` : titre(g.u.titre), g.mots, sorte.cle, "", () => "",
+    // Chantier 31 : les mots « Hors du livre » que j'ai appris, en haut, comme une unité.
+    const horsVus = mots.filter(m => m.hors);
+    corps = (horsVus.length ? section(ctx, "Hors du livre", horsVus, sorte.cle, `<small>appris par toi</small>`) : "")
+      + unites.map((g, i) => section(ctx, g.u.n ? `Unité ${g.u.n} · ${titre(g.u.titre)}` : titre(g.u.titre), g.mots, sorte.cle, "", () => "",
       texte ? null : i >= 2)).join("");
   }
   if (texte) {
     // Pendant une recherche : à la suite, les mots pas encore vus qui correspondent, les plus proches d'abord.
     const plusLoin = chercher(aVenirTous, texte, m => rangLecon(m.lecon));
-    if (!corps && !plusLoin.length) return `<p class="sous">Aucun mot trouvé.</p>`;
+    const hors = chercher(horsTous, texte);
+    if (!corps && !plusLoin.length && !hors.length) return `<p class="sous">Aucun mot trouvé.</p>`;
     return `${corps || `<p class="sous">Rien dans tes leçons faites.</p>`}
-      ${plusLoin.length ? `<section class="plus-loin"><h2>Plus loin dans le livre</h2>${listeAVenir(plusLoin, sorte.cle)}</section>` : ""}`;
+      ${plusLoin.length ? `<section class="plus-loin"><h2>Plus loin dans le livre</h2>${listeAVenir(plusLoin, sorte.cle)}</section>` : ""}
+      ${hors.length ? `<section class="plus-loin"><h2>Hors du livre</h2>${listeAVenir(hors, sorte.cle, ligneHors(ctx))}</section>` : ""}`;
   }
   if (sorte.cle === "mes-mots" && !corps) {
     corps = `<p class="sous">Pas encore de mots à toi. Après l'écoute du jour, tu peux garder 2 ou 3 mots entendus ; ceux que le prof te donne s'ajoutent ici.</p>`;
@@ -166,6 +223,12 @@ function corpsPage(ctx, sorte) {
   if (aVenirTous.length) {
     corps = `${corps || `<p class="sous">Pas encore de mots vus ici.</p>`}
       <details class="pas-vus"><summary><span>Pas encore vus · ${aVenirTous.length}</span>${ICONES.chevron}</summary>${listeAVenir(aVenirTous, sorte.cle)}</details>`;
+  }
+  // Chantier 31 : à côté, fermé aussi, les mots courants que le livre n'enseigne pas, à apprendre si je veux.
+  if (horsTous.length) {
+    corps = `${corps || `<p class="sous">Pas encore de mots vus ici.</p>`}
+      <details class="pas-vus hors"><summary><span>Hors du livre · ${horsTous.length}</span>${ICONES.chevron}</summary>
+        <p class="petit">Des mots courants que ton livre n'enseigne pas. Touche-en un pour l'apprendre.</p>${listeAVenir(horsTous, sorte.cle, ligneHors(ctx))}</details>`;
   }
   return corps || `<p class="sous">Pas encore de mots ici.</p>`;
 }
@@ -179,13 +242,15 @@ export function majRecherchePage(ctx, cle, texte) {
 }
 
 function pageSorte(ctx, sorte) {
-  const vide = sorte.cle === "mes-mots" && !parSorte(motsDuDico(ctx))[sorte.cle].length;
+  const vide = sorte.cle === "mes-mots" && !parSorte(motsDuDico(ctx))[sorte.cle].length && !appris(ctx).length;
+  if (sorte.cle !== "mes-mots") dernierOubli = null;
   return {
     onglet: "dico",
     html: `<main class="colonne dico">
         <header class="nav-haut"><a class="retour" href="#/dico">${ICONES.retour}Ton dico</a></header>
         <h1>${esc(sorte.nom)}</h1>
-        ${sorte.cle === "mes-mots" ? `<a class="primaire ajouter" href="#/mes-mots/ajouter">Ajouter un mot</a>` : ""}
+        ${sorte.cle === "mes-mots" ? `<a class="primaire ajouter" href="#/mes-mots/ajouter">Ajouter un mot</a>
+          ${(ctx.hors || []).length ? `<p class="petit lien-hors">Les mots courants hors du livre sont en bas de chaque page du Dico, et dans la recherche.</p>` : ""}` : ""}
         ${sorte.cle === "verbes" ? carteEntrainement(ctx) : ""}
         ${vide ? "" : `<label class="cherche">${loupe}<input type="search" data-cherche-page="${sorte.cle}" placeholder="Chercher dans ${NOMS_RECHERCHE[sorte.cle]}"
           value="${esc(recherchePage[sorte.cle] || "")}" lang="es" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
@@ -276,6 +341,10 @@ function actionsMot(ctx, m, vb, vu, depuis) {
       ${lienConj}
       <button class="secondaire" data-mc-sais="${esc(cle)}">Je le sais</button>`;
   }
+  // Chantier 31 : un mot « Hors du livre » pas encore appris : un seul bouton, le même que dans la bulle.
+  if (m.hors && !vu) {
+    return `<div class="espace"></div><button class="primaire soleil" data-apprendre="${esc(m.id)}">L'apprendre maintenant<small>Tu le revois demain dans tes cartes.</small></button>`;
+  }
   const effets = [!vu ? "sa carte arrive dans tes cartes à revoir" : ""].filter(Boolean);
   return `${monAstuce}<div class="espace"></div>
     <button class="primaire soleil" data-mc-ajouter="${esc(m.id)}">M'entraîner sur ce mot</button>
@@ -333,7 +402,7 @@ function etat(ctx, m) {
 
 function fiche(ctx, idMot, depuis) {
   const cherche = decodeURIComponent(idMot || "");
-  const m = motsDuDico(ctx).find(x => x.id === cherche) || ctx.mots.find(x => x.id === cherche);
+  const m = motsDuDico(ctx).find(x => x.id === cherche) || ctx.mots.find(x => x.id === cherche) || (ctx.hors || []).find(x => x.id === cherche);
   const sorte = SORTES.find(s => s.cle === depuis);
   const retour = `<header class="nav-haut"><a class="retour" href="${sorte ? `#/dico/${sorte.cle}` : "#/dico"}" data-arriere>${ICONES.retour}${sorte ? esc(sorte.nom) : "Ton dico"}</a></header>`;
   if (!m) return { onglet: "dico", html: `<main class="colonne dico">${retour}<h1>Mot introuvable</h1><p class="sous">Il a peut-être été supprimé.</p></main>${barreOnglets("dico")}` };
@@ -352,10 +421,12 @@ function fiche(ctx, idMot, depuis) {
           <p class="fr">${esc(m.fr)}</p>
           ${m.ex ? `<p class="ex" lang="es">${phraseTouchable(ctx, m.ex)}</p>` : ""}
         </div>
-        ${enAvance ? `<span class="avance">${id(m.lecon)} · appris en avance</span>` : ""}
+        ${enAvance ? `<span class="avance">${m.hors ? `Hors du livre · appris le ${dateCourte(apprisEnAvance(m.id))}` : `${id(m.lecon)} · appris en avance`}</span>` : ""}
         ${vu && !m.moi ? `<div class="bloc cartes-bloc"><h3>Ses cartes</h3>${htmlCartes(ctx, m)}</div>` : ""}
         ${vb ? blocVerbe(ctx, vb) : ""}
         ${m.moi ? `<div class="bloc"><h3>Mes mots</h3><p class="regle">${esc(`${origineMonMot(m).replace(/^./, c => c.toUpperCase())}${m.via === "ecoute" ? ", à l'écoute du jour" : ""}`.replace(/\.?$/, "."))}</p></div>`
+          : m.hors && !vu ? `<div class="bloc"><h3>Hors du livre</h3><p class="regle">Un mot courant que ton livre n'enseigne pas.${
+            dansMesExemples(ctx, m) ? " Tu le croises dans tes exemples de cartes." : ""}</p></div>`
           : !vu ? `<div class="bloc"><h3>Pas encore vu</h3><p class="regle">Arrive en ${id(m.lecon)}${l ? ` · ${esc(l.titre)}` : ""}.</p></div>`
           : enAvance ? "" : `<div class="bloc"><h3>Ce mot vient de</h3>${lienLecon(ctx, m.lecon, "")}</div>`}
         ${vu ? `<p class="etat">${etat(ctx, m)}</p>` : ""}${actionsMot(ctx, m, vb, vu, depuis)}

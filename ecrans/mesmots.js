@@ -5,11 +5,11 @@
 // - #/semaine : « Tes mots pour la séance » (la séance orale, après 4 séances de travail), les mots depuis le dernier oral et « Copier pour le prof ».
 // Un mot ajouté va dans « Tes mots à revoir » dès le lendemain, toujours appris : si je n'en veux plus, je le supprime.
 
-import { esc, ICONES, barreOnglets } from "../ui.js?v=95";
-import { mesMots, monMot, ajouterMonMot, modifierMonMot, supprimerMonMot, cases, cocher, dernierJourCoche, apprendreEnAvance } from "../progression.js?v=95";
-import { memeMot, motVu } from "../dico.js?v=95";
-import { lecon as trouverLecon, DEBUT_ORAL, SEANCES_AVANT_ORAL } from "../position.js?v=95";
-import { vibrer } from "../retours.js?v=95";
+import { esc, ICONES, barreOnglets } from "../ui.js?v=96";
+import { mesMots, monMot, ajouterMonMot, modifierMonMot, supprimerMonMot, cases, cocher, dernierJourCoche, apprendreEnAvance } from "../progression.js?v=96";
+import { memeMot, motVu } from "../dico.js?v=96";
+import { lecon as trouverLecon, DEBUT_ORAL, SEANCES_AVANT_ORAL } from "../position.js?v=96";
+import { vibrer } from "../retours.js?v=96";
 
 const svg = corps => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${corps}</svg>`;
 const CRAYON = svg('<path d="M4 20h4L19 9l-4-4L4 16z"/>');
@@ -165,13 +165,14 @@ export function envoiMesMots(ctx, form) {
     saisie = { es, fr, ex };
     return true;
   }
-  const livre = ctx.mots.find(m => memeMot(m.es, es));
+  // Chantier 31 : un mot de la liste « Hors du livre » se propose comme un mot du livre (« L'apprendre maintenant »).
+  const livre = ctx.mots.find(m => memeMot(m.es, es)) || ctx.hors.find(m => memeMot(m.es, es));
   if (livre) {
     saisie = { es, fr, ex };
-    const ou = `${esc(livre.lecon)}`;
+    const ou = livre.hors ? "hors du livre, un mot courant" : `${esc(livre.lecon)}`;
     message = motVu(ctx, livre)
-      ? `<span><b lang="es">${esc(livre.es)}</b> est déjà dans tes mots du livre (${ou}) : « ${esc(livre.fr)} ». Il est déjà dans ta révision.</span>`
-      : `<span><b lang="es">${esc(livre.es)}</b> est déjà dans le livre (${ou}${trouverLecon(livre.lecon) ? ` · ${esc(trouverLecon(livre.lecon).titre)}` : ""}) : « ${esc(livre.fr)} ».</span>
+      ? `<span><b lang="es">${esc(livre.es)}</b> est déjà dans ${livre.hors ? "tes mots appris en plus" : "tes mots du livre"} (${ou}) : « ${esc(livre.fr)} ». Il est déjà dans ta révision.</span>`
+      : `<span><b lang="es">${esc(livre.es)}</b> est déjà dans ${livre.hors ? "ton Dico" : "le livre"} (${ou}${trouverLecon(livre.lecon) ? ` · ${esc(trouverLecon(livre.lecon).titre)}` : ""}) : « ${esc(livre.fr)} ».</span>
         <span class="deux"><button type="button" class="oui" data-apprendre="${esc(livre.id)}">L'apprendre maintenant</button>
         <button type="button" class="non" data-mm-annuler>Annuler</button></span>`;
     return true;
@@ -195,9 +196,9 @@ export async function actionMesMots(ctx, e) {
   // « L'apprendre maintenant » : la carte du livre entre dans « Tes mots à revoir » (depuis une fiche ou « Ajouter un mot »).
   const apprendre = e.target.closest("[data-apprendre]");
   if (apprendre) {
-    const m = ctx.mots.find(x => x.id === apprendre.dataset.apprendre);
+    const m = ctx.mots.find(x => x.id === apprendre.dataset.apprendre) || ctx.hors.find(x => x.id === apprendre.dataset.apprendre);
     if (!m) return false;
-    apprendreEnAvance(m.id, ctx.jour);
+    apprendreEnAvance(m.id, ctx.jour, "Dico");
     if (apprendre.closest("[data-mm-form]")) message = `<span><b lang="es">${esc(m.es)}</b> arrive dans tes cartes à revoir dès demain.</span>`;
     vibrer();
     return true;

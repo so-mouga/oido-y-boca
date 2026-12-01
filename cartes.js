@@ -9,9 +9,9 @@
 // La mémoire de chaque carte est dans progression.js (etat.mots), sous la clé du mot pour la carte 1, « id#3 », « id#4 »
 // pour les phrases et « id#o » pour la carte 5. Chaque carte a son propre rythme ; une seule carte par mot et par jour.
 
-import { conjuguer, ORDRE_TEMPS } from "./controles.js?v=95";
-import { verbeDe } from "./dico.js?v=95";
-import { INTERVALLES, apprisEnAvance } from "./progression.js?v=95";
+import { conjuguer, ORDRE_TEMPS } from "./controles.js?v=96";
+import { verbeDe } from "./dico.js?v=96";
+import { INTERVALLES, apprisEnAvance } from "./progression.js?v=96";
 
 // Le jour d'où compte la carte 1 d'un mot jamais revu : le jour de sa leçon, de son apprentissage en avance, ou de son ajout (mes mots).
 export const departDe = ctx => m => m.moi ? m.le : apprisEnAvance(m.id) || ctx.pos.dateFaite[m.lecon];
@@ -58,6 +58,20 @@ function formesDe(m) {
     if (imp) {
       formes.add(imp);
       if (reste && !reste.includes("…")) formes.add(`${imp} ${reste}`);
+    }
+  }
+  // Un infinitif avec un pronom collé (« pasarlo bien ») : le pronom passe devant le verbe conjugué (« lo pasamos bien »).
+  const colle = brut.trim().match(/^(\p{L}+?[aeií]r)(lo|la|los|las|le|les)(\s|$)/u);
+  const vbc = colle && verbeDe({ ...m, es: brut.trim().replace(colle[0].trim(), colle[1]), categorie: "verbe" });
+  if (vbc?.formes) {
+    const pr = colle[2].toLowerCase();
+    const reste = brut.replace(/…/g, " ").trim().split(/\s+/).slice(1).join(" ").toLowerCase();
+    for (const t of ORDRE_TEMPS) for (let p = 0; p < 6; p++) {
+      let f;
+      try { f = conjuguer(vbc.inf, p, vbc.d, t); } catch { continue; }
+      if (!f) continue;
+      formes.add(`${pr} ${f}`);
+      if (reste && !reste.includes("…")) formes.add(`${pr} ${f} ${reste}`);
     }
   }
   return [...formes].sort((a, b) => b.length - a.length);

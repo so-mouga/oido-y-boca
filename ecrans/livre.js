@@ -1,11 +1,11 @@
 // « Le livre » : les 4 parties, les unités, les leçons. Le prof débloque en écrivant dans « Suivi » ;
 // ici on n'ouvre que les leçons faites. Une unité à la fois est dépliée (#/livre/U3).
 
-import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=95";
-import { PARTIES } from "../livre.js?v=95";
-import { etatLecon, uniteCourante, LECONS } from "../position.js?v=95";
-import { controlePret } from "./controle.js?v=95";
-import { carteLectures } from "./lectures.js?v=95";
+import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=96";
+import { PARTIES } from "../livre.js?v=96";
+import { etatLecon, uniteCourante, LECONS } from "../position.js?v=96";
+import { controlePret } from "./controle.js?v=96";
+import { carteLectures } from "./lectures.js?v=96";
 
 function ligneLecon(l, pos) {
   const etat = etatLecon(l.id, pos);

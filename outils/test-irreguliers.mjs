@@ -5,6 +5,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 
+const HORS_DU_LIVRE = new Set(["coger", "oír", "sonreír", "morir"]);
 const ATTENDU = {
   ser: ["soy", "eres", "es", "somos", "sois", "son"],
   estar: ["estoy", "estás", "está", "estamos", "estáis", "están"],
@@ -36,6 +37,12 @@ const ATTENDU = {
   suponer: ["supongo", "supones", "supone", "suponemos", "suponéis", "suponen"], // 1er déc.
   seguir: ["sigo", "sigues", "sigue", "seguimos", "seguís", "siguen"],
   conseguir: ["consigo", "consigues", "consigue", "conseguimos", "conseguís", "consiguen"],
+  // Chantier 31 (1er déc.) : les irréguliers de l'onglet « Hors du livre » (reír : le livre a reírse en U13-L6).
+  coger: ["cojo", "coges", "coge", "cogemos", "cogéis", "cogen"],
+  "oír": ["oigo", "oyes", "oye", "oímos", "oís", "oyen"],
+  "reír": ["río", "ríes", "ríe", "reímos", "reís", "ríen"],
+  "sonreír": ["sonrío", "sonríes", "sonríe", "sonreímos", "sonreís", "sonríen"],
+  morir: ["muero", "mueres", "muere", "morimos", "morís", "mueren"],
 };
 
 // controles.js importe ui.js (pour l'affichage) : on le charge sans cet import.
@@ -57,7 +64,8 @@ for (const [v, attendu] of Object.entries(ATTENDU)) {
   });
   const inf = v.replace(/se$/, "");
   if (!irregulierConnu(inf)) { erreurs++; console.log(`✗ ${inf} n'est pas dans IRREGULIERS`); }
-  if (!new RegExp(`(\\b|")${inf}"?: "U\\d+-L\\d+"`).test(dico)) { erreurs++; console.log(`✗ ${inf} n'a pas de leçon dans LECON_IRREGULIER (dico.js)`); }
+  // Les verbes « Hors du livre » (chantier 31) n'ont pas de leçon : le livre ne les enseigne pas.
+  if (!HORS_DU_LIVRE.has(inf) && !new RegExp(`(\\b|")${inf}"?: "U\\d+-L\\d+"`).test(dico)) { erreurs++; console.log(`✗ ${inf} n'a pas de leçon dans LECON_IRREGULIER (dico.js)`); }
 }
 console.log(`${formes} formes vérifiées, ${erreurs} erreur(s).`);
 process.exit(erreurs ? 1 : 0);

@@ -7,15 +7,15 @@
 // (jeux.js, phrasesChiringuito) ; les pièges sont fabriqués tout seuls (article, ser / estar, petit mot, personne du verbe, genre).
 // Rien ici ne touche à la révision des mots.
 
-import { esc, ICONES } from "../ui.js?v=95";
-import { EXERCICES } from "../exercices.js?v=95";
-import { conjuguer, TEMPS } from "../controles.js?v=95";
-import { tousLesVerbes } from "../verbes.js?v=95";
-import { etatJeux, garderJeux } from "../progression.js?v=95";
-import { dire, taire } from "../voix.js?v=95";
-import { chispa } from "../mascotte.js?v=95";
-import * as J from "../jeux.js?v=95";
-import { rosette } from "./jeux.js?v=95";
+import { esc, ICONES } from "../ui.js?v=96";
+import { EXERCICES } from "../exercices.js?v=96";
+import { conjuguer, TEMPS } from "../controles.js?v=96";
+import { tousLesVerbes } from "../verbes.js?v=96";
+import { etatJeux, garderJeux, apprisEnAvance } from "../progression.js?v=96";
+import { dire, taire } from "../voix.js?v=96";
+import { chispa } from "../mascotte.js?v=96";
+import * as J from "../jeux.js?v=96";
+import { rosette } from "./jeux.js?v=96";
 
 const $ = (s, r = document) => r.querySelector(s);
 const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -88,7 +88,9 @@ function outilsPieges(ctx, phrases) {
       six.forEach(f => formes.set(f, [...new Set([...(formes.get(f) || []), ...six.filter(g => g !== f)])]));
     }
   }
-  for (const m of ctx.mots) for (const w of (m.es || "").toLowerCase().split(/[^\p{L}]+/u)) if (w) lexique.add(w);
+  // Chantier 31 : avec les mots « Hors du livre » appris.
+  const horsAppris = (ctx.hors || []).filter(m => apprisEnAvance(m.id) && apprisEnAvance(m.id) < ctx.jour);
+  for (const m of [...ctx.mots, ...horsAppris]) for (const w of (m.es || "").toLowerCase().split(/[^\p{L}]+/u)) if (w) lexique.add(w);
   for (const p of phrases) for (const w of p.mots) lexique.add(w.toLowerCase());
   return { formes, lexique };
 }

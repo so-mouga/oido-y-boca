@@ -8,7 +8,7 @@
 // Les unités 1 à 3 sont écrites à la main. Les autres leçons sont découpées dans la grammaire du livre
 // (PROGRAMME.md, aux « ; »), en attendant d'être écrites quand on y arrive (Q18-10).
 
-import { PARTIES } from "./livre.js?v=95";
+import { PARTIES } from "./livre.js?v=96";
 
 // Les verbes : la ligne du Dico, de la carte du verbe, de la leçon et de l'explication de conjugaison (Q18-6, Q18-11).
 // Le tiret insécable (‑) garde « ‑imos » en un seul morceau en fin de ligne.
@@ -27,6 +27,12 @@ export const VERBES = {
 // Ce qui est irrégulier, dit précisément (vérifié forme par forme avec IRREGULIERS, controles.js).
 // Les irréguliers absents d'ici : « Verbe irrégulier : ses 6 formes s'apprennent par cœur » (dico.js).
 export const CE_QUI_CHANGE = {
+  // Chantier 31 : les verbes « Hors du livre » irréguliers (pas de leçon : le livre ne les enseigne pas).
+  coger: "Seul *yo* change : **cojo** (le g devient j devant o). Le reste suit la règle des -er.",
+  "oír": "Irrégulier : **oigo, oyes, oye, oímos, oís, oyen**.",
+  "reír": "Le e devient í, avec un accent : **río, ríes, ríe, reímos, reís, ríen**.",
+  "sonreír": "Comme *reír* : **sonrío, sonríes, sonríe, sonreímos, sonreís, sonríen**.",
+  morir: "Le o devient ue : **muero, mueres, muere, morimos, morís, mueren**. Au passé : *ha muerto*, *murió*.",
   ser: "Pour dire qui on est et comment on est. Irrégulier : **soy, eres, es, somos, sois, son**.",
   estar: "Pour dire où on est et comment on va. Irrégulier : **estoy, estás, está, estamos, estáis, están**.",
   ir: "Irrégulier : **voy, vas, va, vamos, vais, van**. Puis **a** pour dire où (*voy al gimnasio* : *a + el = al*).",

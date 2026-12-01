@@ -4,17 +4,17 @@
 // de place), avec ce que le mot veut dire, « Écouter la phrase », « La phrase en français » si l'auteur l'a écrite,
 // et un bouton pour le garder :
 // - une carte déjà apprise ou un de mes mots → « Je l'avais oublié · à revoir demain » (comme un « Non » dans la révision) ;
-// - une carte plus loin dans le livre → « L'apprendre maintenant » (comme dans le Dico) ;
+// - une carte plus loin dans le livre, ou « Hors du livre » (chantier 31) → « L'apprendre maintenant » (comme dans le Dico) ;
 // - et en plus, en premier (chantier 19, Q19-3) : « M'entraîner sur ce mot » (« Mes mots en cours », verbes compris) ;
 // - rien de trouvé → « Ajouter à Mes mots » (l'espagnol déjà écrit, le français à écrire soi-même).
 // Toucher un mot ne change rien à la révision : seul le bouton agit. On reste sur l'écran.
 
-import { esc, ICONES, id } from "../ui.js?v=95";
-import { sens, statut, personneEtTemps, lireExtras } from "../toucher.js?v=95";
-import { noterMot, apprendreEnAvance, apprisEnAvance, mettreEnCours, verbeEnCours, ajouterMonMot } from "../progression.js?v=95";
-import { motEnCours, mettreMotEnCours } from "../motsencours.js?v=95";
-import { motVu, memeMot, motsAMoi } from "../dico.js?v=95";
-import { vibrer } from "../retours.js?v=95";
+import { esc, ICONES, id } from "../ui.js?v=96";
+import { sens, statut, personneEtTemps, lireExtras } from "../toucher.js?v=96";
+import { noterMot, apprendreEnAvance, apprisEnAvance, mettreEnCours, verbeEnCours, ajouterMonMot } from "../progression.js?v=96";
+import { motEnCours, mettreMotEnCours } from "../motsencours.js?v=96";
+import { motVu, memeMot, motsAMoi } from "../dico.js?v=96";
+import { vibrer } from "../retours.js?v=96";
 
 let ouvert = null;            // { mot, ph, bulle }
 const revusIci = new Set();   // les cartes mises « à revoir demain » depuis l'ouverture de l'appli
@@ -47,7 +47,9 @@ function placer() {
 
 function ligneCarte(ctx, m, avecSens) {
   const st = statut(ctx, m);
-  const ou = st.cas === "moi" ? "dans Mes mots" : st.cas === "appris" ? `${id(st.lecon)} · déjà appris` : `arrive en ${id(st.lecon)}`;
+  // Chantier 31 : un mot « Hors du livre » n'a pas de leçon.
+  const ou = st.cas === "moi" ? "dans Mes mots" : st.cas === "hors" ? "<b>hors du livre</b>, mot courant"
+    : st.cas === "appris" ? (st.hors ? "<b>hors du livre</b>, appris" : `${id(st.lecon)} · déjà appris`) : `arrive en ${id(st.lecon)}`;
   return `<p class="bm-ou"><span lang="es">${esc(m.es)}</span>${avecSens ? ` = ${esc(m.fr)}` : ""} · ${ou}</p>`;
 }
 
@@ -100,8 +102,8 @@ function bouton(ctx, s, t, prefill) {
     const enCours = motEnCours(ctx, m) ? fait(`<b lang="es">${esc(m.es)}</b> est dans tes mots en cours.`) : "";
     const st = statut(ctx, m);
     // Appris en avance (et sa leçon pas encore faite) : rien de plus à faire, il est déjà dans la révision.
-    if (!m.moi && !ctx.pos.faites.has(m.lecon) && apprisEnAvance(m.id) && !revusIci.has(m.id)) return enCours + fait("Appris en avance : il est dans « Tes cartes à revoir ».");
-    if (st.cas === "loin") return enCours + btn("", `data-tx-apprendre="${esc(m.id)}"`, "L'apprendre maintenant", DEMAIN);
+    if (!m.moi && !ctx.pos.faites.has(m.lecon) && apprisEnAvance(m.id) && !revusIci.has(m.id)) return enCours + fait(m.hors ? "Appris : il est dans « Tes cartes à revoir »." : "Appris en avance : il est dans « Tes cartes à revoir ».");
+    if (st.cas === "loin" || st.cas === "hors") return enCours + btn("", `data-tx-apprendre="${esc(m.id)}"`, "L'apprendre maintenant", DEMAIN);
     const revoir = revusIci.has(m.id)
       ? fait("Revient demain dans « Tes cartes à revoir ».")
       : btn("", `data-tx-revoir="${esc(m.id)}"`, st.cas === "moi" ? "À revoir demain" : "Je l'avais oublié", DEMAIN);
@@ -145,10 +147,11 @@ export function actionToucher(ctx, e) {
   if ("txFermer" in d) fermerBulle();
   else if ("txVoirfr" in d) { b.hidden = true; ouvert.bulle.querySelector(".bm-trad").hidden = false; placer(); }
   else if (d.txRevoir) { noterMot(d.txRevoir, 1, ctx.jour); revusIci.add(d.txRevoir); vibrer(); redessiner(ctx); }
-  else if (d.txApprendre) { apprendreEnAvance(d.txApprendre, ctx.jour); vibrer(); redessiner(ctx); }
+  // La source pour « Appris en plus » (Mes mots) : celle de la phrase (data-tx-via, « Mi novela, ch. 12 »), sinon « bulle ».
+  else if (d.txApprendre) { apprendreEnAvance(d.txApprendre, ctx.jour, ouvert.ph.dataset.txVia || "bulle"); vibrer(); redessiner(ctx); }
   else if (d.txCours) {
     // « M'entraîner sur ce mot » : comme sur la fiche du Dico (ses phrases 3 et 4 entrent dans la révision ; pas vu → sa carte aussi).
-    const m = ctx.mots.find(x => x.id === d.txCours) || motsAMoi().find(x => x.id === d.txCours);
+    const m = ctx.mots.find(x => x.id === d.txCours) || ctx.hors.find(x => x.id === d.txCours) || motsAMoi().find(x => x.id === d.txCours);
     if (m) mettreMotEnCours(ctx, m, ctx.jour);
     vibrer(); redessiner(ctx);
   } else if (d.txVerbe) {
@@ -175,7 +178,7 @@ export function envoiToucher(ctx, form) {
   if (!es || !fr) return;
   const zone = form.closest(".bm-action");
   if (motsAMoi().some(m => memeMot(m.es, es))) { zone.innerHTML = fait(`<span lang="es">${esc(es)}</span> est déjà dans Mes mots.`); placer(); return; }
-  ajouterMonMot(es, fr, ouvert.ph.dataset.txVoix, ctx.jour, "toucher");
+  ajouterMonMot(es, fr, ouvert.ph.dataset.txVoix, ctx.jour, ouvert.ph.dataset.txVia || "toucher");
   vibrer();
   zone.innerHTML = fait("Dans « Mes mots » : à revoir dès demain.");
   placer();

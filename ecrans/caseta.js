@@ -9,14 +9,14 @@
 // Le moteur (paquets, niveaux, points, pièges de l'oreille) est dans jeux.js ; les paires de pièges dans themes.js.
 // Rien ici ne touche à la révision des mots, sauf « Je le garde » sur un mot nouveau, comme dans le Dico.
 
-import { esc, ICONES } from "../ui.js?v=95";
-import { motsAMoi, motsAVenir } from "../dico.js?v=95";
-import { apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=95";
-import { dire, taire } from "../voix.js?v=95";
-import { chispa } from "../mascotte.js?v=95";
-import { PIEGES } from "../themes.js?v=95";
-import * as J from "../jeux.js?v=95";
-import { rosette, braises, confettis } from "./jeux.js?v=95";
+import { esc, ICONES } from "../ui.js?v=96";
+import { motsAMoi, motsAVenir } from "../dico.js?v=96";
+import { apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=96";
+import { dire, taire } from "../voix.js?v=96";
+import { chispa } from "../mascotte.js?v=96";
+import { PIEGES } from "../themes.js?v=96";
+import * as J from "../jeux.js?v=96";
+import { rosette, braises, confettis } from "./jeux.js?v=96";
 
 const $ = (s, r = document) => r.querySelector(s);
 const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -88,7 +88,7 @@ function direMot(texte) {
 
 // ——— les mots ———
 function donnees(ctx) {
-  const connus = J.motsConnus({ mots: ctx.mots, faites: ctx.pos.faites, dateFaite: ctx.pos.dateFaite, avance: apprisEnAvance, aMoi: motsAMoi().reverse() });
+  const connus = J.motsConnus({ mots: [...ctx.mots, ...(ctx.hors || [])], faites: ctx.pos.faites, dateFaite: ctx.pos.dateFaite, avance: apprisEnAvance, aMoi: motsAMoi().reverse() });
   const paquets = J.paquetsCaseta(connus, motsAVenir(ctx), MOTS_PIEGES);
   const r = reglages();
   const choisi = paquets.find(p => p.id === r.paquet && p.ouvert) || paquets.find(p => p.ouvert);
@@ -434,7 +434,7 @@ function nouveaux(g) {
 function garderMot(i) {
   const g = derniere, m = g?.nouveaux[i];
   if (!m || g.gardes.has(i) || J.gardesRestants(jeux(), g.jour) <= 0) return;
-  apprendreEnAvance(m.id, g.jour);
+  apprendreEnAvance(m.id, g.jour, "Jeu");
   garderJeux(J.garderSurprise(jeux(), g.jour));
   g.gardes.add(i);
   vibrer(12);

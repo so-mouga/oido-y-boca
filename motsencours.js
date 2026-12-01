@@ -11,13 +11,13 @@
 // en tout sur ses cartes) ; entrer ne change plus les cartes ; une séance = 3 questions par mot (10 au plus), sans « choisir
 // le sens » ni tableau à dire. La séance ne touche pas « Tes mots à revoir » (Q77).
 
-import { corriger } from "./corriger.js?v=95";
-import { aideOreille } from "./oreille.js?v=95";
-import { trouDe, phrasesDe } from "./cartes.js?v=95";
-import { verbeDe, sorteDe, motVu, motsAMoi, normaliser } from "./dico.js?v=95";
-import { trouverVerbe, phrasesDe as phrasesDuVerbe, sensDe, tempsVus } from "./verbes.js?v=95";
-import { conjuguer } from "./controles.js?v=95";
-import { verbesEnCours, derniereSerie, mettreEnCours, retirerDesCours, apprendreEnAvance, fichesCartes, difficile, marquerEntre, marquerSorti } from "./progression.js?v=95";
+import { corriger } from "./corriger.js?v=96";
+import { aideOreille } from "./oreille.js?v=96";
+import { trouDe, phrasesDe } from "./cartes.js?v=96";
+import { verbeDe, sorteDe, motVu, motsAMoi, normaliser } from "./dico.js?v=96";
+import { trouverVerbe, phrasesDe as phrasesDuVerbe, sensDe, tempsVus } from "./verbes.js?v=96";
+import { conjuguer } from "./controles.js?v=96";
+import { verbesEnCours, derniereSerie, mettreEnCours, retirerDesCours, apprendreEnAvance, fichesCartes, difficile, marquerEntre, marquerSorti } from "./progression.js?v=96";
 
 export const MOTS_PAR_SEANCE = 5;
 export const QUESTIONS = 10; // au plus
@@ -43,7 +43,7 @@ export function cleDe(ctx, m) {
 
 // Une clé → { cle, m (la carte du Sheet ou de Mes mots, ou null), x (le verbe de verbes.js, ou null), es, fr }.
 export function resoudre(ctx, cle) {
-  const m = ctx.mots.find(y => y.id === cle) || motsAMoi().find(y => y.id === cle);
+  const m = ctx.mots.find(y => y.id === cle) || (ctx.hors || []).find(y => y.id === cle) || motsAMoi().find(y => y.id === cle);
   if (m) {
     const vb = verbeSeul(m);
     const x = vb ? trouverVerbe(ctx, vb.v) : null;
@@ -64,7 +64,7 @@ export function mettreMotEnCours(ctx, m, aujourdhui, origine = "Kevin") {
   const cle = cleDe(ctx, m);
   mettreEnCours(cle, aujourdhui);
   marquerEntre(m.id, cle, origine);
-  if (!m.moi && !motVu(ctx, m)) apprendreEnAvance(m.id, aujourdhui);
+  if (!m.moi && !motVu(ctx, m)) apprendreEnAvance(m.id, aujourdhui, "Mes mots en cours");
 }
 
 // Entrer tout seul (Q26-16) : 3 « Non » en tout sur ses cartes, ou 2 « Non » de suite à la carte 1 (sauf pour un mot

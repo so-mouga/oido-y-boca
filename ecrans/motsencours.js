@@ -3,17 +3,17 @@
 // Le but : retrouver le mot soi-même (du français à l'espagnol, à l'oreille, dans ses phrases), plus un peu de conjugaison
 // pour un verbe. Sans chrono. La séance ne touche pas « Tes mots à revoir » (Q77).
 
-import { esc, md, ICONES } from "../ui.js?v=95";
-import { PERSONNES, formesSurlignees, TEMPS } from "../controles.js?v=95";
-import { tempsVu } from "../verbes.js?v=95";
-import { motsEnCours, motsDeLaSeance, resoudre, tirerSeance, corrigerMot, bilanParMot, sensJuste, mettreMotEnCours, sortirDesCours } from "../motsencours.js?v=95";
-import { verbesEnCours, seriesJustes, noterSerieVerbes, difficile, garderAstuce, cocher } from "../progression.js?v=95";
-import { motsAMoi } from "../dico.js?v=95";
-import { ligneDe } from "../astuces.js?v=95";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=95";
-import { vibrer, son } from "../retours.js?v=95";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=95";
-import { pastilleAide } from "./pratique.js?v=95";
+import { esc, md, ICONES } from "../ui.js?v=96";
+import { PERSONNES, formesSurlignees, TEMPS } from "../controles.js?v=96";
+import { tempsVu } from "../verbes.js?v=96";
+import { motsEnCours, motsDeLaSeance, resoudre, tirerSeance, corrigerMot, bilanParMot, sensJuste, mettreMotEnCours, sortirDesCours } from "../motsencours.js?v=96";
+import { verbesEnCours, seriesJustes, noterSerieVerbes, difficile, garderAstuce, cocher } from "../progression.js?v=96";
+import { motsAMoi } from "../dico.js?v=96";
+import { ligneDe } from "../astuces.js?v=96";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=96";
+import { vibrer, son } from "../retours.js?v=96";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=96";
+import { pastilleAide } from "./pratique.js?v=96";
 
 let s = null; // la séance en cours
 
@@ -327,7 +327,7 @@ export function actionMots(ctx, e) {
   const ajouter = e.target.closest("[data-mc-ajouter]");
   if (ajouter) {
     const id = ajouter.dataset.mcAjouter;
-    const m = ctx.mots.find(x => x.id === id) || motsAMoi().find(x => x.id === id);
+    const m = ctx.mots.find(x => x.id === id) || (ctx.hors || []).find(x => x.id === id) || motsAMoi().find(x => x.id === id);
     if (m) mettreMotEnCours(ctx, m, ctx.jour);
     vibrer(12);
     return true;

@@ -165,10 +165,36 @@ export function supprimerMonMot(idMot) {
 
 // Les mots du livre appris en avance (« L'apprendre maintenant ») : { id du mot: date }. C'est la carte du livre
 // elle-même qui entre dans « Tes mots à revoir », dès le lendemain ; quand sa leçon arrive, elle garde sa révision.
+// Chantier 31 : aussi les mots « Hors du livre » (id « HL|… »), qui n'ont pas de leçon. via : d'où je l'ai appris
+// (« Dico », « bulle », « Jeu », « Mi novela, ch. 12 »…), gardé à part dans etat.avanceVia pour « Appris en plus » (Mes mots).
 export const apprisEnAvance = idMot => etat.avance[idMot] || "";
-export function apprendreEnAvance(idMot, aujourdhui) {
+export const sourceAvance = idMot => (etat.avanceVia || {})[idMot] || "";
+export const tousAppris = () => ({ ...etat.avance });
+export function apprendreEnAvance(idMot, aujourdhui, via = "") {
   if (etat.avance[idMot]) return;
   etat.avance = { ...etat.avance, [idMot]: aujourdhui };
+  if (via) etat.avanceVia = { ...(etat.avanceVia || {}), [idMot]: via };
+  sauver();
+}
+// La croix de « Appris en plus » : le mot sort de mes cartes (sa mémoire de révision aussi, cartes 1, 3, 4 et 5).
+// Renvoie de quoi l'annuler (remettreAvance), tant que l'écran est ouvert.
+export function oublierAvance(idMot) {
+  if (!etat.avance[idMot]) return null;
+  const fiches = Object.fromEntries(Object.entries(etat.mots).filter(([k]) => k === idMot || k.startsWith(`${idMot}#`)));
+  const avant = { id: idMot, le: etat.avance[idMot], via: sourceAvance(idMot), fiches };
+  const { [idMot]: _, ...reste } = etat.avance;
+  etat.avance = reste;
+  const { [idMot]: __, ...via } = etat.avanceVia || {};
+  etat.avanceVia = via;
+  etat.mots = Object.fromEntries(Object.entries(etat.mots).filter(([k]) => !(k in fiches)));
+  sauver();
+  return avant;
+}
+export function remettreAvance(avant) {
+  if (!avant) return;
+  etat.avance = { ...etat.avance, [avant.id]: avant.le };
+  if (avant.via) etat.avanceVia = { ...(etat.avanceVia || {}), [avant.id]: avant.via };
+  etat.mots = { ...etat.mots, ...avant.fiches };
   sauver();
 }
 
@@ -309,6 +335,7 @@ export function lireSauvegarde(texte) {
     ...(objet(d.controles) && { controles: d.controles }), ...(objet(d.presentations) && { presentations: d.presentations }),
     ...(Array.isArray(d.mesMots) && { mesMots: d.mesMots.filter(m => m && m.id && m.es) }),
     ...(objet(d.avance) && { avance: d.avance }),
+    ...(objet(d.avanceVia) && { avanceVia: d.avanceVia }),
     ...(objet(d.lectures) && { lectures: d.lectures }),
     ...(objet(d.novela) && { novela: d.novela }),
     ...(objet(d.jeux) && { jeux: d.jeux }),

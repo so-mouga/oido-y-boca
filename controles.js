@@ -8,8 +8,8 @@
 // Une phrase : { fr, es: [réponses acceptées], expl } ; pour le présent, { fr, v, p, es } et l'explication
 // se construit toute seule à partir du verbe (v) et de la personne (p : 0 = yo … 5 = ellos).
 
-import { md } from "./ui.js?v=95";
-import { VERBES } from "./regles.js?v=95";
+import { md } from "./ui.js?v=96";
+import { VERBES } from "./regles.js?v=96";
 
 export const PERSONNES = ["yo", "tú", "él, ella", "nosotros", "vosotros", "ellos, ellas"];
 const PRONOMS = ["me", "te", "se", "nos", "os", "se"]; // les verbes en -se
@@ -47,6 +47,12 @@ const IRREGULIERS = {
   suponer: ["supongo", "supones", "supone", "suponemos", "suponéis", "suponen"],
   seguir: ["sigo", "sigues", "sigue", "seguimos", "seguís", "siguen"],
   conseguir: ["consigo", "consigues", "consigue", "conseguimos", "conseguís", "consiguen"],
+  // Chantier 31 (1er déc.) : les verbes « Hors du livre » irréguliers (l'appli calculait « cogo », « oo », « reo », « moro »).
+  coger: ["cojo", "coges", "coge", "cogemos", "cogéis", "cogen"],
+  "oír": ["oigo", "oyes", "oye", "oímos", "oís", "oyen"],
+  "reír": ["río", "ríes", "ríe", "reímos", "reís", "ríen"],
+  "sonreír": ["sonrío", "sonríes", "sonríe", "sonreímos", "sonreís", "sonríen"],
+  morir: ["muero", "mueres", "muere", "morimos", "morís", "mueren"],
 };
 
 // ── Les temps du passé (unités 9 à 15) ──
@@ -113,6 +119,11 @@ const IRR_PS = {
   suponer: ["supuse", "supusiste", "supuso", "supusimos", "supusisteis", "supusieron"], // comme poner (1er déc.)
   seguir: ["seguí", "seguiste", "siguió", "seguimos", "seguisteis", "siguieron"], // e → i avec él et ellos (1er déc.)
   conseguir: ["conseguí", "conseguiste", "consiguió", "conseguimos", "conseguisteis", "consiguieron"],
+  // Chantier 31 : oír (y), reír et sonreír (e → i, sans accent à rió), morir (o → u avec él et ellos).
+  "oír": ["oí", "oíste", "oyó", "oímos", "oísteis", "oyeron"],
+  "reír": ["reí", "reíste", "rió", "reímos", "reísteis", "rieron"],
+  "sonreír": ["sonreí", "sonreíste", "sonrió", "sonreímos", "sonreísteis", "sonrieron"],
+  morir: ["morí", "moriste", "murió", "morimos", "moristeis", "murieron"],
 };
 const LECON_IRR_PS = { ser: "U13-L1", ir: "U13-L1", tener: "U13-L2", estar: "U13-L2", hacer: "U13-L3", poder: "U13-L3",
   poner: "U13-L3", venir: "U13-L4", decir: "U13-L4", querer: "U13-L4", dar: "U13-L5" };

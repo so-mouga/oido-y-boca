@@ -1143,3 +1143,16 @@ mark .tx-mot.touche { box-shadow: none; }
 .nv-suite { font-size: 14px; color: var(--muted); text-align: center; line-height: 1.45; }
 .nv-suite b { color: var(--marine); font-weight: 500; }
 .nv-page .primaire .i { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+
+/* ── Hors du livre (chantier 31) : la boîte pliée des pages du Dico, « Appris en plus » dans Mes mots ── */
+.pas-vus.hors > summary { border-color: #D9C48E; background: #FFFBF0; }
+.pas-vus.hors > .petit { margin: 6px 2px 2px; }
+.sec h2 small { font-weight: 400; color: var(--marine-soft); font-size: 12px; }
+.primaire small { display: block; font-weight: 400; font-size: 13px; margin-top: 2px; }
+.liste li.appris { display: flex; align-items: center; gap: 4px; }
+.liste li.appris > a { flex: 1; min-width: 0; }
+.oublier { flex: none; width: 44px; height: 44px; font-size: 22px; line-height: 1; color: var(--marine-soft); border-radius: 12px; }
+.oublier:active { background: var(--sun-deep); }
+.toast-oubli { align-self: center; background: var(--marine); color: var(--sun-ground); font-size: 13.5px; border-radius: 999px; padding: 8px 14px; margin-bottom: 10px; text-align: center; }
+.toast-oubli button { color: var(--sun-halo); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lien-hors { text-align: center; }

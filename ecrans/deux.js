@@ -9,13 +9,13 @@
 // Ici, pas seulement les mots connus : ces jeux servent aussi à apprendre (décidé avec Kevin). Les mots gardés entrent
 // dans « Tes mots à revoir » (5 par jour au plus, tous jeux confondus). Le contenu des thèmes et les gages sont dans themes.js.
 
-import { esc, ICONES, barreOnglets } from "../ui.js?v=95";
-import { motsAMoi, motsAVenir, memeMot } from "../dico.js?v=95";
-import { apprisEnAvance, apprendreEnAvance, ajouterMonMot, etatJeux, garderJeux } from "../progression.js?v=95";
-import { taire } from "../voix.js?v=95";
-import { chispa } from "../mascotte.js?v=95";
-import { THEMES, GAGES } from "../themes.js?v=95";
-import * as J from "../jeux.js?v=95";
+import { esc, ICONES, barreOnglets } from "../ui.js?v=96";
+import { motsAMoi, motsAVenir, memeMot } from "../dico.js?v=96";
+import { apprisEnAvance, apprendreEnAvance, ajouterMonMot, etatJeux, garderJeux } from "../progression.js?v=96";
+import { taire } from "../voix.js?v=96";
+import { chispa } from "../mascotte.js?v=96";
+import { THEMES, GAGES } from "../themes.js?v=96";
+import * as J from "../jeux.js?v=96";
 
 const $ = (s, r = document) => r.querySelector(s);
 const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -400,7 +400,7 @@ function garder(i) {
   const g = manche, v = g?.vus[i];
   if (!v || g.gardes.has(i) || J.gardesRestants(jeux(), g.jour) <= 0) return;
   const duLivre = v.m.id || g.ctx.mots.find(m => memeMot(m.es, v.m.es))?.id;
-  if (duLivre) apprendreEnAvance(duLivre, g.jour);
+  if (duLivre) apprendreEnAvance(duLivre, g.jour, "Jeu");
   else ajouterMonMot(v.m.es, v.m.fr, "", g.jour, "jeux");
   garderJeux(J.garderSurprise(jeux(), g.jour));
   g.gardes.add(i);

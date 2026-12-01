@@ -14,20 +14,20 @@
 // Le moteur (mots, fausses réponses, points, records, guirlande) est dans jeux.js, sans écran, et se teste avec node.
 // Pendant une partie l'écran n'est pas redessiné : on change seulement ce qui bouge. Rien ici ne touche à la révision des mots.
 
-import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=95";
-import { UNITES } from "../position.js?v=95";
-import { conjuguer, TEMPS, PERSONNES } from "../controles.js?v=95";
-import { mesVerbes, verbesCours } from "../verbes.js?v=95";
-import { motsAMoi, motsAVenir } from "../dico.js?v=95";
-import { cases, apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=95";
-import { dire, taire } from "../voix.js?v=95";
-import { chispa } from "../mascotte.js?v=95";
-import * as J from "../jeux.js?v=95";
-import { ecranDeux } from "./deux.js?v=95";
-import { ecranCaseta, recordCaseta } from "./caseta.js?v=95";
-import { ecranChiringuito, recordChiringuito } from "./chiringuito.js?v=95";
-import { ecranCharla, standCharla } from "./charla.js?v=95";
-import { ecranMision, standMision } from "./missions.js?v=95";
+import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=96";
+import { UNITES } from "../position.js?v=96";
+import { conjuguer, TEMPS, PERSONNES } from "../controles.js?v=96";
+import { mesVerbes, verbesCours } from "../verbes.js?v=96";
+import { motsAMoi, motsAVenir } from "../dico.js?v=96";
+import { cases, apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=96";
+import { dire, taire } from "../voix.js?v=96";
+import { chispa } from "../mascotte.js?v=96";
+import * as J from "../jeux.js?v=96";
+import { ecranDeux } from "./deux.js?v=96";
+import { ecranCaseta, recordCaseta } from "./caseta.js?v=96";
+import { ecranChiringuito, recordChiringuito } from "./chiringuito.js?v=96";
+import { ecranCharla, standCharla } from "./charla.js?v=96";
+import { ecranMision, standMision } from "./missions.js?v=96";
 
 let partie = null;    // la partie en cours
 let derniere = null;  // la dernière partie finie, pour l'écran de fin et le retour dans la salle
@@ -86,7 +86,7 @@ const direMot = texte => { if (!jeux().muet) dire(texte); };
 
 // ——— les mots et les paquets ———
 function donnees(ctx) {
-  const connus = J.motsConnus({ mots: ctx.mots, faites: ctx.pos.faites, dateFaite: ctx.pos.dateFaite, avance: apprisEnAvance, aMoi: motsAMoi().reverse() });
+  const connus = J.motsConnus({ mots: [...ctx.mots, ...(ctx.hors || [])], faites: ctx.pos.faites, dateFaite: ctx.pos.dateFaite, avance: apprisEnAvance, aMoi: motsAMoi().reverse() });
   const paquets = J.paquets(connus, UNITES, ctx.pos.faites);
   const choisi = paquets.find(p => p.id === jeux().paquet && p.ouvert) || paquets[0];
   return { connus, paquets, choisi };
@@ -493,7 +493,7 @@ function garder(oui, carte) {
   const g = derniere;
   if (!g?.apporte || g.garde) return;
   g.garde = oui ? "oui" : "non";
-  if (oui) { apprendreEnAvance(g.apporte.id, g.jour); garderJeux(J.garderSurprise(jeux(), g.jour)); vibrer(12); }
+  if (oui) { apprendreEnAvance(g.apporte.id, g.jour, "Jeu"); garderJeux(J.garderSurprise(jeux(), g.jour)); vibrer(12); }
   if (carte) carte.outerHTML = carteApporte(g);
 }
 

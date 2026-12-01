@@ -7,31 +7,31 @@
 // Sert aussi à la partie écrite d'un contrôle blanc (#/controle/U1/ecrit) : sans indice,
 // avec l'explication de la règle après chaque réponse, et un bilan par thème à la fin.
 
-import { esc, md, id, ICONES } from "../ui.js?v=95";
-import { lecon as trouver } from "../position.js?v=95";
-import { EXERCICES } from "../exercices.js?v=95";
-import { corriger } from "../corriger.js?v=95";
-import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon } from "../progression.js?v=95";
-import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=95";
-import { jugerMot, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=95";
-import { dire } from "../voix.js?v=95";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=95";
-import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=95";
+import { esc, md, id, ICONES } from "../ui.js?v=96";
+import { lecon as trouver } from "../position.js?v=96";
+import { EXERCICES } from "../exercices.js?v=96";
+import { corriger } from "../corriger.js?v=96";
+import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon } from "../progression.js?v=96";
+import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=96";
+import { jugerMot, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=96";
+import { dire } from "../voix.js?v=96";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=96";
+import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=96";
 // Le micro « On me comprend ? » répond plus tard : l'écran se redessine par cet événement (écouté dans app.js).
 const redessiner = () => window.dispatchEvent(new Event("oyb-redessiner"));
-import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=95";
-import { RESERVE } from "../erreurs-phrases.js?v=95";
-import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=95";
-import { BONUS } from "../bonus.js?v=95";
-import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=95";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=95";
-import { entrerSiBloque } from "../motsencours.js?v=95";
-import { phraseTouchable, marquesDe } from "../toucher.js?v=95";
-import { vibrer, son } from "../retours.js?v=95";
+import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=96";
+import { RESERVE } from "../erreurs-phrases.js?v=96";
+import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=96";
+import { BONUS } from "../bonus.js?v=96";
+import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=96";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=96";
+import { entrerSiBloque } from "../motsencours.js?v=96";
+import { phraseTouchable, marquesDe } from "../toucher.js?v=96";
+import { vibrer, son } from "../retours.js?v=96";
 import {
   enregistrementPossible, demarrerEnregistrement, arreterEnregistrement,
   effacerEnregistrement, aUnEnregistrement,
-} from "../enregistrement.js?v=95";
+} from "../enregistrement.js?v=96";
 
 const mouvementReduit = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -66,7 +66,8 @@ export function motsDus(ctx) {
   const mots = [...pos.faites].flatMap(l => motsParLecon[l] || []);
   // Les mots de la leçon du jour attendent demain, sauf les cartes que je viens de prendre avec « + » (tout de suite).
   const duJour = new Set([...pos.faites].filter(l => pos.dateFaite[l] === jour).flatMap(l => (motsParLecon[l] || []).map(m => m.id)));
-  const enAvance = ctx.mots.filter(m => !pos.faites.has(m.lecon) && apprisEnAvance(m.id) && apprisEnAvance(m.id) < jour);
+  // Chantier 31 : avec les mots « Hors du livre » appris (jamais de leçon : seul « L'apprendre maintenant » les fait entrer).
+  const enAvance = [...ctx.mots, ...(ctx.hors || [])].filter(m => !pos.faites.has(m.lecon) && apprisEnAvance(m.id) && apprisEnAvance(m.id) < jour);
   const aMoi = motsAMoi().filter(m => m.le < jour);
   return cartesARevoir([...mots, ...enAvance, ...aMoi], fichesCartes(), jour, departDe(ctx)).filter(c => c.neuve || !duJour.has(c.mot.id));
 }
@@ -548,7 +549,10 @@ function origineDe(m) {
   // Un de mes mots : quand je l'ai ajouté, et « Modifier » (après la correction du prof).
   return s.revision && m.moi
     ? `<div class="origine"><span>Mes mots · ${esc(origineMonMot(m))}</span><a class="lien" href="#/mes-mots/modifier/${encodeURIComponent(m.id)}">Modifier</a></div>`
-    : l && !s.faites.has(l.id) && apprisEnAvance(m.id)
+    // Chantier 31 : un mot « Hors du livre » n'a pas de leçon ; sa fiche du Dico.
+    : s.revision && m.hors
+      ? `<div class="origine"><span>Hors du livre · appris par toi</span><a class="lien" href="#/dico/mot/${encodeURIComponent(m.id)}/dico">Voir la fiche</a></div>`
+    : l &&!s.faites.has(l.id) && apprisEnAvance(m.id)
       // Appris en avance : la leçon ne s'ouvre pas encore, la fiche du Dico si.
       ? `<div class="origine"><span>${id(l.id)} · appris en avance</span><a class="lien" href="#/dico/mot/${encodeURIComponent(m.id)}/dico">Voir la fiche</a></div>`
     : l ? `<div class="origine"><span>${id(l.id)} · ${esc(l.titre)}</span><a class="lien" href="#/lecon/${l.id}/revision">Revoir la leçon</a></div>` : "";

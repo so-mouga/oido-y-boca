@@ -2,10 +2,10 @@
 // Ici : les sortes de mots, la recherche, et ce que l'appli sait de chaque verbe.
 // Les écrans sont dans ecrans/dico.js.
 
-import { irregulierConnu, conjuguer } from "./controles.js?v=95";
-import { mesMots, apprisEnAvance } from "./progression.js?v=95";
-import { LECONS } from "./position.js?v=95";
-import { VERBES, CE_QUI_CHANGE, lignesDe, PAS_SUR_LA_CARTE } from "./regles.js?v=95";
+import { irregulierConnu, conjuguer } from "./controles.js?v=96";
+import { mesMots, apprisEnAvance } from "./progression.js?v=96";
+import { LECONS } from "./position.js?v=96";
+import { VERBES, CE_QUI_CHANGE, lignesDe, PAS_SUR_LA_CARTE } from "./regles.js?v=96";
 
 // Les sortes du sommaire, et les catégories du Sheet qui vont dedans.
 // « Mes mots » : les mots que j'ajoute moi-même, gardés sur le téléphone (pas dans le Sheet).
@@ -26,8 +26,26 @@ export const motsAMoi = () => mesMots().map(m => ({ ...m, moi: true, ex: m.ex ||
 // Un mot du livre « vu » : sa leçon est faite, ou je l'ai appris en avance.
 export const motVu = (ctx, m) => ctx.pos.faites.has(m.lecon) || !!apprisEnAvance(m.id);
 
-// Les mots du Dico : ceux des leçons faites et ceux appris en avance, dans l'ordre du Sheet (celui du livre), puis mes mots.
-export const motsDuDico = ctx => [...ctx.mots.filter(m => motVu(ctx, m)), ...motsAMoi()];
+// Les mots du Dico : ceux des leçons faites et ceux appris en avance, dans l'ordre du Sheet (celui du livre),
+// puis ceux « Hors du livre » que j'ai appris (chantier 31), puis mes mots.
+export const motsDuDico = ctx => [...ctx.mots.filter(m => motVu(ctx, m)), ...(ctx.hors || []).filter(m => motVu(ctx, m)), ...motsAMoi()];
+
+// Chantier 31 : les mots « Hors du livre » pas encore appris. D'abord ceux de mes exemples de cartes (l'aide de la carte 5 :
+// « cerveza = bière »), puis les autres, dans l'ordre de l'onglet.
+const formesAide = ctx => {
+  if (ctx._formesAide) return ctx._formesAide;
+  const f = new Set();
+  for (const m of ctx.mots) {
+    const es = (m.exAide || "").split("=")[0];
+    if (m.exAide?.includes("=")) for (const x of formesAComparer(es)) { f.add(x); f.add(x.replace(/e?s$/, "")); }
+  }
+  return (ctx._formesAide = f);
+};
+export const dansMesExemples = (ctx, m) => formesAComparer(m.es).some(f => formesAide(ctx).has(f));
+export const motsHors = ctx => {
+  const pas = (ctx.hors || []).filter(m => !motVu(ctx, m));
+  return [...pas.filter(m => dansMesExemples(ctx, m)), ...pas.filter(m => !dansMesExemples(ctx, m))];
+};
 
 // Les mots des leçons à venir (pas encore vus), de la leçon la plus proche à la plus lointaine.
 const RANG = Object.fromEntries(LECONS.map((l, i) => [l.id, i]));
@@ -77,7 +95,9 @@ const REGULIERS = new Set(`abrir aceptar aclarar acompañar acostumbrar adaptar 
   gritar hablar invitar jubilar lavar leer levantar ligar llamar llegar llevar llorar mejorar mezclar mirar molestar mudar necesitar
   ocurrir odiar olvidar opinar organizar pasar pasear pegar pelar pelear pillar portar preguntar preocupar preparar presentar
   prometer quedar quitar rellenar reservar respetar respirar retrasar romper subir terminar tirar tocar trabajar viajar vivir vomitar
-  comprar deber enseñar entrar escuchar funcionar intentar pagar parar recibir usar`.split(/\s+/));
+  comprar deber enseñar entrar escuchar funcionar intentar pagar parar recibir usar
+  practicar tomar buscar ayudar caminar cantar nadar sacar meter guardar echar acabar besar gastar tratar disculpar callar`.split(/\s+/));
+// (La dernière ligne : les verbes réguliers de l'onglet « Hors du livre », chantier 31, vérifiés le 1er déc.)
 // d = la voyelle qui change (o → ue, e → ie, e → i), gustar = se construit comme gustar, irr = irrégulier.
 const PARTICULIERS = {
   // o → ue
@@ -104,6 +124,10 @@ const PARTICULIERS = {
   // mots fréquents (Q69) : sé, digo, vengo, crezco, conduzco, supongo, sigo
   saber: { irr: true }, decir: { irr: true }, venir: { irr: true }, crecer: { irr: true },
   conducir: { irr: true }, suponer: { irr: true }, seguir: { irr: true },
+  // « Hors du livre » (chantier 31, 1er déc.) : mover, sonar (o → ue), encender (e → ie), faltar et importar (comme gustar),
+  // coger, oír, sonreír, morir (irréguliers, avec reír plus haut : leurs formes sont dans controles.js).
+  mover: { d: "ue" }, sonar: { d: "ue" }, encender: { d: "ie" }, faltar: { gustar: true }, importar: { gustar: true },
+  coger: { irr: true }, "oír": { irr: true }, "sonreír": { irr: true }, morir: { irr: true, d: "ue" },
 };
 
 // Où le livre explique chaque règle (vérifié dans PROGRAMME.md) : les lignes des verbes sont dans regles.js (chantier 18),
@@ -116,6 +140,7 @@ const LECON_IRREGULIER = {
   saber: "U1-L5", enviar: "U9-L2", ver: "U9-L3", recoger: "U10-L1", crecer: "U10-L6", conducir: "U13-L2", caer: "U13-L3", conocer: "U6-L5",
   "freír": "U19-L4",
   conseguir: "U16-L5", seguir: "U18-L2", suponer: "U20-L1", // 1er déc.
+  "reír": "U13-L6", // reírse (chantier 31 : ses formes, río, ríes…, sont dans controles.js)
 };
 
 // Ce qui est irrégulier, dit précisément : CE_QUI_CHANGE (regles.js).
