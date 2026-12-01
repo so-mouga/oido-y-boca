@@ -6,7 +6,7 @@
 // « Déjà vu » à une leçon (comme test-mots-vus.mjs, mais SANS les exemples eux-mêmes, sinon c'est circulaire) :
 // les cartes du Sheet jusqu'à cette leçon (avec pluriel et singulier), leurs verbes conjugués aux temps déjà vus,
 // les petits mots de grammaire (OUTILS, par unité : jours, mois, nombres, heure…), les exemples de la grammaire du livre
-// et la phrase clé des leçons vues, plus mes mots connus (connus.js). Les prénoms et les villes ne comptent pas.
+// et la phrase clé des leçons vues. Les prénoms et les villes ne comptent pas.
 // Seules les unités 1 et 2 (corrigées par le prof le 1er déc.) font échouer le test. Les autres sont listées dans
 // ../EXEMPLES-A-CORRIGER.md, unité par unité, à donner au prof avant d'y arriver.
 // Lancer depuis appli/ : node outils/test-exemples.mjs [chemin/vers/vocabulaire.csv]
@@ -32,7 +32,6 @@ const { NOMS } = await import(path.join(tmp, "lectures.js"));
 const { trouDe } = await import(path.join(tmp, "cartes.js"));
 const O = await import(path.join(tmp, "oreille.js"));
 const P = await import(path.join(tmp, "progression.js"));
-const { estConnu, CONNUS } = await import(path.join(tmp, "connus.js"));
 
 const csv = process.argv[2]
   ? fs.readFileSync(process.argv[2], "utf8")
@@ -152,16 +151,15 @@ for (const m of mots) {
   const vus = vusJusqua(rang);
   // Le mot de la carte, même conjugué à un temps ou une forme pas encore vus (« Me visto… », « meriendan ») : c'est lui qu'on apprend.
   const duMot = new Set(motsDe(trouDe(m)?.reponse));
-  // Et les mots que je connais déjà, hors du livre (connus.js).
-  const connu = w => vus.has(w) || vus.has(sansAccent(w)) || duMot.has(w) || estConnu(w);
+  const connu = w => vus.has(w) || vus.has(sansAccent(w)) || duMot.has(w);
   const inconnus = [...new Set(motsDe(m.ex))].filter(w => !connu(w) && !colle(w, connu, u) && !PROPRES.has(w));
   const aide = O.lireAide(m.exAide);
   const problemes = [];
   if (aide) {
     nbAides++;
     if (!aide.es) problemes.push(`aide sans « = » : « ${m.exAide} »`);
-    if (!aide.lecon) problemes.push(`aide sans sa leçon entre parenthèses : « ${m.exAide} »`);
-    else if (!lecons.has(aide.lecon)) problemes.push(`aide : leçon inconnue du livre (${aide.lecon})`);
+    // Sans leçon : un mot que le livre n'enseigne jamais (« cerveza ») ; son aide reste, sauf s'il est dans Mes mots (1er déc.).
+    if (aide.lecon && !lecons.has(aide.lecon)) problemes.push(`aide : leçon inconnue du livre (${aide.lecon})`);
     const exMots = new Set(motsDe(m.ex));
     if (aide.es && !motsDe(aide.es).some(w => exMots.has(w))) problemes.push(`le mot de l'aide (« ${aide.es} ») n'est pas dans l'exemple`);
   }
@@ -188,12 +186,11 @@ for (const m of avecAide) {
   const avant = LECONS.filter(l => rangLecon(l.id) <= rangLecon(m.lecon) && l.id !== aide.lecon).map(l => l.id);
   P.restaurer(vide);
   const montree = O.aideOreille(ctx(avant), m);
-  if (motsDe(aide.es).every(estConnu)) { ok(montree === null, `${m.lecon} · ${m.es} : « ${aide.es} » est dans mes mots connus, l'aide ne devrait pas s'afficher`); continue; }
-  if (rangLecon(aide.lecon) > rangLecon(m.lecon)) {
+  if (!aide.lecon || rangLecon(aide.lecon) > rangLecon(m.lecon)) {
     ok(montree && montree.es === aide.es && montree.fr === aide.fr, `${m.lecon} · ${m.es} : l'aide « ${m.exAide} » devrait s'afficher`);
   }
   // 1. La leçon de l'aide faite.
-  ok(O.aideOreille(ctx([...avant, aide.lecon]), m) === null, `${m.lecon} · ${m.es} : l'aide devrait disparaître une fois ${aide.lecon} faite`);
+  if (aide.lecon) ok(O.aideOreille(ctx([...avant, aide.lecon]), m) === null, `${m.lecon} · ${m.es} : l'aide devrait disparaître une fois ${aide.lecon} faite`);
   // 2. Le mot appris en avance (« L'apprendre maintenant »), s'il a une carte dans le Vocabulaire.
   const cartes = O.cartesDeLAide(ctx(avant), aide.es);
   const duLivre = cartes.filter(c => !c.moi);
@@ -220,19 +217,6 @@ for (const m of avecAide) {
   P.restaurer(vide);
 }
 
-// Mes mots connus (connus.js) : leurs formes, et l'aide cachée.
-for (const [w, attendu] of [["domingos", true], ["Domingo", true], ["cuantas", true], ["tardes", true], ["perdona", true], ["perdón", false], ["lunes", false]]) {
-  ok(estConnu(w) === attendu, `connus.js : « ${w} » ${attendu ? "devrait" : "ne devrait pas"} être connu`);
-}
-{
-  P.restaurer(vide);
-  const c = ctx(["U1-L1"]);
-  ok(O.aideOreille(c, { id: "y", es: "no entiendo", lecon: "U1-L1", ex: "Perdona, no entiendo.", exAide: "perdona = pardon (U25-L4)" }) === null,
-    "perdona est dans mes mots connus : pas d'aide sur la carte 5");
-  ok(O.aideOreille(c, { id: "z", es: "más despacio", lecon: "U1-L1", ex: "Hablas muy rápido.", exAide: "rápido = vite (U8-L1)" })?.es === "rápido",
-    "rápido n'est pas dans mes mots connus : l'aide reste");
-}
-
 // ——— la liste des unités 3 à 25, pour le prof ———
 const fichier = path.join(racine, "..", "EXEMPLES-A-CORRIGER.md");
 const parUnite = Object.groupBy(aCorriger, x => x.lecon.replace(/-L\d+$/, ""));
@@ -257,7 +241,7 @@ for (const [unite, liste] of Object.entries(parUnite).sort((a, b) => rangLecon(a
 fs.writeFileSync(fichier, lignes.join("\n"));
 
 console.log(`${nbEx} exemples, ${nbAides} aides, ${avecAide.length} aides vérifiées (unités 1 et 2).`);
-if (sansCarte.length) console.log(`Aides sans carte dans le Vocabulaire (seuls la leçon, Mes mots et mes mots connus les cachent) : ${sansCarte.join(" · ")}`);
+if (sansCarte.length) console.log(`Aides sans carte dans le Vocabulaire (seuls la leçon et Mes mots les cachent) : ${sansCarte.join(" · ")}`);
 console.log(`Unités 3 à 25 : ${aCorriger.length} exemples à revoir, listés dans EXEMPLES-A-CORRIGER.md.`);
 console.log(fautes ? `\n${fautes} problème(s).` : "Tout est bon : unités 1 et 2 corrigées, l'aide s'affiche et disparaît dans les 3 cas.");
 process.exit(fautes ? 1 : 0);

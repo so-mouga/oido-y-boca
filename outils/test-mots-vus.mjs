@@ -117,6 +117,8 @@ function vusJusqua(rang) {
   }
   // La grammaire du livre des leçons vues : ses exemples en italique ou en gras (*tengo … años*, *estoy cansado*, **duele**).
   for (const l of LECONS.filter(l => rangLecon(l.id) <= rang)) for (const m of (l.grammaire || "").matchAll(/\*+([^*]+)\*+/g)) for (const w of motsDe(m[1])) { vus.add(w); for (const f of nombres(w)) vus.add(f); }
+  // La phrase clé des leçons vues aussi, comme test-exemples (« Necesito algo para la tos. ¿Tiene algo? » en U7-L6, 1er déc.).
+  for (const l of LECONS.filter(l => rangLecon(l.id) <= rang)) for (const w of motsDe(l.phrase || "")) { vus.add(w); for (const f of nombres(w)) vus.add(f); }
   for (const [k, v] of Object.entries(OUTILS)) if (parseInt(k) <= u) for (const w of v.split(/\s+/).filter(Boolean)) { vus.add(w); for (const f of nombres(w)) vus.add(f); }
   cache.set(rang, vus);
   return vus;

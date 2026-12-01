@@ -14,20 +14,20 @@
 // Le moteur (mots, fausses réponses, points, records, guirlande) est dans jeux.js, sans écran, et se teste avec node.
 // Pendant une partie l'écran n'est pas redessiné : on change seulement ce qui bouge. Rien ici ne touche à la révision des mots.
 
-import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=92";
-import { UNITES } from "../position.js?v=92";
-import { conjuguer, TEMPS, PERSONNES } from "../controles.js?v=92";
-import { mesVerbes, verbesCours } from "../verbes.js?v=92";
-import { motsAMoi, motsAVenir } from "../dico.js?v=92";
-import { cases, apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=92";
-import { dire, taire } from "../voix.js?v=92";
-import { chispa } from "../mascotte.js?v=92";
-import * as J from "../jeux.js?v=92";
-import { ecranDeux } from "./deux.js?v=92";
-import { ecranCaseta, recordCaseta } from "./caseta.js?v=92";
-import { ecranChiringuito, recordChiringuito } from "./chiringuito.js?v=92";
-import { ecranCharla, standCharla } from "./charla.js?v=92";
-import { ecranMision, standMision } from "./missions.js?v=92";
+import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=93";
+import { UNITES } from "../position.js?v=93";
+import { conjuguer, TEMPS, PERSONNES } from "../controles.js?v=93";
+import { mesVerbes, verbesCours } from "../verbes.js?v=93";
+import { motsAMoi, motsAVenir } from "../dico.js?v=93";
+import { cases, apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=93";
+import { dire, taire } from "../voix.js?v=93";
+import { chispa } from "../mascotte.js?v=93";
+import * as J from "../jeux.js?v=93";
+import { ecranDeux } from "./deux.js?v=93";
+import { ecranCaseta, recordCaseta } from "./caseta.js?v=93";
+import { ecranChiringuito, recordChiringuito } from "./chiringuito.js?v=93";
+import { ecranCharla, standCharla } from "./charla.js?v=93";
+import { ecranMision, standMision } from "./missions.js?v=93";
 
 let partie = null;    // la partie en cours
 let derniere = null;  // la dernière partie finie, pour l'écran de fin et le retour dans la salle

@@ -72,7 +72,7 @@ export const EXERCICES = {
   },
   "U1-L5": {
     ecrire: [
-      { consigne: C, fr: "Nosotros ___ con mi suegro el domingo. (comer)", es: ["comemos"], v: "comer", p: 3, trad: "Nous mangeons avec mon beau-père dimanche." },
+      { consigne: C, fr: "Nosotros ___ con mi suegro en Huesca. (comer)", es: ["comemos"], v: "comer", p: 3, trad: "Nous mangeons avec mon beau-père à Huesca." },
       { consigne: T, fr: "Tu as des frères et sœurs ?", es: ["¿Tienes hermanos?"] },
       { consigne: T, fr: "Blanca est ma compagne.", es: ["Blanca es mi pareja."] },
       { consigne: C, fr: "Léo y Dorian ___ en casa. (estar)", es: ["están"], v: "estar", p: 5, trad: "Léo et Dorian sont à la maison." },
@@ -386,7 +386,7 @@ export const EXERCICES = {
         expl: "*estar* + le gérondif. Les verbes en -ar : cocin + **ando** : **está cocinando**." },
     ],
     dire: [
-      { fr: "En ce moment, nous préparons les vacances.", es: "Estamos preparando las vacaciones." },
+      { fr: "En août, nous avons des vacances.", es: "En agosto tenemos vacaciones." },
       { fr: "J'ai un problème avec l'ordinateur.", es: "Tengo un problema con el ordenador." },
       { fr: "Ce pont, on se repose à la maison.", es: "Este puente estamos descansando en casa." },
     ],

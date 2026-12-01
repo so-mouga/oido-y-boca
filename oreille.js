@@ -4,11 +4,10 @@
 // Rien ici ne touche l'écran ni la mémoire : ecrans/pratique.js note, outils/test-oreille.mjs vérifie.
 // note : 3 = Oui, 2 = Avec peine, 1 = Non (comme les autres cartes). Avec un indice, Avec peine au mieux.
 
-import { corriger, mots } from "./corriger.js?v=92";
-import { indexDe, PETITS_MOTS } from "./toucher.js?v=92";
-import { motsAMoi, memeMot } from "./dico.js?v=92";
-import { apprisEnAvance } from "./progression.js?v=92";
-import { estConnu } from "./connus.js?v=92";
+import { corriger, mots } from "./corriger.js?v=93";
+import { indexDe, PETITS_MOTS } from "./toucher.js?v=93";
+import { motsAMoi, memeMot } from "./dico.js?v=93";
+import { apprisEnAvance } from "./progression.js?v=93";
 
 // Les petits mots qu'on n'entend presque pas (« Petit mot oublié : a »).
 export const PETITS = new Set(("a al de del en el la lo los las le les un una unos unas y e o u me te se nos os mi tu su mis tus sus "
@@ -105,12 +104,9 @@ export function cartesDeLAide(ctx, es) {
 // L'aide se cache toute seule (Kevin, 1er déc.) quand : la leçon de l'aide est faite ; ou j'ai appris le mot en avance
 // (« L'apprendre maintenant », ou « M'entraîner sur ce mot » qui le fait aussi) ; ou le mot est dans Mes mots.
 // Sinon elle reste. Pas de bouton « je connais ».
-// Et aussi quand le mot est dans « mes mots connus » (connus.js) : tous ses mots, sauf les tout petits (« cerca de » : cerca).
 export function aideCachee(ctx, aide) {
   if (aide.lecon && ctx.pos.faites.has(aide.lecon)) return true;
   if (!aide.es) return false;
-  const pleins = mots(aide.es, false).filter(w => !PETITS.has(w));
-  if (pleins.length && pleins.every(estConnu)) return true;
   const cartes = cartesDeLAide(ctx, aide.es);
   if (cartes.some(c => c.moi || (!c.moi && apprisEnAvance(c.id)))) return true;
   const miens = motsAMoi();
