@@ -9,9 +9,9 @@
 // La mémoire de chaque carte est dans progression.js (etat.mots), sous la clé du mot pour la carte 1, « id#3 », « id#4 »
 // pour les phrases et « id#o » pour la carte 5. Chaque carte a son propre rythme ; une seule carte par mot et par jour.
 
-import { conjuguer, ORDRE_TEMPS } from "./controles.js?v=93";
-import { verbeDe } from "./dico.js?v=93";
-import { INTERVALLES, apprisEnAvance } from "./progression.js?v=93";
+import { conjuguer, ORDRE_TEMPS } from "./controles.js?v=94";
+import { verbeDe } from "./dico.js?v=94";
+import { INTERVALLES, apprisEnAvance } from "./progression.js?v=94";
 
 // Le jour d'où compte la carte 1 d'un mot jamais revu : le jour de sa leçon, de son apprentissage en avance, ou de son ajout (mes mots).
 export const departDe = ctx => m => m.moi ? m.le : apprisEnAvance(m.id) || ctx.pos.dateFaite[m.lecon];
@@ -53,8 +53,41 @@ function formesDe(m) {
       formes.add(f);
       if (reste && !reste.includes("…")) formes.add(`${f} ${reste}`);
     }
+    // L'impératif avec tú (U8) : « ¡Lávate las manos! », « ¡Ponte el abrigo! », « ¡Date prisa! ».
+    const imp = imperatifTu(vb.inf, vb.d, vb.se);
+    if (imp) {
+      formes.add(imp);
+      if (reste && !reste.includes("…")) formes.add(`${imp} ${reste}`);
+    }
   }
   return [...formes].sort((a, b) => b.length - a.length);
+}
+
+// L'impératif avec tú, comme le livre l'enseigne en U8 : la forme « il » du présent (habla, come), les 8 irréguliers
+// de U8-L2, et pour un verbe en -se, le pronom collé à la fin avec l'accent qui garde l'appui (lava → lávate, pon → ponte).
+const IMPERATIF_IRR = { venir: "ven", poner: "pon", salir: "sal", hacer: "haz", decir: "di", ir: "ve", tener: "ten", ser: "sé" };
+const FORTE = /[aeoáéó]/;
+function accentuer(f) {
+  if (/[áéíóú]/.test(f)) return f;
+  const groupes = [...f.matchAll(/[aeiou]+/g)].flatMap(g => {
+    // Deux voyelles fortes de suite ne font pas une seule syllabe (« pasea » : pa-se-a).
+    const morceaux = [];
+    let debut = 0;
+    for (let i = 1; i < g[0].length; i++) if (FORTE.test(g[0][i - 1]) && FORTE.test(g[0][i])) { morceaux.push({ t: g[0].slice(debut, i), i: g.index + debut }); debut = i; }
+    morceaux.push({ t: g[0].slice(debut), i: g.index + debut });
+    return morceaux;
+  });
+  if (groupes.length < 2) return f;
+  const g = groupes[groupes.length - 2]; // l'appui de la forme sans pronom : l'avant-dernière syllabe
+  const k = [...g.t].findIndex(c => FORTE.test(c));
+  const pos = g.i + (k >= 0 ? k : g.t.length - 1);
+  return f.slice(0, pos) + { a: "á", e: "é", i: "í", o: "ó", u: "ú" }[f[pos]] + f.slice(pos + 1);
+}
+export function imperatifTu(inf, d, se = false) {
+  let f = IMPERATIF_IRR[inf];
+  if (!f) { try { f = conjuguer(inf, 2, d, "present"); } catch { return null; } }
+  if (!f || /\s/.test(f)) return null;
+  return se ? accentuer(f) + "te" : f;
 }
 
 // La phrase à trou : l'exemple du Sheet avec le mot remplacé par « ___ ». Renvoie { phrase, reponse } ou null

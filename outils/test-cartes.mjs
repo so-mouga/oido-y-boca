@@ -45,6 +45,15 @@ egal(C.trouDe(desde), { phrase: "Vivo en Huesca ___ cinco años.", reponse: "des
 egal(C.trouDe(llamarse), { phrase: "Me ___ Kevin y mi pareja se llama Blanca.", reponse: "llamo" }, "trou d'un verbe conjugué");
 egal(C.trouDe(ciudad)?.reponse, "ciudad", "trou d'un nom sans article");
 egal(C.trouDe({ es: "el hermano / la hermana", ex: "¿Tienes hermanos?", categorie: "nom" })?.reponse, "hermanos", "trou au pluriel");
+// L'impératif avec tú (U8, 1er déc.) : régulier, les 8 irréguliers, et les verbes en -se avec l'accent.
+for (const [inf, se, attendu] of [["lavar", true, "lávate"], ["sentar", true, "siéntate"], ["poner", true, "ponte"], ["quitar", true, "quítate"],
+  ["dar", true, "date"], ["acostar", true, "acuéstate"], ["vestir", true, "vístete"], ["ir", true, "vete"], ["hablar", false, "habla"],
+  ["venir", false, "ven"], ["hacer", false, "haz"], ["decir", false, "di"], ["tener", false, "ten"], ["ser", false, "sé"], ["salir", false, "sal"]]) {
+  const d = { sentar: "ie", acostar: "ue", vestir: "i" }[inf];
+  egal(C.imperatifTu(inf, d, se), attendu, `impératif de ${inf}${se ? "se" : ""}`);
+}
+egal(C.trouDe({ es: "lavarse las manos", ex: "¡Lávate las manos antes de comer!", categorie: "verbe" })?.reponse, "Lávate las manos", "trou d'un impératif en -se");
+egal(C.trouDe({ es: "darse prisa", ex: "¡Date prisa, Léo, que llegamos tarde!", categorie: "expression" })?.reponse, "Date prisa", "trou d'une expression à l'impératif");
 egal(C.trouDe({ es: "al lado de", ex: "El baño está al lado del dormitorio.", categorie: "mot-outil" })?.reponse, "al lado del", "de → del");
 egal(C.trouDe({ es: "hace frío", ex: "Hoy hace mucho frío.", categorie: "expression" }), null, "mot introuvable : pas de phrase à trou (ni carte 5)");
 egal(C.nbCartes(desde), 4, "desde hace : 4 cartes (1, 3, 4 et 5)");
