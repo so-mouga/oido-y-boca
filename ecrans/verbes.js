@@ -5,16 +5,16 @@
 // Pas de chrono ni de record ici (ce sera la « Course de conjugaison » des jeux). Rien ne touche à la révision des mots.
 // Ici aussi : les boutons « Je l'apprends », « + » et « Je le sais » de la page Verbes et des fiches du Dico.
 
-import { esc, md, ICONES } from "../ui.js?v=89";
-import { corriger } from "../corriger.js?v=89";
-import { PERSONNES, formesSurlignees, TEMPS } from "../controles.js?v=89";
-import { verbesCours, mesVerbes, trouverVerbe, tirerSerie, libelle, sensDe, tempsVus, tempsVu } from "../verbes.js?v=89";
-import { sortirDesCours } from "../motsencours.js?v=89";
-import { mettreEnCours, verbeEnCours, verbesEnCours, seriesJustes, noterSerieVerbes, apprendreEnAvance, derniereSerie } from "../progression.js?v=89";
-import { motVu } from "../dico.js?v=89";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=89";
-import { vibrer, son } from "../retours.js?v=89";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=89";
+import { esc, md, ICONES } from "../ui.js?v=90";
+import { corriger } from "../corriger.js?v=90";
+import { PERSONNES, formesSurlignees, TEMPS } from "../controles.js?v=90";
+import { verbesCours, mesVerbes, trouverVerbe, tirerSerie, libelle, sensDe, tempsVus, tempsVu } from "../verbes.js?v=90";
+import { sortirDesCours } from "../motsencours.js?v=90";
+import { mettreEnCours, verbeEnCours, verbesEnCours, seriesJustes, noterSerieVerbes, apprendreEnAvance, derniereSerie } from "../progression.js?v=90";
+import { motVu } from "../dico.js?v=90";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=90";
+import { vibrer, son } from "../retours.js?v=90";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=90";
 
 // Plus de limite au nombre de verbes en cours (Q10-16) : une série en prend VERBES_PAR_SERIE, d'abord ceux jamais
 // travaillés en série (souvent tout juste ajoutés), puis ceux travaillés il y a le plus longtemps. Chaque verbe revient ainsi

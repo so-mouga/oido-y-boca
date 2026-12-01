@@ -8,8 +8,8 @@
 // Une phrase : { fr, es: [réponses acceptées], expl } ; pour le présent, { fr, v, p, es } et l'explication
 // se construit toute seule à partir du verbe (v) et de la personne (p : 0 = yo … 5 = ellos).
 
-import { md } from "./ui.js?v=89";
-import { VERBES } from "./regles.js?v=89";
+import { md } from "./ui.js?v=90";
+import { VERBES } from "./regles.js?v=90";
 
 export const PERSONNES = ["yo", "tú", "él, ella", "nosotros", "vosotros", "ellos, ellas"];
 const PRONOMS = ["me", "te", "se", "nos", "os", "se"]; // les verbes en -se
@@ -350,7 +350,7 @@ export const CONTROLES = {
             { fr: "¿Dónde ___ tú?", v: "vivir", p: 1, es: ["vives"] },
             { fr: "Mi cuñada ___ en Galicia.", v: "vivir", p: 2, es: ["vive"] },
             { fr: "Vosotros ___ en un piso.", v: "vivir", p: 4, es: ["vivís"] },
-            { fr: "Mi hermana pequeña ___ en París.", v: "vivir", p: 2, es: ["vive"] },
+            { fr: "Mi hermana ___ en París.", v: "vivir", p: 2, es: ["vive"] },
           ],
           [
             { fr: "Yo ___ francés.", v: "ser", p: 0, es: ["soy"] },
@@ -373,7 +373,7 @@ export const CONTROLES = {
           { fr: "Blanca ___ española.", es: ["es"], expl: "*Ser* : la nationalité." },
           { fr: "¿Tú ___ francés?", es: ["eres"], expl: "*Ser* : la nationalité." },
           { fr: "Blanca ___ mi pareja.", es: ["es"], expl: "*Ser* : qui est la personne (la relation)." },
-          { fr: "Huesca ___ una ciudad pequeña.", es: ["es"], expl: "*Ser* : dire ce qu'est une chose." },
+          { fr: "Huesca ___ una ciudad de España.", es: ["es"], expl: "*Ser* : dire ce qu'est une chose." },
           { fr: "Yo ___ en mi despacho.", es: ["estoy"], expl: ESTAR_LIEU },
           { fr: "Mi hermana ___ en París.", es: ["está"], expl: ESTAR_LIEU },
           { fr: "Blanca y yo ___ cansados.", es: ["estamos"], expl: "*Estar* : un état du moment (la fatigue)." },

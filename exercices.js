@@ -23,7 +23,7 @@ export const EXERCICES = {
       { consigne: T, fr: "Je ne comprends pas.", es: ["No entiendo."] },
       { consigne: T, fr: "Tu peux parler plus lentement ?", es: ["¿Puedes hablar más despacio?"] },
       { consigne: C, fr: "Nosotros ___ francés en casa. (hablar)", es: ["hablamos"], v: "hablar", p: 3, trad: "Nous parlons français à la maison." },
-      { consigne: T, fr: "Comment on dit « fourchette » en espagnol ?", es: ["¿Cómo se dice fourchette en español?"] },
+      { consigne: T, fr: "Blanca, comment on dit « gracias » en français ?", es: ["Blanca, ¿cómo se dice «gracias» en francés?", "Blanca, ¿cómo se dice gracias en francés?"] },
     ],
     dire: [
       { fr: "Je ne comprends pas. Tu peux parler plus lentement ?", es: "No entiendo. ¿Puedes hablar más despacio?" },
@@ -49,12 +49,12 @@ export const EXERCICES = {
       { consigne: T, fr: "J'habite à Huesca depuis cinq ans.", es: ["Vivo en Huesca desde hace cinco años."] },
       { consigne: C, fr: "Nosotros ___ en un piso. (vivir)", es: ["vivimos"], v: "vivir", p: 3, trad: "Nous habitons dans un appartement." },
       { consigne: T, fr: "Tu habites dans un appartement ou dans une maison ?", es: ["¿Vives en un piso o en una casa?"] },
-      { consigne: T, fr: "Huesca est une petite ville.", es: ["Huesca es una ciudad pequeña.", "Huesca es una pequeña ciudad."] },
+      { consigne: T, fr: "Huesca est une petite ville.", es: ["Huesca es una ciudad pequeña.", "Huesca es una pequeña ciudad."], sens: "pequeña = petite" }, // un mot en avance (U4-L1), avec son aide
     ],
     dire: [
       { fr: "Nous habitons dans un appartement, en ville.", es: "Vivimos en un piso, en la ciudad." },
       { fr: "Où est-ce que tu habites ?", es: "¿Dónde vives?" },
-      { fr: "Ma petite sœur habite à Paris.", es: "Mi hermana pequeña vive en París." },
+      { fr: "Ma petite sœur habite à Paris. (petite = pequeña)", es: "Mi hermana pequeña vive en París." },
     ],
   },
   "U1-L4": {
@@ -79,8 +79,8 @@ export const EXERCICES = {
     ],
     dire: [
       { fr: "Blanca est ma compagne. Nous nous marions en juin.", es: "Blanca es mi pareja. Nos casamos en junio." },
-      { fr: "Tes cousins viennent au mariage ?", es: "¿Vienen tus primos a la boda?" },
-      { fr: "Ce dimanche, nous mangeons avec mon beau-père.", es: "Este domingo comemos con mi suegro." },
+      { fr: "J'ai beaucoup de cousins en France.", es: "Tengo muchos primos en Francia." },
+      { fr: "Nous mangeons avec mon beau-père à Huesca.", es: "Comemos con mi suegro en Huesca." },
     ],
   },
   "U1-L6": {

@@ -134,7 +134,7 @@ export const BONUS = {
       { fr: "Yo ___ mucho, pero no hablo mucho.", v: "leer", p: 0, sens: "lire", trad: "Je lis beaucoup, mais je ne parle pas beaucoup." },
       { fr: "Léo y Dorian también ___ en Huesca.", v: "estudiar", p: 5, sens: "étudier", trad: "Léo et Dorian étudient aussi à Huesca." },
       { fr: "¿Tú ya ___ en español?", v: "escribir", p: 1, sens: "écrire", trad: "Tu écris déjà en espagnol ?" },
-      { fr: "Mi hermana pequeña todavía ___ en francés.", v: "responder", p: 2, sens: "répondre", trad: "Ma petite sœur répond encore en français." },
+      { fr: "Mi hermana pequeña todavía ___ en francés.", v: "responder", p: 2, sens: "répondre", mot: "pequeña = petite", trad: "Ma petite sœur répond encore en français." },
       { fr: "Nosotros ___ el piso porque vivimos en una casa.", v: "vender", p: 3, sens: "vendre", trad: "Nous vendons l'appartement parce que nous habitons dans une maison." },
       { fr: "Vosotros también ___ un piso.", v: "buscar", p: 4, sens: "chercher", trad: "Vous aussi, vous cherchez un appartement." },
       { fr: "Yo también ___ a mi suegro.", v: "ayudar", p: 0, sens: "aider", trad: "Moi aussi, j'aide mon beau-père." },
