@@ -4,16 +4,16 @@
 //    à voix haute (un appui pour commencer, un pour arrêter), la réécouter à côté du modèle.
 // Rien n'est écrit dans le Sheet : c'est le prof qui note le vrai contrôle.
 
-import { esc, md, dateCourte, ICONES, barreOnglets } from "../ui.js?v=96";
-import { UNITES } from "../position.js?v=96";
-import { CONTROLES, nbQuestions } from "../controles.js?v=96";
-import { resultatControle, textePresentation, garderPresentation } from "../progression.js?v=96";
-import { ecranEcritControle } from "./pratique.js?v=96";
+import { esc, md, dateCourte, ICONES, barreOnglets } from "../ui.js?v=97";
+import { UNITES } from "../position.js?v=97";
+import { CONTROLES, nbQuestions } from "../controles.js?v=97";
+import { resultatControle, textePresentation, garderPresentation } from "../progression.js?v=97";
+import { ecranEcritControle } from "./pratique.js?v=97";
 import {
   enregistrementPossible, demarrerEnregistrement, arreterEnregistrement, effacerEnregistrement, aUnEnregistrement,
-} from "../enregistrement.js?v=96";
-import { arreterLecture } from "../lecture.js?v=96";
-import { vibrer, son } from "../retours.js?v=96";
+} from "../enregistrement.js?v=97";
+import { arreterLecture } from "../lecture.js?v=97";
+import { vibrer, son } from "../retours.js?v=97";
 
 const SECURITE = 180; // secondes : l'enregistrement s'arrête tout seul si on oublie de l'arrêter
 const TOUR = 2 * Math.PI * 82; // le périmètre de l'anneau du chrono

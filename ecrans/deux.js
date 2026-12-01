@@ -9,13 +9,13 @@
 // Ici, pas seulement les mots connus : ces jeux servent aussi à apprendre (décidé avec Kevin). Les mots gardés entrent
 // dans « Tes mots à revoir » (5 par jour au plus, tous jeux confondus). Le contenu des thèmes et les gages sont dans themes.js.
 
-import { esc, ICONES, barreOnglets } from "../ui.js?v=96";
-import { motsAMoi, motsAVenir, memeMot } from "../dico.js?v=96";
-import { apprisEnAvance, apprendreEnAvance, ajouterMonMot, etatJeux, garderJeux } from "../progression.js?v=96";
-import { taire } from "../voix.js?v=96";
-import { chispa } from "../mascotte.js?v=96";
-import { THEMES, GAGES } from "../themes.js?v=96";
-import * as J from "../jeux.js?v=96";
+import { esc, ICONES, barreOnglets } from "../ui.js?v=97";
+import { motsAMoi, motsAVenir, memeMot } from "../dico.js?v=97";
+import { apprisEnAvance, apprendreEnAvance, ajouterMonMot, etatJeux, garderJeux } from "../progression.js?v=97";
+import { taire } from "../voix.js?v=97";
+import { chispa } from "../mascotte.js?v=97";
+import { THEMES, GAGES } from "../themes.js?v=97";
+import * as J from "../jeux.js?v=97";
 
 const $ = (s, r = document) => r.querySelector(s);
 const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;

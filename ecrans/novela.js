@@ -9,14 +9,14 @@
 // - Les 4 parties : leur titre ne se montre qu'une fois la partie commencée.
 // Les chapitres sont dans novela.js, fabriqué par roman/vers-appli.mjs.
 
-import { esc, ICONES, barreOnglets } from "../ui.js?v=96";
-import { CHAPITRES, PARTIES, TITRE, TOTAL, NOMS, FEMMES } from "../novela.js?v=96";
-import { phrases, morceaux } from "../lectures.js?v=96";
-import { etatNovela, noterNovela } from "../progression.js?v=96";
-import { phraseTouchable } from "../toucher.js?v=96";
-import { taire } from "../voix.js?v=96";
-import { vibrer } from "../retours.js?v=96";
-import { lecteur } from "./lectures.js?v=96";
+import { esc, ICONES, barreOnglets } from "../ui.js?v=97";
+import { CHAPITRES, PARTIES, TITRE, TOTAL, NOMS, FEMMES } from "../novela.js?v=97";
+import { phrases, morceaux } from "../lectures.js?v=97";
+import { etatNovela, noterNovela } from "../progression.js?v=97";
+import { phraseTouchable } from "../toucher.js?v=97";
+import { taire } from "../voix.js?v=97";
+import { vibrer } from "../retours.js?v=97";
+import { lecteur } from "./lectures.js?v=97";
 
 const svg = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ICONE_LIVRE = svg('<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>');
@@ -95,9 +95,10 @@ function ecranListe(ctx) {
 }
 
 // Le texte, paragraphe par paragraphe ; chaque mot se touche (la traduction écrite pour le chapitre).
+// Un mot appris ou ajouté à Mes mots garde d'où il vient (« Mi novela, ch. 12 »), montré dans « Appris en plus ».
 function corps(ctx, c) {
   const t = pret(c);
-  return c.texte.map(p => `<p>${phrases(p).map(ph => phraseTouchable(ctx, ph, { gloses: morceaux(ph, t).map(m => ({ ...m, g: m.g ?? undefined })) })).join(" ")}</p>`).join("");
+  return c.texte.map(p => `<p>${phrases(p).map(ph => phraseTouchable(ctx, ph, { gloses: morceaux(ph, t).map(m => ({ ...m, g: m.g ?? undefined })), via: `Mi novela, ch. ${c.n}` })).join(" ")}</p>`).join("");
 }
 
 // Le cadre « Mots nouveaux » : toucher un mot le fait entendre.

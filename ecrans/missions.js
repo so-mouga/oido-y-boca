@@ -7,14 +7,14 @@
 // Pas de chrono, pas de points, pas de record. Seulement des mots déjà vus (chantier 28) : pas de « Je le garde ».
 // Le moteur (pluriel, genre, pièges, choix du jour, correction) est dans missions.js.
 
-import { esc, ICONES, barreOnglets } from "../ui.js?v=96";
-import { apprisEnAvance, etatJeux, garderJeux } from "../progression.js?v=96";
-import { dire, taire } from "../voix.js?v=96";
-import { chispa } from "../mascotte.js?v=96";
-import * as J from "../jeux.js?v=96";
-import { hasardDuJour } from "../charla.js?v=96";
-import * as M from "../missions.js?v=96";
-import { DUOS } from "../duos.js?v=96";
+import { esc, ICONES, barreOnglets } from "../ui.js?v=97";
+import { apprisEnAvance, etatJeux, garderJeux } from "../progression.js?v=97";
+import { dire, taire } from "../voix.js?v=97";
+import { chispa } from "../mascotte.js?v=97";
+import * as J from "../jeux.js?v=97";
+import { hasardDuJour } from "../charla.js?v=97";
+import * as M from "../missions.js?v=97";
+import { DUOS } from "../duos.js?v=97";
 
 const $ = (s, r = document) => r.querySelector(s);
 const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;

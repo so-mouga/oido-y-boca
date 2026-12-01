@@ -1108,8 +1108,7 @@ mark .tx-mot.touche { box-shadow: none; }
 .du-prof { font-size: 13px; line-height: 1.4; }
 
 /* ── Mi novela (chantier 30) : le bloc en haut des Lectures, la liste, un chapitre ── */
-.nv-bloc { background: var(--marine); color: var(--sun-ground); border-radius: 22px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
-.nv-bloc::after { content: ""; position: absolute; right: -36px; top: -36px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgba(249,218,140,.32), transparent 65%); pointer-events: none; }
+.nv-bloc { background: var(--marine); color: var(--sun-ground); border-radius: 22px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
 .nv-bloc .k { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--sun-halo); }
 .nv-roman { font-family: Georgia, "Times New Roman", serif; font-size: 22px; line-height: 1.15; }
 .nv-chap { background: #1F3A63; border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 3px; color: var(--sun-ground); }
