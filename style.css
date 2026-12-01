@@ -1106,3 +1106,40 @@ mark .tx-mot.touche { box-shadow: none; }
 .phrase-perso .k { font-size: 11px; font-weight: 600; color: var(--sun-ink); text-transform: uppercase; letter-spacing: .04em; }
 .origine { color: var(--muted); }
 .du-prof { font-size: 13px; line-height: 1.4; }
+
+/* ── Mi novela (chantier 30) : le bloc en haut des Lectures, la liste, un chapitre ── */
+.nv-bloc { background: var(--marine); color: var(--sun-ground); border-radius: 22px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
+.nv-bloc::after { content: ""; position: absolute; right: -36px; top: -36px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgba(249,218,140,.32), transparent 65%); pointer-events: none; }
+.nv-bloc .k { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--sun-halo); }
+.nv-roman { font-family: Georgia, "Times New Roman", serif; font-size: 22px; line-height: 1.15; }
+.nv-chap { background: #1F3A63; border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 3px; color: var(--sun-ground); }
+.nv-chap small { font-size: 12px; color: #C9D3E4; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.nv-chap .neuf { background: var(--sun); color: var(--marine); border-radius: 6px; padding: 1px 6px; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.nv-chap b { font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 400; }
+.nv-go { background: var(--sun); color: var(--marine); border-radius: 13px; padding: 12px; font-weight: 600; font-size: 15px; text-align: center; }
+.nv-go:active { background: var(--sun-halo); }
+.nv-attente { font-size: 14px; color: #C9D3E4; line-height: 1.4; }
+.nv-barre { height: 6px; border-radius: 3px; background: #34507A; overflow: hidden; }
+.nv-barre i { display: block; height: 100%; background: var(--sun-halo); border-radius: 3px; }
+.nv-pied { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #C9D3E4; }
+.nv-pied a { color: var(--sun-halo); text-decoration: underline; text-underline-offset: 3px; }
+.nv-partie h2 { font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 400; margin-bottom: 4px; }
+.nv-ligne .num { width: 28px; height: 28px; border-radius: 8px; background: var(--sun-deep); color: var(--sun-ink); display: grid; place-items: center; font-size: 12.5px; font-weight: 600; flex: none; }
+.nv-ok { color: var(--sage-ink); font-weight: 600; }
+.nv-titre { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+.nv-texte { font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.75; }
+.nv-texte p + p { margin-top: 9px; }
+.nv-cache { display: flex; flex-direction: column; gap: 14px; }
+.nv-cache[hidden] { display: none; }
+.nv-fin { display: flex; flex-direction: column; gap: 10px; border-top: 1px dashed var(--hair); padding-top: 14px; margin-top: 4px; }
+.nv-fleuron { text-align: center; color: var(--sun-ink); letter-spacing: .4em; }
+.nv-pari { background: var(--card); border: 1px solid var(--hair); border-radius: 18px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
+.lectures .nv-pari h2 { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; font-size: 19px; margin: 0; }
+.nv-pari p { font-size: 14px; color: var(--marine-soft); line-height: 1.4; }
+.nv-pari button { text-align: left; background: var(--sun-ground); border: 1px solid var(--hair); border-radius: 13px; padding: 10px 12px; font-size: 14px; color: var(--marine); }
+.nv-pari button.choisi { background: var(--sun-deep); border-color: var(--sun); font-weight: 500; }
+.nv-pari small { font-size: 12px; color: var(--muted); }
+.nv-lu { text-align: center; color: var(--sage-ink); font-weight: 500; }
+.nv-suite { font-size: 14px; color: var(--muted); text-align: center; line-height: 1.45; }
+.nv-suite b { color: var(--marine); font-weight: 500; }
+.nv-page .primaire .i { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }

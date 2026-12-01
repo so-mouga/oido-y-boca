@@ -6,7 +6,7 @@
 const CLE = "oyb.v2";
 export const INTERVALLES = [0, 1, 3, 7, 14, 30, 60]; // jours avant de revoir une carte, selon sa boîte
 
-const VIDE = () => ({ mots: {}, jours: {}, ecoute: 0, controles: {}, presentations: {}, mesMots: [], avance: {}, verbes: { cours: {}, justes: {} }, lectures: {}, jeux: {}, erreurs: {}, difficiles: {} });
+const VIDE = () => ({ mots: {}, jours: {}, ecoute: 0, controles: {}, presentations: {}, mesMots: [], avance: {}, verbes: { cours: {}, justes: {} }, lectures: {}, novela: {}, jeux: {}, erreurs: {}, difficiles: {} });
 let etat = lire();
 
 function lire() {
@@ -217,6 +217,16 @@ export function noterLecture(idTexte, aujourdhui, score, sur, mode = "lu") {
   sauver();
 }
 
+// Mi novela (chantier 30) : { lus: { n° du chapitre: date }, paris: { n°: numéro du pari } }. Pas de score.
+export const etatNovela = () => ({ lus: {}, paris: {}, ...(etat.novela || {}) });
+export function noterNovela(n, aujourdhui, pari) {
+  const nv = etatNovela();
+  nv.lus = { ...nv.lus, [n]: nv.lus[n] || aujourdhui };
+  if (pari !== undefined) nv.paris = { ...nv.paris, [n]: pari };
+  etat.novela = nv;
+  sauver();
+}
+
 // Les jeux (la Feria) : les records, les compteurs, les jours joués, le son coupé, le paquet choisi.
 // La forme de cet objet est décrite dans jeux.js (JEUX_VIDE), qui calcule aussi le nouvel état à la fin d'une partie.
 // Les jeux ne changent jamais « mots » : la révision reste à part.
@@ -300,6 +310,7 @@ export function lireSauvegarde(texte) {
     ...(Array.isArray(d.mesMots) && { mesMots: d.mesMots.filter(m => m && m.id && m.es) }),
     ...(objet(d.avance) && { avance: d.avance }),
     ...(objet(d.lectures) && { lectures: d.lectures }),
+    ...(objet(d.novela) && { novela: d.novela }),
     ...(objet(d.jeux) && { jeux: d.jeux }),
     ...(objet(d.erreurs) && { erreurs: d.erreurs }),
     ...(objet(d.difficiles) && { difficiles: d.difficiles }),

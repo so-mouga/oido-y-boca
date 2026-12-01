@@ -3,16 +3,16 @@
 // Les mots vus (leçons faites, appris en avance, mes mots) ; ceux des leçons à venir seulement dans la recherche,
 // sous « Plus loin dans le livre », et en bas de chaque page, dans « Pas encore vus ». Pas de révision ici : on revoit les mots mélangés, dans « Tes mots à revoir ».
 
-import { esc, md, id, titre, ICONES, barreOnglets, dateCourte } from "../ui.js?v=94";
-import { lecon as trouver } from "../position.js?v=94";
-import { PERSONNES, formesSurlignees, conjuguer, TEMPS, ORDRE_TEMPS, reglesDetaillees } from "../controles.js?v=94";
-import { etatRevision, apprisEnAvance, difficile } from "../progression.js?v=94";
-import { SORTES, sorteDe, motsDuDico, motsAVenir, motVu, chercher, verbeDe, etiquette, REGLES, origineMonMot, rangLecon } from "../dico.js?v=94";
-import { mesVerbes, suggestions } from "../verbes.js?v=94";
-import { motsEnCours, motEnCours, cleDe, MOTS_PAR_SEANCE, nbQuestions, PAR_MOT } from "../motsencours.js?v=94";
-import { htmlCartes } from "./cartesmot.js?v=94";
-import { ligneDe, nouvellesDuProf, blocages } from "../astuces.js?v=94";
-import { phraseTouchable } from "../toucher.js?v=94";
+import { esc, md, id, titre, ICONES, barreOnglets, dateCourte } from "../ui.js?v=95";
+import { lecon as trouver } from "../position.js?v=95";
+import { PERSONNES, formesSurlignees, conjuguer, TEMPS, ORDRE_TEMPS, reglesDetaillees } from "../controles.js?v=95";
+import { etatRevision, apprisEnAvance, difficile } from "../progression.js?v=95";
+import { SORTES, sorteDe, motsDuDico, motsAVenir, motVu, chercher, verbeDe, etiquette, REGLES, origineMonMot, rangLecon } from "../dico.js?v=95";
+import { mesVerbes, suggestions } from "../verbes.js?v=95";
+import { motsEnCours, motEnCours, cleDe, MOTS_PAR_SEANCE, nbQuestions, PAR_MOT } from "../motsencours.js?v=95";
+import { htmlCartes } from "./cartesmot.js?v=95";
+import { ligneDe, nouvellesDuProf, blocages } from "../astuces.js?v=95";
+import { phraseTouchable } from "../toucher.js?v=95";
 
 // La recherche tapée reste là quand on revient d'une fiche.
 let recherche = "";

@@ -11,13 +11,14 @@
 // Dessous, 3 questions (5 pour un texte long) ; à la dernière réponse, le score est enregistré.
 // Tout se passe sur la page (écouteurs posés dans « apres ») : l'écran n'est pas redessiné pendant la lecture.
 
-import { esc, ICONES, barreOnglets, dateCourte } from "../ui.js?v=94";
-import { uniteCourante } from "../position.js?v=94";
-import { NIVEAUX, TEXTES, SORTES, FEUILLETON, texte as trouver, niveauDe, nbMots, phrases, phrasesDe, morceaux } from "../lectures.js?v=94";
-import { resultatLecture, noterLecture } from "../progression.js?v=94";
-import { vibrer } from "../retours.js?v=94";
-import { phraseTouchable, pourLaVoix } from "../toucher.js?v=94";
-import { dire, taire } from "../voix.js?v=94";
+import { esc, ICONES, barreOnglets, dateCourte } from "../ui.js?v=95";
+import { uniteCourante } from "../position.js?v=95";
+import { NIVEAUX, TEXTES, SORTES, FEUILLETON, texte as trouver, niveauDe, nbMots, phrases, phrasesDe, morceaux } from "../lectures.js?v=95";
+import { resultatLecture, noterLecture } from "../progression.js?v=95";
+import { vibrer } from "../retours.js?v=95";
+import { phraseTouchable, pourLaVoix } from "../toucher.js?v=95";
+import { dire, taire } from "../voix.js?v=95";
+import { blocNovela } from "./novela.js?v=95";
 
 // L'unité où j'en suis (Noël compte comme la fin de l'unité 8), et donc mon niveau.
 const uniteDuMoment = pos => uniteCourante(pos).n ?? 8;
@@ -79,7 +80,9 @@ function ecranListe(ctx, ouvert) {
     onglet: "livre",
     html: `<main class="colonne lectures">
         <header class="nav-haut"><a class="retour" href="#/livre/-">${ICONES.retour}Le livre</a></header>
-        <div><h1>Lectures</h1><p class="sous">Lis-les, ou écoute-les sans voir le texte. Seulement ce que tu as vu dans le livre.</p></div>
+        <div><h1>Lectures</h1></div>
+        ${blocNovela(ctx)}
+        <p class="sous">Les textes courts : lis-les, ou écoute-les sans voir le texte. Seulement ce que tu as vu dans le livre.</p>
         <section class="lx-ton" aria-label="Ton niveau">
           <span class="k">Ton niveau</span><h2>Niveau ${nvMien.n} · ${unitesDe(nvMien)}</h2>
           <ul class="lx-textes">${nvMien.textes.map(t => ligneTexte(t, unite)).join("")}</ul>
@@ -168,7 +171,7 @@ function ecranTexte(ctx, t, demande) {
 // « Tout d'un coup » dit le reste du texte à la suite. « Lent » : la voix à 0,6 au lieu de 0,9.
 // Qui parle : un rond de couleur (jaune, bleu, vert dans l'ordre d'arrivée ; gris pour le narrateur).
 // Une réplique de dialogue (un paragraphe dit par un personnage de « parle ») se dit en entier : « Hola. Me llamo Tomás. »
-function lecteur(t, zone, mini) {
+export function lecteur(t, zone, mini) {
   const dites = [];
   for (const d of phrasesDe(t)) {
     const der = dites.at(-1);

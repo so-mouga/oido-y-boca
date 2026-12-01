@@ -1,29 +1,30 @@
 // Oído y Boca : le livre dans ta poche.
 // Charge le tableau, calcule la position dans le livre, puis affiche l'écran demandé par l'adresse (#/…).
 
-import { chargerTableau } from "./donnees.js?v=94";
-import { calculerPosition, LECONS, isoDuJour } from "./position.js?v=94";
-import { cocher, cases, monterEcoute, modeApercu, exporter, lireSauvegarde, restaurer, prendreCarte } from "./progression.js?v=94";
-import { ECOUTES } from "./ecoute.js?v=94";
-import { preparerVoix } from "./voix.js?v=94";
-import { basculerLecture, arreterLecture } from "./lecture.js?v=94";
-import { vibrer } from "./retours.js?v=94";
-import { esc, dateCourte, barreOnglets } from "./ui.js?v=94";
-import { suivreClavier, marquerDebords } from "./clavier.js?v=94";
-import { actionToucher, envoiToucher, suivreBulle, fermerBulle } from "./ecrans/bulle.js?v=94";
-import { ecranAujourdhui } from "./ecrans/aujourdhui.js?v=94";
-import { ecranLivre } from "./ecrans/livre.js?v=94";
-import { ecranLecon } from "./ecrans/lecon.js?v=94";
-import { ecranSoir, ecranBlanca, ecranGuia, actionOtra, actionBlanca, envoiApunte, brouillonNota, guardarNota, leconDuSoir } from "./ecrans/soir.js?v=94";
-import { ecranPratique, ecranBonus, ecranErreurs, actionPratique, microAppui, microRelache } from "./ecrans/pratique.js?v=94";
-import { ecranControle, actionControle } from "./ecrans/controle.js?v=94";
-import { ecranDico, majRecherche, majRecherchePage } from "./ecrans/dico.js?v=94";
-import { ecranVerbes, actionVerbes, verifierVerbe } from "./ecrans/verbes.js?v=94";
-import { ecranMots, actionMots, verifierMot } from "./ecrans/motsencours.js?v=94";
-import { ecranMesMots, ecranSemaine, envoiMesMots, actionMesMots } from "./ecrans/mesmots.js?v=94";
-import { ecranLectures } from "./ecrans/lectures.js?v=94";
-import { ecranJeux } from "./ecrans/jeux.js?v=94";
-import { envoyerGoogle, envoyerSoirs, surveillerGoogle, actionGoogle, rafraichirCarnet, brancherAstuces } from "./sauvegarde-google.js?v=94";
+import { chargerTableau } from "./donnees.js?v=95";
+import { calculerPosition, LECONS, isoDuJour } from "./position.js?v=95";
+import { cocher, cases, monterEcoute, modeApercu, exporter, lireSauvegarde, restaurer, prendreCarte } from "./progression.js?v=95";
+import { ECOUTES } from "./ecoute.js?v=95";
+import { preparerVoix } from "./voix.js?v=95";
+import { basculerLecture, arreterLecture } from "./lecture.js?v=95";
+import { vibrer } from "./retours.js?v=95";
+import { esc, dateCourte, barreOnglets } from "./ui.js?v=95";
+import { suivreClavier, marquerDebords } from "./clavier.js?v=95";
+import { actionToucher, envoiToucher, suivreBulle, fermerBulle } from "./ecrans/bulle.js?v=95";
+import { ecranAujourdhui } from "./ecrans/aujourdhui.js?v=95";
+import { ecranLivre } from "./ecrans/livre.js?v=95";
+import { ecranLecon } from "./ecrans/lecon.js?v=95";
+import { ecranSoir, ecranBlanca, ecranGuia, actionOtra, actionBlanca, envoiApunte, brouillonNota, guardarNota, leconDuSoir } from "./ecrans/soir.js?v=95";
+import { ecranPratique, ecranBonus, ecranErreurs, actionPratique, microAppui, microRelache } from "./ecrans/pratique.js?v=95";
+import { ecranControle, actionControle } from "./ecrans/controle.js?v=95";
+import { ecranDico, majRecherche, majRecherchePage } from "./ecrans/dico.js?v=95";
+import { ecranVerbes, actionVerbes, verifierVerbe } from "./ecrans/verbes.js?v=95";
+import { ecranMots, actionMots, verifierMot } from "./ecrans/motsencours.js?v=95";
+import { ecranMesMots, ecranSemaine, envoiMesMots, actionMesMots } from "./ecrans/mesmots.js?v=95";
+import { ecranLectures } from "./ecrans/lectures.js?v=95";
+import { ecranNovela } from "./ecrans/novela.js?v=95";
+import { ecranJeux } from "./ecrans/jeux.js?v=95";
+import { envoyerGoogle, envoyerSoirs, surveillerGoogle, actionGoogle, rafraichirCarnet, brancherAstuces } from "./sauvegarde-google.js?v=95";
 
 const app = document.getElementById("app");
 let ctx = null;
@@ -71,6 +72,7 @@ const ECRANS = {
   "mes-mots": ecranMesMots,
   semaine: ecranSemaine,
   lectures: ecranLectures,
+  novela: ecranNovela,
   jeux: ecranJeux,
 };
 

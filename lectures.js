@@ -625,7 +625,7 @@ export const nbMots = t => t.texte.join(" ").match(/\p{L}+/gu).length;
 export function phrasesDe(t) {
   return t.texte.flatMap((par, p) => {
     const qui = t.parle ? t.parle[p] || "" : t.de || "";
-    return phrases(par).map(ph => ({ ph, qui, femme: FEMMES.has(qui), p }));
+    return phrases(par).map(ph => ({ ph, qui, femme: (t.femmes || FEMMES).has(qui), p }));
   });
 }
 
@@ -642,7 +642,7 @@ export function morceaux(phrase, tx) {
   const sortie = [];
   for (let i = 0; i < jetons.length;) {
     const j = jetons[i];
-    if (!/\p{L}/u.test(j) || NOMS.has(minuscule(j))) { sortie.push({ t: j }); i++; continue; }
+    if (!/\p{L}/u.test(j) || NOMS.has(minuscule(j)) || tx.noms?.has(minuscule(j))) { sortie.push({ t: j }); i++; continue; }
     // Le plus long groupe connu, jusqu'à 10 mots (avec seulement des espaces entre eux).
     let trouve = null;
     for (let n = 10; n >= 1 && !trouve; n--) {
