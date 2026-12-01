@@ -11,14 +11,14 @@
 // Dessous, 3 questions (5 pour un texte long) ; à la dernière réponse, le score est enregistré.
 // Tout se passe sur la page (écouteurs posés dans « apres ») : l'écran n'est pas redessiné pendant la lecture.
 
-import { esc, ICONES, barreOnglets, dateCourte } from "../ui.js?v=97";
-import { uniteCourante } from "../position.js?v=97";
-import { NIVEAUX, TEXTES, SORTES, FEUILLETON, texte as trouver, niveauDe, nbMots, phrases, phrasesDe, morceaux } from "../lectures.js?v=97";
-import { resultatLecture, noterLecture } from "../progression.js?v=97";
-import { vibrer } from "../retours.js?v=97";
-import { phraseTouchable, pourLaVoix } from "../toucher.js?v=97";
-import { dire, taire } from "../voix.js?v=97";
-import { blocNovela } from "./novela.js?v=97";
+import { esc, ICONES, barreOnglets, dateCourte } from "../ui.js?v=98";
+import { uniteCourante } from "../position.js?v=98";
+import { NIVEAUX, TEXTES, SORTES, FEUILLETON, texte as trouver, niveauDe, nbMots, phrases, phrasesDe, morceaux } from "../lectures.js?v=98";
+import { resultatLecture, noterLecture } from "../progression.js?v=98";
+import { vibrer } from "../retours.js?v=98";
+import { phraseTouchable, pourLaVoix } from "../toucher.js?v=98";
+import { dire, taire } from "../voix.js?v=98";
+import { blocNovela } from "./novela.js?v=98";
 
 // L'unité où j'en suis (Noël compte comme la fin de l'unité 8), et donc mon niveau.
 const uniteDuMoment = pos => uniteCourante(pos).n ?? 8;
