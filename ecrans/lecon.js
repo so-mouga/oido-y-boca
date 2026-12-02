@@ -5,12 +5,12 @@
 // (#/lecon/U1-L3/exercice) : pas de « Commencer », et le lien du haut te remet sur la même question.
 // Ouverte depuis le Dico (#/lecon/U1-L3/dico) : tout est là, et le lien du haut ramène au mot.
 
-import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=99";
-import { lecon as trouver } from "../position.js?v=99";
-import { EXERCICES } from "../exercices.js?v=99";
-import { BONUS } from "../bonus.js?v=99";
-import { htmlCartes } from "./cartesmot.js?v=99";
-import { lignesDe, texteDansLaLecon } from "../regles.js?v=99";
+import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=100";
+import { lecon as trouver } from "../position.js?v=100";
+import { EXERCICES } from "../exercices.js?v=100";
+import { BONUS } from "../bonus.js?v=100";
+import { htmlCartes } from "./cartesmot.js?v=100";
+import { lignesDe, texteDansLaLecon } from "../regles.js?v=100";
 
 const bouton = (texte, cls = "") =>
   `<button class="ecoute ${cls}" data-dire="${esc(texte)}" aria-label="Écouter : ${esc(texte)}" aria-pressed="false">${ICONES.lecture}</button>`;

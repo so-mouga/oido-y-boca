@@ -9,9 +9,9 @@
 // La mémoire de chaque carte est dans progression.js (etat.mots), sous la clé du mot pour la carte 1, « id#3 », « id#4 »
 // pour les phrases et « id#o » pour la carte 5. Chaque carte a son propre rythme ; une seule carte par mot et par jour.
 
-import { conjuguer, ORDRE_TEMPS } from "./controles.js?v=99";
-import { verbeDe } from "./dico.js?v=99";
-import { INTERVALLES, apprisEnAvance } from "./progression.js?v=99";
+import { conjuguer, ORDRE_TEMPS } from "./controles.js?v=100";
+import { verbeDe } from "./dico.js?v=100";
+import { INTERVALLES, apprisEnAvance } from "./progression.js?v=100";
 
 // Le jour d'où compte la carte 1 d'un mot jamais revu : le jour de sa leçon, de son apprentissage en avance, ou de son ajout (mes mots).
 export const departDe = ctx => m => m.moi ? m.le : apprisEnAvance(m.id) || ctx.pos.dateFaite[m.lecon];
@@ -59,6 +59,12 @@ function formesDe(m) {
       formes.add(imp);
       if (reste && !reste.includes("…")) formes.add(`${imp} ${reste}`);
     }
+    // L'impératif négatif avec tú (U22-L3) : « ¡No toques! », « No molestes ».
+    const neg = imperatifNoTu(vb.inf, vb.d);
+    if (neg) {
+      formes.add(neg);
+      if (reste && !reste.includes("…")) formes.add(`${neg} ${reste}`);
+    }
   }
   // Un infinitif avec un pronom collé (« pasarlo bien ») : le pronom passe devant le verbe conjugué (« lo pasamos bien »).
   const colle = brut.trim().match(/^(\p{L}+?[aeií]r)(lo|la|los|las|le|les)(\s|$)/u);
@@ -102,6 +108,17 @@ export function imperatifTu(inf, d, se = false) {
   if (!f) { try { f = conjuguer(inf, 2, d, "present"); } catch { return null; } }
   if (!f || /\s/.test(f)) return null;
   return se ? accentuer(f) + "te" : f;
+}
+
+// L'impératif négatif avec tú (U22-L3) : la forme « yo » du présent, son -o remplacé par -es (verbes en -ar) ou -as (-er, -ir),
+// avec l'orthographe qui garde le son (tocar → toques, pegar → pegues, cruzar → cruces). Les verbes sans -o (soy, voy…) : rien.
+export function imperatifNoTu(inf, d) {
+  let yo;
+  try { yo = conjuguer(inf, 0, d, "present"); } catch { return null; }
+  if (!yo || !/^\p{L}+o$/u.test(yo)) return null;
+  const r = yo.slice(0, -1);
+  if (!inf.endsWith("ar")) return r + "as";
+  return r.replace(/c$/, "qu").replace(/g$/, "gu").replace(/z$/, "c") + "es";
 }
 
 // La phrase à trou : l'exemple du Sheet avec le mot remplacé par « ___ ». Renvoie { phrase, reponse } ou null

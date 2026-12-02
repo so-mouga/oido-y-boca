@@ -53,6 +53,12 @@ for (const [inf, se, attendu] of [["lavar", true, "lávate"], ["sentar", true, "
   egal(C.imperatifTu(inf, d, se), attendu, `impératif de ${inf}${se ? "se" : ""}`);
 }
 egal(C.trouDe({ es: "lavarse las manos", ex: "¡Lávate las manos antes de comer!", categorie: "verbe" })?.reponse, "Lávate las manos", "trou d'un impératif en -se");
+// L'impératif négatif avec tú (U22-L3, 2 déc.) : -ar → -es, -er/-ir → -as, l'orthographe, et rien pour les verbes sans -o.
+for (const [inf, d, attendu] of [["gritar", , "grites"], ["molestar", , "molestes"], ["tocar", , "toques"], ["pegar", , "pegues"], ["cruzar", , "cruces"],
+  ["jugar", "ue", "juegues"], ["hacer", , "hagas"], ["comer", , "comas"], ["ir", , null], ["ser", , null]])
+  egal(C.imperatifNoTu(inf, d), attendu, `impératif négatif de ${inf}`);
+egal(C.trouDe({ es: "tocar", ex: "¡No toques eso, Léo!", categorie: "verbe" })?.reponse, "toques", "trou d'un impératif négatif");
+egal(C.trouDe({ es: "hacer caso", ex: "Dorian, quiero que me hagas caso.", categorie: "expression" })?.reponse, "hagas caso", "trou d'une expression à l'impératif négatif");
 // Un infinitif avec un pronom collé (U12-L6, 1er déc.) : le pronom passe devant le verbe conjugué.
 egal(C.trouDe({ es: "pasarlo bien", ex: "El sábado lo pasamos bien.", categorie: "expression" })?.reponse, "lo pasamos bien", "trou d'un infinitif avec pronom collé");
 egal(C.trouDe({ es: "darse prisa", ex: "¡Date prisa, Léo, que llegamos tarde!", categorie: "expression" })?.reponse, "Date prisa", "trou d'une expression à l'impératif");
