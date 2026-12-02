@@ -2,8 +2,8 @@
 // Un seul son à la fois. Le bouton qui joue s'allume (barres de son qui bougent) ;
 // le toucher à nouveau arrête la lecture ; il s'éteint tout seul à la fin.
 
-import { dire, taire } from "./voix.js?v=98";
-import { reecouterEnregistrement, arreterReecoute } from "./enregistrement.js?v=98";
+import { dire, taire } from "./voix.js?v=99";
+import { reecouterEnregistrement, arreterReecoute } from "./enregistrement.js?v=99";
 
 let actif = null;
 

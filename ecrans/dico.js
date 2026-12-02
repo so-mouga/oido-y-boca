@@ -3,16 +3,16 @@
 // Les mots vus (leçons faites, appris en avance, mes mots) ; ceux des leçons à venir seulement dans la recherche,
 // sous « Plus loin dans le livre », et en bas de chaque page, dans « Pas encore vus ». Pas de révision ici : on revoit les mots mélangés, dans « Tes mots à revoir ».
 
-import { esc, md, id, titre, ICONES, barreOnglets, dateCourte } from "../ui.js?v=98";
-import { lecon as trouver } from "../position.js?v=98";
-import { PERSONNES, formesSurlignees, conjuguer, TEMPS, ORDRE_TEMPS, reglesDetaillees } from "../controles.js?v=98";
-import { etatRevision, apprisEnAvance, difficile, sourceAvance, tousAppris, oublierAvance, remettreAvance } from "../progression.js?v=98";
-import { SORTES, sorteDe, motsDuDico, motsAVenir, motVu, chercher, verbeDe, etiquette, REGLES, origineMonMot, rangLecon, motsHors, dansMesExemples } from "../dico.js?v=98";
-import { mesVerbes, suggestions } from "../verbes.js?v=98";
-import { motsEnCours, motEnCours, cleDe, MOTS_PAR_SEANCE, nbQuestions, PAR_MOT } from "../motsencours.js?v=98";
-import { htmlCartes } from "./cartesmot.js?v=98";
-import { ligneDe, nouvellesDuProf, blocages } from "../astuces.js?v=98";
-import { phraseTouchable } from "../toucher.js?v=98";
+import { esc, md, id, titre, ICONES, barreOnglets, dateCourte } from "../ui.js?v=99";
+import { lecon as trouver } from "../position.js?v=99";
+import { PERSONNES, formesSurlignees, conjuguer, TEMPS, ORDRE_TEMPS, reglesDetaillees } from "../controles.js?v=99";
+import { etatRevision, apprisEnAvance, difficile, sourceAvance, tousAppris, oublierAvance, remettreAvance } from "../progression.js?v=99";
+import { SORTES, sorteDe, motsDuDico, motsAVenir, motVu, chercher, verbeDe, etiquette, REGLES, origineMonMot, rangLecon, motsHors, dansMesExemples } from "../dico.js?v=99";
+import { mesVerbes, suggestions } from "../verbes.js?v=99";
+import { motsEnCours, motEnCours, cleDe, MOTS_PAR_SEANCE, nbQuestions, PAR_MOT } from "../motsencours.js?v=99";
+import { htmlCartes } from "./cartesmot.js?v=99";
+import { ligneDe, nouvellesDuProf, blocages } from "../astuces.js?v=99";
+import { phraseTouchable } from "../toucher.js?v=99";
 
 // La recherche tapée reste là quand on revient d'une fiche.
 let recherche = "";
