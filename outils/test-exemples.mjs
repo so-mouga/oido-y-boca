@@ -26,8 +26,11 @@ globalThis.localStorage = { getItem: k => memoire[k] ?? null, setItem: (k, v) =>
 
 const { lireCsv, versMots } = await import(path.join(tmp, "donnees.js"));
 const { conjuguer, TEMPS } = await import(path.join(tmp, "controles.js"));
-const { verbeDe, rangLecon } = await import(path.join(tmp, "dico.js"));
-const { LECONS } = await import(path.join(tmp, "position.js"));
+const { verbeDe } = await import(path.join(tmp, "dico.js"));
+const { LECONS, rangPlan, finUnitePlan, debutUnite } = await import(path.join(tmp, "position.js"));
+// « Déjà vu » suit l'ordre où Kevin fait les leçons (PLAN_JUIN, 3 déc. 2026), plus celui du livre : rangPlan dans position.js.
+// Le « u » des fonctions ci-dessous est ce rang (« dès l'unité 5 » = dès la 1re leçon faite de U5 : debutUnite(5)).
+const rangLecon = rangPlan;
 const { NOMS } = await import(path.join(tmp, "lectures.js"));
 const { trouDe } = await import(path.join(tmp, "cartes.js"));
 const O = await import(path.join(tmp, "oreille.js"));
@@ -88,11 +91,11 @@ function formes(v, d, rang, u, se) {
     if (rangLecon(def.lecon) > rang) continue;
     for (let p = 0; p < 6; p++) { try { for (const w of motsDe(conjuguer(v, p, d, t))) out.add(w); } catch { /* inconnu du moteur */ } }
   }
-  if (u >= 5) {
+  if (u >= debutUnite(5)) {
     const r = inf.slice(0, -2);
     out.add(GERONDIFS[inf] || (inf.endsWith("ar") ? r + "ando" : /[aeo]$/.test(r) ? r + "yendo" : r + "iendo"));
   }
-  if (se && u >= 3) for (const pr of ["me", "te", "se", "nos", "os"]) out.add(inf + pr);
+  if (se && u >= debutUnite(3)) for (const pr of ["me", "te", "se", "nos", "os"]) out.add(inf + pr);
   out.add(inf); out.add(v);
   return out;
 }
@@ -100,7 +103,7 @@ function formes(v, d, rang, u, se) {
 const cache = new Map();
 function vusJusqua(rang) {
   if (cache.has(rang)) return cache.get(rang);
-  const u = uniteDe(LECONS.find(l => rangLecon(l.id) === rang)?.id || "U25");
+  const u = rang;
   const vus = new Set();
   const avecNombres = w => { vus.add(w); for (const f of nombres(w)) vus.add(f); };
   for (const m of mots.filter(m => rangLecon(m.lecon) <= rang)) {
@@ -122,7 +125,7 @@ function vusJusqua(rang) {
     for (const m of (l.grammaire || "").matchAll(/\*+([^*]+)\*+/g)) for (const w of motsDe(m[1])) avecNombres(w);
     for (const w of motsDe(l.phrase)) avecNombres(w);
   }
-  for (const [k, v] of Object.entries(OUTILS)) if (parseInt(k) <= u) for (const w of v.split(/\s+/).filter(Boolean)) avecNombres(w);
+  for (const [k, v] of Object.entries(OUTILS)) if (debutUnite(parseInt(k)) <= u) for (const w of v.split(/\s+/).filter(Boolean)) avecNombres(w);
   cache.set(rang, vus);
   return vus;
 }
@@ -131,7 +134,7 @@ function colle(w, connu, u) {
   for (const c of CLITIQUES) {
     if (!w.endsWith(c) || w.length - c.length < 2) continue;
     const base = w.slice(0, -c.length);
-    if (u >= 10 && (connu(base) || connu(sansAccent(base)))) return true;
+    if (u >= debutUnite(10) && (connu(base) || connu(sansAccent(base)))) return true;
   }
   return false;
 }
@@ -146,8 +149,8 @@ for (const m of mots) {
   nbEx++;
   // Un mot d'une leçon plus loin dans la même unité compte comme vu (Kevin, 1er déc. : « Toute l'unité ») : la carte 5 arrive
   // au plus tôt 4 ou 5 jours après la leçon du mot, l'unité est alors bien avancée (comme test-mots-vus, Q10-12).
-  const u = uniteDe(m.lecon);
-  const rang = Math.max(rangLecon(m.lecon), ...LECONS.filter(l => uniteDe(l.id) === u).map(l => rangLecon(l.id)));
+  const rang = finUnitePlan(m.lecon);
+  const u = rang;
   const vus = vusJusqua(rang);
   // Le mot de la carte, même conjugué à un temps ou une forme pas encore vus (« Me visto… », « meriendan ») : c'est lui qu'on apprend.
   const duMot = new Set(motsDe(trouDe(m)?.reponse));

@@ -7,31 +7,31 @@
 // Sert aussi à la partie écrite d'un contrôle blanc (#/controle/U1/ecrit) : sans indice,
 // avec l'explication de la règle après chaque réponse, et un bilan par thème à la fin.
 
-import { esc, md, id, ICONES } from "../ui.js?v=102";
-import { lecon as trouver } from "../position.js?v=102";
-import { EXERCICES } from "../exercices.js?v=102";
-import { corriger } from "../corriger.js?v=102";
-import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon } from "../progression.js?v=102";
-import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=102";
-import { jugerMot, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=102";
-import { dire } from "../voix.js?v=102";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=102";
-import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=102";
+import { esc, md, id, ICONES } from "../ui.js?v=103";
+import { lecon as trouver } from "../position.js?v=103";
+import { EXERCICES } from "../exercices.js?v=103";
+import { corriger } from "../corriger.js?v=103";
+import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon } from "../progression.js?v=103";
+import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=103";
+import { jugerMot, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=103";
+import { dire } from "../voix.js?v=103";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=103";
+import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=103";
 // Le micro « On me comprend ? » répond plus tard : l'écran se redessine par cet événement (écouté dans app.js).
 const redessiner = () => window.dispatchEvent(new Event("oyb-redessiner"));
-import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=102";
-import { RESERVE } from "../erreurs-phrases.js?v=102";
-import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=102";
-import { BONUS } from "../bonus.js?v=102";
-import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=102";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=102";
-import { entrerSiBloque } from "../motsencours.js?v=102";
-import { phraseTouchable, marquesDe } from "../toucher.js?v=102";
-import { vibrer, son } from "../retours.js?v=102";
+import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=103";
+import { RESERVE } from "../erreurs-phrases.js?v=103";
+import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=103";
+import { BONUS } from "../bonus.js?v=103";
+import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=103";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=103";
+import { entrerSiBloque } from "../motsencours.js?v=103";
+import { phraseTouchable, marquesDe } from "../toucher.js?v=103";
+import { vibrer, son } from "../retours.js?v=103";
 import {
   enregistrementPossible, demarrerEnregistrement, arreterEnregistrement,
   effacerEnregistrement, aUnEnregistrement,
-} from "../enregistrement.js?v=102";
+} from "../enregistrement.js?v=103";
 
 const mouvementReduit = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pause = ms => new Promise(r => setTimeout(r, ms));

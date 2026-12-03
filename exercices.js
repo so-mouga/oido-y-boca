@@ -662,9 +662,9 @@ export const EXERCICES = {
       { consigne: C, fr: "¿Y vosotros? ¿Dónde ___? (vivir)", es: ["vivís"], v: "vivir", p: 4 },
     ],
     dire: [
-      { fr: "Bonjour, je suis Kevin, le fiancé de Blanca. Ravi de te connaître.", es: "Hola, soy Kevin, el novio de Blanca. Encantado de conocerte." },
+      { fr: "Bonjour, je suis Kevin, le fiancé de Blanca. Ravi de te connaître.", es: "Hola, soy Kevin, el novio de Blanca. Encantado de conocerte.", sens: "el novio = le fiancé" },
       { fr: "En Espagne, le temps à table après le repas est très long.", es: "En España la sobremesa es muy larga." },
-      { fr: "Tu as des enfants ? Quel âge ont-ils ?", es: "¿Tienes hijos? ¿Cuántos años tienen?" },
+      { fr: "Tu as des enfants ? Quel âge ont-ils ?", es: "¿Tienes hijos? ¿Cuántos años tienen?", sens: "los hijos = les enfants" },
     ],
   },
   // ── Unité 9 : le passé composé (t: "pc"). L'indice dit le temps : « (ir, passé composé) ». ──

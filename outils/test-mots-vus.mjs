@@ -20,8 +20,11 @@ globalThis.localStorage = { getItem: k => memoire[k] ?? null, setItem: (k, v) =>
 
 const { lireCsv, versMots } = await import(path.join(tmp, "donnees.js"));
 const { conjuguer, TEMPS, CONTROLES } = await import(path.join(tmp, "controles.js"));
-const { verbeDe, rangLecon } = await import(path.join(tmp, "dico.js"));
-const { LECONS } = await import(path.join(tmp, "position.js"));
+const { verbeDe } = await import(path.join(tmp, "dico.js"));
+const { LECONS, rangPlan, finUnitePlan, debutUnite } = await import(path.join(tmp, "position.js"));
+// « Déjà vu » suit l'ordre où Kevin fait les leçons (PLAN_JUIN, 3 déc. 2026), plus celui du livre : rangPlan dans position.js.
+// Le « u » des fonctions ci-dessous est ce rang (« dès l'unité 5 » = dès la 1re leçon faite de U5 : debutUnite(5)).
+const rangLecon = rangPlan;
 const { EXERCICES } = await import(path.join(tmp, "exercices.js"));
 const { BONUS } = await import(path.join(tmp, "bonus.js"));
 const { NOMS } = await import(path.join(tmp, "lectures.js"));
@@ -65,7 +68,10 @@ const nombres = w => [/[aeiouáéó]$/.test(w) ? w + "s" : /[áéíóú][ns]$/.t
   w.endsWith("s") && w.slice(0, -1), w.endsWith("es") && w.slice(0, -2), w.endsWith("eses") && w.slice(0, -4) + "és"].filter(Boolean);
 const PROPRES = new Set([...NOMS, "navidad", "nochebuena", "galicia", "valencia", "francia", "hyères", "toulon", "marignane", "carpentras", "españa", "dragon", "ball",
   // Les mots transparents de la vraie histoire de Kevin (U15), absents du livre : pareils en français (Q13-1, validé par Kevin le 24 nov.).
-  "internet", "metro"]);
+  "internet", "metro",
+  // Les prénoms et les villes des phrases à écrire des cartes (cartes 3 et 4 : d'autres gens que Kevin et sa famille, 3 déc.).
+  "marta", "rosa", "sara", "elena", "carmen", "laura", "lucía", "ana", "clara", "nuria", "sofía", "irene", "isabel", "teresa", "pablo",
+  "hugo", "luis", "mario", "carlos", "javier", "diego", "andrés", "madrid", "valencia", "bilbao", "sevilla", "zaragoza", "barcelona", "londres", "italia"]);
 
 // Les formes d'un verbe aux temps vus à ce rang (gérondif dès U5, « ducharme » dès U3, comme test-lectures.mjs).
 const GERONDIFS = { dormir: "durmiendo", pedir: "pidiendo", servir: "sirviendo", vestir: "vistiendo", decir: "diciendo", venir: "viniendo", poder: "pudiendo", preferir: "prefiriendo", ir: "yendo" };
@@ -76,11 +82,11 @@ function formes(v, d, rang, u, se) {
     if (rangLecon(def.lecon) > rang) continue;
     for (let p = 0; p < 6; p++) { try { for (const w of motsDe(conjuguer(v, p, d, t))) out.add(w); } catch { /* inconnu du moteur */ } }
   }
-  if (u >= 5) {
+  if (u >= debutUnite(5)) {
     const r = inf.slice(0, -2);
     out.add(GERONDIFS[inf] || (inf.endsWith("ar") ? r + "ando" : /[aeo]$/.test(r) ? r + "yendo" : r + "iendo"));
   }
-  if (se && u >= 3) for (const pr of ["me", "te", "se", "nos", "os"]) out.add(inf + pr);
+  if (se && u >= debutUnite(3)) for (const pr of ["me", "te", "se", "nos", "os"]) out.add(inf + pr);
   out.add(inf); out.add(v);
   return out;
 }
@@ -89,7 +95,7 @@ function formes(v, d, rang, u, se) {
 const cache = new Map();
 function vusJusqua(rang) {
   if (cache.has(rang)) return cache.get(rang);
-  const u = uniteDe(LECONS.find(l => rangLecon(l.id) === rang)?.id || "U25");
+  const u = rang;
   const vus = new Set();
   for (const m of mots.filter(m => rangLecon(m.lecon) <= rang)) {
     const es = m.es.replace(/\([^)]*\)/g, " ").replace(/=.*/, " ");
@@ -119,7 +125,7 @@ function vusJusqua(rang) {
   for (const l of LECONS.filter(l => rangLecon(l.id) <= rang)) for (const m of (l.grammaire || "").matchAll(/\*+([^*]+)\*+/g)) for (const w of motsDe(m[1])) { vus.add(w); for (const f of nombres(w)) vus.add(f); }
   // La phrase clé des leçons vues aussi, comme test-exemples (« Necesito algo para la tos. ¿Tiene algo? » en U7-L6, 1er déc.).
   for (const l of LECONS.filter(l => rangLecon(l.id) <= rang)) for (const w of motsDe(l.phrase || "")) { vus.add(w); for (const f of nombres(w)) vus.add(f); }
-  for (const [k, v] of Object.entries(OUTILS)) if (parseInt(k) <= u) for (const w of v.split(/\s+/).filter(Boolean)) { vus.add(w); for (const f of nombres(w)) vus.add(f); }
+  for (const [k, v] of Object.entries(OUTILS)) if (debutUnite(parseInt(k)) <= u) for (const w of v.split(/\s+/).filter(Boolean)) { vus.add(w); for (const f of nombres(w)) vus.add(f); }
   cache.set(rang, vus);
   return vus;
 }
@@ -158,7 +164,7 @@ function colle(w, connu, u) {
   for (const c of CLITIQUES) {
     if (!w.endsWith(c) || w.length - c.length < 2) continue;
     const base = w.slice(0, -c.length);
-    if (u >= 10 && (connu(base) || connu(sansAccent(base)))) return true;
+    if (u >= debutUnite(10) && (connu(base) || connu(sansAccent(base)))) return true;
     if (/[aeií]r$/.test(base) && CLITIQUES.some(c2 => c2 !== c && connu(base + c2))) return true;
   }
   return false;
@@ -166,8 +172,8 @@ function colle(w, connu, u) {
 const fautes = []; // { ou, lecon, phrase, mots }
 function verifier(ou, lecon, q, phraseEspagnole) {
   // Un mot de la même unité, même d'une leçon un peu plus loin, est accepté (Q10-12) : l'unité se fait en une semaine avec le prof.
-  const rang = Math.max(rangLecon(lecon), ...LECONS.filter(l => uniteDe(l.id) === uniteDe(lecon)).map(l => rangLecon(l.id)));
-  const u = uniteDe(lecon);
+  const rang = finUnitePlan(lecon);
+  const u = rang;
   const vus = vusJusqua(rang), d = donnes(q, rang, u);
   // Un mot donné par la question se reconnaît aussi quand son pluriel prend un accent (« joven » → jóvenes).
   const dSans = new Set([...d].map(sansAccent));
@@ -184,15 +190,50 @@ for (const [lecon, b] of Object.entries(BONUS)) {
   // Une phrase sans trou est écrite en français (« Écris en lettres », « Il est 4 h 15 ») : seule la réponse compte.
   for (const q of b.phrases || []) verifier("bonus", lecon, q, q.fr.includes("___"));
 }
+// Les phrases à écrire des cartes (cartes 3 et 4, colonnes « phrase 1 » et « phrase 2 » du Sheet) : on donne le français,
+// Kevin doit produire l'espagnol ; un mot jamais vu y fait rater à coup sûr (3 déc.). Les mots de leur aide comptent comme donnés.
+// Le mot de la carte compte comme donné, même conjugué (« ¿Dorian se viste solo? » pour vestirse) : c'est lui qu'on apprend.
+for (const m of mots) {
+  const vb = /^\p{L}+[aeií]r(se)?(\s|$)/u.test(m.es.trim()) ? verbeDe({ ...m, categorie: "verbe" }) : null;
+  for (const p of m.phrases || []) if (p.es?.length) verifier("carte", m.lecon, { fr: p.fr, es: p.es, mot: [p.aide, m.es].filter(Boolean).join(" · "), v: vb?.v, d: vb?.d }, false);
+}
 for (const [idU, c] of Object.entries(CONTROLES)) {
   const derniere = LECONS.filter(l => l.unite.id === idU).at(-1)?.id;
   for (const t of c.ecrit) for (const g of t.groupes || []) for (const q of g) verifier("contrôle", derniere, q, q.fr.includes("___"));
 }
 
-const parLecon = Object.groupBy(fautes, f => f.lecon);
-for (const [lecon, fs_] of Object.entries(parLecon).sort((a, b) => rangLecon(a[0]) - rangLecon(b[0]))) {
+// Avant Noël, l'ordre du plan est celui du livre : les exercices, le bonus et le contrôle y étaient déjà justes, une faute fait
+// échouer le test. Le reste est listé dans ../PHRASES-A-CORRIGER.md, dans l'ordre où Kevin fera les leçons, à corriger avant d'y
+// arriver : les leçons déplacées par le plan (Noël, U16-L1, U9, U5…), et les phrases à écrire des cartes, vérifiées pour la
+// première fois le 3 déc. Quand une leçon est corrigée, avancer LIMITE (et faire bloquer les cartes) pour qu'elle reste juste.
+// 3 déc. : U1 à U3 et Noël corrigés (cartes comprises) : tout ce qui vient avant U16-L1 fait maintenant échouer le test.
+const LIMITE = "U16-L1";
+const bloque = f => rangLecon(f.lecon) < rangLecon(LIMITE);
+const bloquantes = fautes.filter(bloque);
+const aRevoir = fautes.filter(f => !bloque(f));
+const parLecon = liste => Object.entries(Object.groupBy(liste, f => f.lecon)).sort((a, b) => rangLecon(a[0]) - rangLecon(b[0]));
+for (const [lecon, fs_] of parLecon(bloquantes)) {
   console.log(`\n${lecon}`);
   for (const f of fs_) console.log(`  ✗ [${f.ou}] ${f.phrase}   ← pas encore vu : ${f.mots.join(", ")}`);
 }
-console.log(fautes.length ? `\n${fautes.length} phrase(s) avec un mot pas encore vu.` : "\nTout est bon : chaque mot est déjà vu à sa leçon.");
-process.exit(fautes.length ? 1 : 0);
+const cell = t => (t || "").replace(/\|/g, "\\|");
+const lignes = [
+  "# Les phrases à revoir dans le nouvel ordre (PLAN_JUIN)",
+  "",
+  `*Écrit par \`appli/outils/test-mots-vus.mjs\` le ${new Date().toISOString().slice(0, 10)}, dans l'ordre où Kevin fera les leçons.*`,
+  "",
+  "La règle : un mot pas encore vu **dans l'ordre du plan** (pas celui du livre). Les phrases **à écrire** (carte, exercice, à dire) : "
+    + "réécrire, ou mettre l'aide visible. Le **bonus** (la phrase est sous les yeux) : l'aide « mot = sens » suffit.",
+  "",
+  `${aRevoir.length} phrases à revoir.`,
+  "",
+];
+for (const [lecon, fs_] of parLecon(aRevoir)) {
+  lignes.push(`## ${lecon} (${fs_.length})`, "", "| Sorte | Phrase | Pas encore vu |", "|---|---|---|");
+  for (const f of fs_) lignes.push(`| ${f.ou} | ${cell(f.phrase)} | ${cell(f.mots.join(", "))} |`);
+  lignes.push("");
+}
+fs.writeFileSync(path.join(racine, "..", "PHRASES-A-CORRIGER.md"), lignes.join("\n"));
+console.log(`\n${aRevoir.length} phrase(s) à revoir, listées dans PHRASES-A-CORRIGER.md (dans l'ordre du plan).`);
+console.log(bloquantes.length ? `\n${bloquantes.length} phrase(s) avec un mot pas encore vu avant ${LIMITE}.` : `Tout est bon : avant ${LIMITE}, les cartes, les exercices, le bonus et le contrôle n'ont que des mots déjà vus.`);
+process.exit(bloquantes.length ? 1 : 0);

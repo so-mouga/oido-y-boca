@@ -2,7 +2,7 @@
 // Fait = une ligne de type « leçon » pour cette leçon. L'appli n'ouvre que ce qui est fait.
 // Chantier 22 : la prochaine séance avec le prof (leçon, contrôle, consolidation ou oral), dans l'ordre du prof (prochaineSeance).
 
-import { PARTIES } from "./livre.js?v=102";
+import { PARTIES } from "./livre.js?v=103";
 
 export const UNITES = PARTIES.flatMap(p => p.unites.map(u => ({ ...u, partie: p.n })));
 export const LECONS = UNITES.flatMap(u => u.lecons.map(l => ({ ...l, unite: u, partie: u.partie })));
@@ -124,6 +124,23 @@ export const PLAN_JUIN = [
   ...L("U13", 1, 2, 3, 4), C("U13"), ...L("U14", 1, 2, 3, 5), C("U14"), ...L("U15", 1, 2, 3, 4, 5), C("U15"),
   ...L("U23", 1, 2, 3, 4, 5), C("U23"), ...L("U24", 1, 2, 3, 4, 5), C("U24"),
 ];
+// ── « Déjà vu » dans l'ordre où Kevin fait les leçons (décidé le 3 déc. 2026) ──
+// Le rang d'une leçon : sa place dans le plan, puis les leçons reportées dans l'ordre du livre. À utiliser partout à la place
+// du numéro du livre pour décider si un mot est déjà vu. Pour l'instant : test-exemples et test-mots-vus.
+const ORDRE_FAIT = [...PLAN_JUIN.filter(id => PAR_ID[id]), ...LECONS.map(l => l.id).filter(id => !PLAN_JUIN.includes(id))];
+const RANG_PLAN = Object.fromEntries(ORDRE_FAIT.map((id, i) => [id, i]));
+export const rangPlan = id => RANG_PLAN[id] ?? 1e6;
+// « Toute l'unité compte comme vue » (Q10-12) : le rang de la dernière leçon de la même unité faite d'un seul tenant
+// (U7-L1 : jusqu'à U7-L6, sans U7-L2 et L3, reportées ; U16-L1 : elle seule ; U16-L2 : jusqu'à U16-L5, après le mariage).
+export function finUnitePlan(id) {
+  const l = PAR_ID[id];
+  if (!l) return rangPlan(id);
+  const dansLePlan = PLAN_JUIN.includes(id);
+  return Math.max(rangPlan(id), ...l.unite.lecons.filter(x => PLAN_JUIN.includes(x.id) === dansLePlan).map(x => rangPlan(x.id)));
+}
+// « À partir de l'unité N » (le gérondif dès U5, les pronoms collés dès U10…) : le rang de sa première leçon faite.
+export const debutUnite = n => Math.min(...LECONS.filter(l => l.unite.id === `U${n}`).map(l => rangPlan(l.id)));
+
 const UNITE_PAR_ID = Object.fromEntries(UNITES.map(u => [u.id, u]));
 const ETAPES_PLAN = PLAN_JUIN.map(id => {
   const c = id.match(/^(.+)-contrôle$/);
