@@ -5,16 +5,16 @@
 // Pas de chrono ni de record ici (ce sera la « Course de conjugaison » des jeux). Rien ne touche à la révision des mots.
 // Ici aussi : les boutons « Je l'apprends », « + » et « Je le sais » de la page Verbes et des fiches du Dico.
 
-import { esc, md, ICONES } from "../ui.js?v=103";
-import { corriger } from "../corriger.js?v=103";
-import { PERSONNES, formesSurlignees, TEMPS } from "../controles.js?v=103";
-import { verbesCours, mesVerbes, trouverVerbe, tirerSerie, libelle, sensDe, tempsVus, tempsVu } from "../verbes.js?v=103";
-import { sortirDesCours } from "../motsencours.js?v=103";
-import { mettreEnCours, verbeEnCours, verbesEnCours, seriesJustes, noterSerieVerbes, apprendreEnAvance, derniereSerie } from "../progression.js?v=103";
-import { motVu } from "../dico.js?v=103";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=103";
-import { vibrer, son } from "../retours.js?v=103";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=103";
+import { esc, md, ICONES } from "../ui.js?v=104";
+import { corriger } from "../corriger.js?v=104";
+import { PERSONNES, formesSurlignees, TEMPS } from "../controles.js?v=104";
+import { verbesCours, mesVerbes, trouverVerbe, tirerSerie, libelle, sensDe, tempsVus, tempsVu } from "../verbes.js?v=104";
+import { sortirDesCours } from "../motsencours.js?v=104";
+import { mettreEnCours, verbeEnCours, verbesEnCours, seriesJustes, noterSerieVerbes, apprendreEnAvance, derniereSerie } from "../progression.js?v=104";
+import { motVu } from "../dico.js?v=104";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=104";
+import { vibrer, son } from "../retours.js?v=104";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=104";
 
 // Plus de limite au nombre de verbes en cours (Q10-16) : une série en prend VERBES_PAR_SERIE, d'abord ceux jamais
 // travaillés en série (souvent tout juste ajoutés), puis ceux travaillés il y a le plus longtemps. Chaque verbe revient ainsi

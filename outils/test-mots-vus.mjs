@@ -206,8 +206,8 @@ for (const [idU, c] of Object.entries(CONTROLES)) {
 // échouer le test. Le reste est listé dans ../PHRASES-A-CORRIGER.md, dans l'ordre où Kevin fera les leçons, à corriger avant d'y
 // arriver : les leçons déplacées par le plan (Noël, U16-L1, U9, U5…), et les phrases à écrire des cartes, vérifiées pour la
 // première fois le 3 déc. Quand une leçon est corrigée, avancer LIMITE (et faire bloquer les cartes) pour qu'elle reste juste.
-// 3 déc. : U1 à U3 et Noël corrigés (cartes comprises) : tout ce qui vient avant U16-L1 fait maintenant échouer le test.
-const LIMITE = "U16-L1";
+// 3 déc. : U1 à U3, Noël et U16-L1 corrigés (cartes comprises) : tout ce qui vient avant U9-L1 fait maintenant échouer le test.
+const LIMITE = "U9-L1";
 const bloque = f => rangLecon(f.lecon) < rangLecon(LIMITE);
 const bloquantes = fautes.filter(bloque);
 const aRevoir = fautes.filter(f => !bloque(f));
