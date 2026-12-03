@@ -6,14 +6,14 @@
 // (#/lecon/U1-L3/exercice) : pas de « Commencer », les lignes courtes puis le cours plié, et le lien du haut te remet sur la même question.
 // Ouverte depuis le Dico (#/lecon/U1-L3/dico) : tout est là, et le lien du haut ramène au mot.
 
-import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=105";
-import { lecon as trouver } from "../position.js?v=105";
-import { EXERCICES } from "../exercices.js?v=105";
-import { BONUS } from "../bonus.js?v=105";
-import { htmlCartes } from "./cartesmot.js?v=105";
-import { lignesDe, texteDansLaLecon } from "../regles.js?v=105";
-import { COURS } from "../cours.js?v=105";
-import { PERSONNES, formesSurlignees, sixFormes } from "../controles.js?v=105";
+import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=106";
+import { lecon as trouver } from "../position.js?v=106";
+import { EXERCICES } from "../exercices.js?v=106";
+import { BONUS } from "../bonus.js?v=106";
+import { htmlCartes } from "./cartesmot.js?v=106";
+import { lignesDe, texteDansLaLecon } from "../regles.js?v=106";
+import { COURS } from "../cours.js?v=106";
+import { PERSONNES, formesSurlignees, sixFormes } from "../controles.js?v=106";
 
 const bouton = (texte, cls = "") =>
   `<button class="ecoute ${cls}" data-dire="${esc(texte)}" aria-label="Écouter : ${esc(texte)}" aria-pressed="false">${ICONES.lecture}</button>`;

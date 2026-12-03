@@ -342,7 +342,7 @@ export const EXERCICES = {
       { consigne: T, fr: "Aujourd'hui, il fait très froid à Huesca.", es: ["Hoy hace mucho frío en Huesca."] },
       { consigne: C, fr: "En julio hace ___ calor. (très)", es: ["mucho"], expl: "*Calor* est un nom : **mucho** calor. *Muy* va devant un adjectif (*muy cansado*)." },
       { consigne: T, fr: "Il pleut, alors on ne se promène pas.", es: ["Llueve, así que no paseamos.", "Hoy llueve, así que no paseamos."] },
-      { consigne: C, fr: "Dorian es ___ simpático. (très)", es: ["muy"], expl: "*Simpático* est un adjectif : **muy** simpático. *Mucho* va devant un nom (*mucho frío*)." },
+      { consigne: C, fr: "Dorian es ___ simpático. (très)", es: ["muy"], sens: "simpático = sympa", expl: "*Simpático* est un adjectif : **muy** simpático. *Mucho* va devant un nom (*mucho frío*)." },
     ],
     dire: [
       { fr: "Il fait soleil, mais il fait froid.", es: "Hace sol, pero hace frío." },
@@ -372,8 +372,8 @@ export const EXERCICES = {
     ],
     dire: [
       { fr: "Quand est le mariage ? Le 19 juin.", es: "¿Cuándo es la boda? El diecinueve de junio." },
-      { fr: "Combien d'enfants vous avez ? (vosotros)", es: "¿Cuántos hijos tenéis?" },
-      { fr: "Pourquoi tu es fâché, Dorian ?", es: "¿Por qué estás enfadado, Dorian?" },
+      { fr: "Combien d'enfants vous avez ? (vosotros)", es: "¿Cuántos hijos tenéis?", sens: "los hijos = les enfants" },
+      { fr: "Pourquoi tu es fâché, Dorian ?", es: "¿Por qué estás enfadado, Dorian?", sens: "enfadado = fâché" },
     ],
   },
   "U5-L5": {
