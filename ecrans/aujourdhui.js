@@ -2,24 +2,24 @@
 // dessous, « Ta journée », un simple suivi sans case à cocher : ✓ fait, point jaune = maintenant, rond vide = à venir.
 // Chaque ligne se touche pour faire cette chose-là plutôt que celle de la carte.
 
-import { esc, id, dateCourte, ICONES, barreOnglets } from "../ui.js?v=101";
-import { cases, cocher, valeurAvant, niveauEcoute, derniereSauvegarde, fichesErreurs, etatJeux } from "../progression.js?v=101";
-import { carnetActuel, cartesDuJour, faitesAujourdhui } from "../carnet.js?v=101";
-import { ECOUTES, MINUTES_ECOUTE, SANS_TARRETER } from "../ecoute.js?v=101";
-import { EXERCICES } from "../exercices.js?v=101";
-import { controlePret, dernierResultat } from "./controle.js?v=101";
-import { motsDus, PAQUET } from "./pratique.js?v=101";
-import { BONUS } from "../bonus.js?v=101";
-import { motsPourLOral, copieFaite } from "./mesmots.js?v=101";
-import { estOrale } from "../position.js?v=101";
-import { soirRepaso } from "./soir.js?v=101";
-import { googleBranche, envoiRate } from "../sauvegarde-google.js?v=101";
-import { rattraperEntrees, motsEnCours, nbQuestions } from "../motsencours.js?v=101";
-import { importerAstuces } from "../astuces.js?v=101";
-import { missionDuJour } from "./missions.js?v=101";
-import { faiteAujourdhui } from "../missions.js?v=101";
-import { JEUX_VIDE } from "../jeux.js?v=101";
-import { motsAMoi } from "../dico.js?v=101";
+import { esc, id, dateCourte, ICONES, barreOnglets } from "../ui.js?v=102";
+import { cases, cocher, valeurAvant, niveauEcoute, derniereSauvegarde, fichesErreurs, etatJeux } from "../progression.js?v=102";
+import { carnetActuel, cartesDuJour, faitesAujourdhui } from "../carnet.js?v=102";
+import { ECOUTES, MINUTES_ECOUTE, SANS_TARRETER } from "../ecoute.js?v=102";
+import { EXERCICES } from "../exercices.js?v=102";
+import { controlePret, dernierResultat } from "./controle.js?v=102";
+import { motsDus, PAQUET } from "./pratique.js?v=102";
+import { BONUS } from "../bonus.js?v=102";
+import { motsPourLOral, copieFaite } from "./mesmots.js?v=102";
+import { estOrale, MARIAGE } from "../position.js?v=102";
+import { soirRepaso } from "./soir.js?v=102";
+import { googleBranche, envoiRate } from "../sauvegarde-google.js?v=102";
+import { rattraperEntrees, motsEnCours, nbQuestions } from "../motsencours.js?v=102";
+import { importerAstuces } from "../astuces.js?v=102";
+import { missionDuJour } from "./missions.js?v=102";
+import { faiteAujourdhui } from "../missions.js?v=102";
+import { JEUX_VIDE } from "../jeux.js?v=102";
+import { motsAMoi } from "../dico.js?v=102";
 
 const HEURE_SOIR = 18; // « Ce soir avec Blanca » ne monte dans la carte qu'à partir de 18 h
 const mots = n => `${n} mot${n > 1 ? "s" : ""}`;
@@ -170,7 +170,7 @@ export function ecranAujourdhui(ctx) {
   } else if (semaine) {
     journee.push({
       titre: "Leçon avec le prof", fait: false,
-      detail: !pro ? "le livre est terminé" : `${id(pro.lecon.id)} · ${esc(pro.lecon.titre)}`,
+      detail: !pro ? (jour < MARIAGE ? "pas de nouvelle leçon : le discours et les vœux" : "le livre est terminé") : `${id(pro.lecon.id)} · ${esc(pro.lecon.titre)}`,
     });
   }
 

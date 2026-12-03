@@ -11,11 +11,11 @@
 // ni le texte entre parenthèses (« (estar, yo) » : c'est la consigne). Rien de trouvé : « Pas dans ton livre ».
 // L'affichage de la bulle est dans ecrans/bulle.js. Vérifié par outils/test-toucher.mjs.
 
-import { esc } from "./ui.js?v=101";
-import { conjuguer, ORDRE_TEMPS, TEMPS, PERSONNES } from "./controles.js?v=101";
-import { verbeDe, motsAMoi, motVu, normaliser } from "./dico.js?v=101";
-import { verbesConnus } from "./verbes.js?v=101";
-import { GLOSE, NOMS } from "./lectures.js?v=101";
+import { esc } from "./ui.js?v=102";
+import { conjuguer, ORDRE_TEMPS, TEMPS, PERSONNES } from "./controles.js?v=102";
+import { verbeDe, motsAMoi, motVu, normaliser } from "./dico.js?v=102";
+import { verbesConnus } from "./verbes.js?v=102";
+import { GLOSE, NOMS } from "./lectures.js?v=102";
 
 // Les petits mots que le Sheet n'a pas (ou pas seuls) : pronoms, articles, prépositions, nombres, jours…
 // GLOSE (les lectures) d'abord, puis ceux-ci. Un mot du Sheet passe toujours avant.

@@ -2,7 +2,7 @@
 // Fait = une ligne de type « leçon » pour cette leçon. L'appli n'ouvre que ce qui est fait.
 // Chantier 22 : la prochaine séance avec le prof (leçon, contrôle, consolidation ou oral), dans l'ordre du prof (prochaineSeance).
 
-import { PARTIES } from "./livre.js?v=101";
+import { PARTIES } from "./livre.js?v=102";
 
 export const UNITES = PARTIES.flatMap(p => p.unites.map(u => ({ ...u, partie: p.n })));
 export const LECONS = UNITES.flatMap(u => u.lecons.map(l => ({ ...l, unite: u, partie: u.partie })));
@@ -103,15 +103,59 @@ export function prochaineSeance(suivi, prochaine) {
   return prochaine ? { ...base, ...prochaine } : { ...base, type: "fin" };
 }
 
-// La prochaine séance avec le prof : la première leçon non faite dans l'ordre du livre,
-// ou le contrôle d'une unité terminée mais pas encore réussie. Noël seulement la semaine du 21 déc.
+// ── L'ordre jusqu'au mariage (décidé le 3 déc. 2026) ──
+// Il vient de claude/PLAN_JUIN.md (dans le projet du prof), pas du sommaire du livre. SI LE PLAN CHANGE, IL FAUT CHANGER LES DEUX :
+// ce tableau et PLAN_JUIN.md. Le contenu des leçons, lui, reste celui du livre (PROGRAMME.md).
+//   - U16-L1 (ir a) juste après U3-L6, puis l'unité 9, puis l'unité 5 avant la 4 ;
+//   - l'unité 7 réduite à L1, L4, L5, L6, et un seul contrôle pour U7 et U8, écrit « U8-contrôle » dans « Suivi » ;
+//   - les unités 13 et 14 raccourcies, leurs contrôles (« U13-contrôle », « U14-contrôle ») sur les seules leçons faites ;
+//   - puis U15, et les unités du mariage (23 et 24).
+// Tout ce qui n'est pas ici (U7-L2 et L3, U13-L5 et L6, U14-L4 et L6, U16-L2 à L5, les unités 17 à 22 et 25) est reporté :
+// jamais proposé avant le mariage. Après, l'appli reprend l'ordre du livre (prochaineDuLivre).
+export const MARIAGE = "2027-06-19";
+const L = (u, ...n) => n.map(x => `${u}-L${x}`);
+const C = u => `${u}-contrôle`;
+export const PLAN_JUIN = [
+  ...L("U1", 1, 2, 3, 4, 5, 6), C("U1"), ...L("U2", 1, 2, 3, 4, 5), C("U2"),
+  ...L("U3", 1, 2, 3, 4), ...L("Noël", 1, 2, 3), ...L("U3", 5, 6), "U16-L1", C("U3"),
+  ...L("U9", 1, 2, 3, 4, 5), C("U9"), ...L("U5", 1, 2, 3, 4, 5, 6), C("U5"), ...L("U4", 1, 2, 3, 4, 5, 6), C("U4"),
+  ...L("U6", 1, 2, 3, 4, 5, 6), C("U6"), ...L("U7", 1, 4, 5, 6), ...L("U8", 1, 2, 3, 4, 5), C("U8"),
+  ...L("U10", 1, 2, 3, 4, 5, 6), C("U10"), ...L("U11", 1, 2, 3, 4, 5, 6), C("U11"), ...L("U12", 1, 2, 3, 4, 5, 6), C("U12"),
+  ...L("U13", 1, 2, 3, 4), C("U13"), ...L("U14", 1, 2, 3, 5), C("U14"), ...L("U15", 1, 2, 3, 4, 5), C("U15"),
+  ...L("U23", 1, 2, 3, 4, 5), C("U23"), ...L("U24", 1, 2, 3, 4, 5), C("U24"),
+];
+const UNITE_PAR_ID = Object.fromEntries(UNITES.map(u => [u.id, u]));
+const ETAPES_PLAN = PLAN_JUIN.map(id => {
+  const c = id.match(/^(.+)-contrôle$/);
+  return c ? { type: "contrôle", unite: UNITE_PAR_ID[c[1]] } : { type: "leçon", lecon: PAR_ID[id], unite: PAR_ID[id].unite };
+});
+
+// La prochaine séance avec le prof (leçon ou contrôle d'unité). Noël seulement la semaine du 21 déc., et d'abord cette semaine-là.
+// null : plus rien à proposer (avant le mariage : le discours et les vœux ; après : le livre est fini).
 function prochaineEtape(faites, controleReussi, aujourdhui) {
   const semaineNoel = aujourdhui >= NOEL.debut && aujourdhui <= NOEL.fin;
+  if (aujourdhui >= MARIAGE) return prochaineDuLivre(faites, controleReussi, semaineNoel);
+  const faite = e => e.type === "leçon" ? faites.has(e.lecon.id) : controleReussi(e.unite.id);
+  if (semaineNoel) {
+    const noel = ETAPES_PLAN.find(e => e.unite.id === "Noël" && !faite(e));
+    if (noel) return noel;
+  }
+  // L'étape qui suit la dernière faite dans le plan : si le prof a sauté des leçons (la bascule vers le mariage, vers la mi-mai),
+  // l'appli ne revient pas en arrière. S'il n'y a plus rien après, la première étape du plan pas encore faite.
+  const derniere = ETAPES_PLAN.findLastIndex(e => e.unite.id !== "Noël" && faite(e));
+  const reste = e => (e.unite.id !== "Noël" || semaineNoel) && !faite(e);
+  return ETAPES_PLAN.slice(derniere + 1).find(reste) || ETAPES_PLAN.find(reste) || null;
+}
+
+// Après le mariage : la première leçon non faite dans l'ordre du livre, ou le contrôle d'une unité terminée mais pas encore réussie.
+// L'unité 7 est réussie avec « U8-contrôle » (le contrôle commun du plan).
+function prochaineDuLivre(faites, controleReussi, semaineNoel) {
+  const reussi = id => controleReussi(id) || (id === "U7" && controleReussi("U8"));
   for (const u of UNITES) {
     if (u.id === "Noël" && !semaineNoel) continue;
     const reste = u.lecons.find(l => !faites.has(l.id));
     if (reste) return { type: "leçon", lecon: reste, unite: u };
-    if (u.controle && !controleReussi(u.id)) return { type: "contrôle", unite: u };
+    if (u.controle && !reussi(u.id)) return { type: "contrôle", unite: u };
   }
   return null;
 }

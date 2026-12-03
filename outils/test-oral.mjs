@@ -23,7 +23,7 @@ const memoire = {};
 globalThis.localStorage = { getItem: k => memoire[k] ?? null, setItem: (k, v) => { memoire[k] = String(v); }, removeItem: k => { delete memoire[k]; } };
 
 const { lireCsv, versSuivi } = await import(path.join(tmp, "donnees.js"));
-const { calculerPosition } = await import(path.join(tmp, "position.js"));
+const { calculerPosition, PLAN_JUIN, MARIAGE } = await import(path.join(tmp, "position.js"));
 
 let fautes = 0;
 const ok = (cond, msg) => { if (!cond) { fautes++; console.log("✗", msg); } };
@@ -201,6 +201,55 @@ ok(t["mer 02/12, contrôle raté la veille"].includes("refaire le contrôle de l
 ok(!t["sam 05/12 (week-end)"].includes("Séance orale"), "pas de ligne d'oral le week-end");
 const tout = lignesAffichees.map(x => x[1]).join(" ");
 ok(!/jeudi|12 h/.test(tout), "plus de « jeudi » ni de « 12 h »");
+
+// ── 4 bis. L'ordre jusqu'au mariage (claude/PLAN_JUIN.md, 3 déc. 2026) ──
+// « Suivi » rempli dans l'ordre du plan jusqu'à une étape : ce que l'appli annonce ensuite.
+const suiviJusqua = (fin, { sansNoel = true, en = PLAN_JUIN, score = 85 } = {}) => {
+  const ids = en.slice(0, en.indexOf(fin) + 1).filter(id => !(sansNoel && id.startsWith("Noël")));
+  return ids.map((id, rang) => ({ date: "2026-12-01", lecon: id, rang, remarque: "", type: id.endsWith("-contrôle") ? "contrôle" : "leçon",
+    score: id.endsWith("-contrôle") ? score : NaN }));
+};
+const suite = (suivi, jour = "2026-12-30") => {
+  const p = calculerPosition(suivi, jour).prochaine;
+  return !p ? "rien" : p.type === "contrôle" ? `${p.unite.id}-contrôle` : p.lecon.id;
+};
+egal(suite(suiviJusqua("U2-L2"), "2026-12-04"), "U2-L3", "plan : après U2-L2, U2-L3");
+egal(suite(suiviJusqua("U3-L4"), "2026-12-18"), "U3-L5", "plan : Noël n'est proposé que la semaine du 21 déc.");
+egal(suite(suiviJusqua("U3-L4"), "2026-12-21"), "Noël-L1", "plan : la semaine de Noël, Noël d'abord");
+egal(suite(suiviJusqua("Noël-L2", { sansNoel: false }), "2026-12-23"), "Noël-L3", "plan : Noël-L2 → Noël-L3");
+egal(suite(suiviJusqua("Noël-L3", { sansNoel: false }), "2026-12-28"), "U3-L5", "plan : après Noël, U3-L5");
+egal(suite(suiviJusqua("U3-L6")), "U16-L1", "plan : après U3-L6, U16-L1 (ir a)");
+egal(suite(suiviJusqua("U16-L1")), "U3-contrôle", "plan : après U16-L1, le contrôle U3");
+egal(suite(suiviJusqua("U3-contrôle")), "U9-L1", "plan : après le contrôle U3, l'unité 9");
+egal(suite(suiviJusqua("U9-contrôle")), "U5-L1", "plan : après l'unité 9, l'unité 5");
+egal(suite(suiviJusqua("U5-contrôle")), "U4-L1", "plan : l'unité 4 après l'unité 5");
+egal(suite(suiviJusqua("U7-L1")), "U7-L4", "plan : U7-L2 et L3 sont sautées");
+egal(suite(suiviJusqua("U7-L6")), "U8-L1", "plan : pas de contrôle U7 à part, U8-L1");
+egal(suite(suiviJusqua("U8-L5")), "U8-contrôle", "plan : le contrôle commun U7 + U8 s'écrit U8-contrôle");
+egal(suite(suiviJusqua("U8-contrôle", { score: 70 })), "U8-contrôle", "plan : un contrôle raté reste à refaire");
+egal(calculerPosition(suiviJusqua("U8-contrôle", { score: 70 }), "2026-12-30").seance.type, "consolidation", "plan : contrôle raté → consolidation d'abord");
+egal(suite(suiviJusqua("U8-contrôle")), "U10-L1", "plan : après le contrôle U8, l'unité 10");
+egal(suite(suiviJusqua("U13-L4")), "U13-contrôle", "plan : contrôle U13 raccourci après U13-L4");
+egal(suite(suiviJusqua("U14-L3")), "U14-L5", "plan : U14-L4 sautée");
+egal(suite(suiviJusqua("U14-L5")), "U14-contrôle", "plan : contrôle U14 raccourci après U14-L5");
+egal(suite(suiviJusqua("U15-contrôle")), "U23-L1", "plan : après l'unité 15, le mariage");
+// La bascule de la mi-mai : U15 pas finie, le prof passe à U23 ; l'appli ne revient pas en arrière.
+const bascule = [...suiviJusqua("U15-L2"), { date: "2027-05-17", lecon: "U23-L1", rang: 999, remarque: "", type: "leçon", score: NaN }];
+egal(suite(bascule, "2027-05-18"), "U23-L2", "plan : après la bascule vers U23, pas de retour à U15");
+egal(suite(suiviJusqua("U24-contrôle", { score: 90 }).concat(), "2027-06-10"), "rien", "plan : tout fait avant le mariage, plus de leçon");
+egal(suite(suiviJusqua("U24-contrôle"), "2027-06-20"), "U7-L2", "après le mariage : les leçons reportées, dans l'ordre du livre");
+// Jamais une leçon reportée avant le mariage, quelle que soit l'étape du plan.
+const reportees = new Set(["U7-L2", "U7-L3", "U13-L5", "U13-L6", "U14-L4", "U14-L6", "U16-L2", "U16-L5"]);
+let horsPlan = 0;
+for (const id of PLAN_JUIN) {
+  const s = suite(suiviJusqua(id, { sansNoel: false }), "2027-01-10");
+  if (s !== "rien" && (!PLAN_JUIN.includes(s) || reportees.has(s))) { horsPlan++; console.log(`✗ après ${id}, l'appli propose ${s}, hors du plan`); }
+}
+ok(!horsPlan, "plan : aucune leçon reportée proposée avant le mariage");
+ok(MARIAGE === "2027-06-19", "le mariage : le 19 juin 2027");
+// Après le mariage, l'unité 7 est réussie avec « U8-contrôle » : U7-L2, U7-L3, puis U8, sans contrôle U7.
+const apres = [...suiviJusqua("U24-contrôle"), ...["U7-L2", "U7-L3"].map((lecon, i) => ({ date: "2027-06-21", lecon, rang: 2000 + i, remarque: "", type: "leçon", score: NaN }))];
+egal(suite(apres, "2027-06-22"), "U13-L5", "après le mariage : U7 finie avec le contrôle U8, on passe à la suite du livre");
 
 // ── 5. Avec --vrai : le « Suivi » en ligne, en lecture seule ──
 if (process.argv.includes("--vrai")) {
