@@ -242,6 +242,68 @@ ul.gram li::before { content: ""; position: absolute; left: 2px; top: 0.7em; wid
 .on > .lecture .i { display: none; }
 .on > .lecture .barres { display: flex; }
 @keyframes barre { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+
+/* « Le cours » (chantier 32) : la règle expliquée, dans la page de leçon. */
+.lecon-page .primaire small { display: block; font-weight: 400; font-size: 13px; margin-top: 2px; }
+.lecon-page .cle .ecoute span { margin: 0; color: inherit; }
+.lecon-page .cle .ecoute .lecture { display: grid; }
+.lecon-page .cle .ecoute .barres { display: none; }
+.lecon-page .cle .ecoute.on .barres { display: flex; }
+.cours { display: flex; flex-direction: column; gap: 18px; }
+.lecon-page section > h2 { font-size: 20px; font-weight: 600; color: var(--marine); line-height: 1.2; margin: 0 0 8px; }
+.lecon-page .cours > h2 { margin: 0; }
+.co-sert { font-size: 16px; line-height: 1.45; }
+.co-point { display: flex; flex-direction: column; gap: 10px; }
+.co-point h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.co-point > p { font-size: 15px; line-height: 1.5; color: var(--marine-soft); }
+.co-point > p b { color: var(--marine); font-weight: 600; }
+.co-point s, .co-piege s { color: var(--rose-ink); }
+.co-tab { background: var(--card); border: 1px solid var(--hair); border-radius: 16px; overflow: hidden; }
+.co-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 14px; background: var(--sun-deep); font-size: 14px; }
+.co-tete b { font-weight: 600; }
+.co-tete .ecoute { background: var(--sun); }
+.co-ligne { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; text-align: left; padding: 9px 14px; min-height: 44px; border-top: 1px solid var(--hair); }
+.co-tab > .co-ligne:first-child { border-top: 0; }
+.co-ligne .es { font-size: 17px; font-weight: 500; }
+.co-ligne .fr { font-size: 14px; color: var(--muted); text-align: right; }
+.co-ligne .per, .co-groupes .per { font-size: 14px; color: var(--muted); }
+.co-ligne.verbe { grid-template-columns: 78px 1fr auto; }
+.co-ligne.repere { grid-template-columns: 58px 1fr; }
+.co-ligne.repere .es { font-size: 16px; }
+.co-ligne.repere .fr { text-align: left; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--marine-soft); }
+.co-ligne.on, .co-case.on, .co-mini.on { background: var(--sun-halo); }
+.co-ligne:active, .co-case:active, .co-mini:active { transform: none; background: var(--sun-deep); }
+.co-tab .term { font-weight: 600; color: var(--sun-ink); background: var(--sun-halo); border-radius: 4px; padding: 0 2px; white-space: nowrap; }
+.co-grille { display: grid; grid-template-columns: 1fr 1fr; }
+.co-grille .co-ligne.repere { grid-template-columns: 38px 1fr; gap: 6px; padding: 9px 8px 9px 12px; }
+.co-grille > .co-ligne:nth-child(2) { border-top: 0; }
+.co-grille > .co-ligne:nth-child(even) { border-left: 1px solid var(--hair); }
+.co-groupes { display: grid; grid-template-columns: 70px repeat(3, 1fr); align-items: stretch; }
+.co-groupes > b { background: var(--sun-deep); font-size: 14px; font-weight: 600; padding: 10px 2px; }
+.co-groupes > span:first-child { background: var(--sun-deep); }
+.co-groupes .per { border-top: 1px solid var(--hair); padding: 4px 0 4px 10px; font-size: 13px; line-height: 1.25; display: flex; align-items: center; }
+.co-case { border-top: 1px solid var(--hair); text-align: left; min-height: 44px; padding: 4px 2px; font-size: 15px; font-weight: 500; }
+.co-case .term { padding: 0 1px; }
+.co-deux { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--hair); border-radius: 16px; overflow: hidden; background: var(--card); }
+.co-deux > div { padding: 12px 12px 8px; display: flex; flex-direction: column; gap: 4px; }
+.co-deux > div + div { border-left: 1px solid var(--hair); }
+.co-deux .nom { font-size: 16px; font-weight: 600; }
+.co-deux p { font-size: 14px; line-height: 1.4; color: var(--marine-soft); }
+.co-mini { text-align: left; padding: 8px 0; border-top: 1px solid var(--hair); min-height: 44px; }
+.co-mini span { display: block; font-size: 15px; font-weight: 500; line-height: 1.3; }
+.co-mini small { display: block; font-size: 13px; color: var(--muted); }
+.co-exemples { display: flex; flex-direction: column; }
+.co-exemples li { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--hair); }
+.co-exemples li:first-child { border-top: 0; }
+.co-exemples p { font-size: 16px; font-weight: 500; line-height: 1.35; }
+.co-exemples p span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+.co-piege { background: var(--rose); border-radius: 16px; padding: 12px 15px; font-size: 15px; line-height: 1.5; }
+.co-piege > b { display: block; font-size: 13px; font-weight: 600; color: var(--rose-ink); margin-bottom: 2px; }
+.co-plier > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 1.5px solid var(--hair); border-radius: 16px; padding: 14px 15px; font-size: 16px; font-weight: 500; }
+.co-plier > summary::-webkit-details-marker { display: none; }
+.co-plier > summary .i { transform: rotate(90deg); color: var(--marine-soft); }
+.co-plier[open] > summary .i { transform: rotate(-90deg); }
+.co-plier[open] > summary { margin-bottom: 16px; }
 .note-soir { font-size: 13px; color: var(--muted); line-height: 1.45; }
 
 /* Ce soir */

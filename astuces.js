@@ -6,9 +6,9 @@
 // La clé d'une ligne = l'id du mot (« U1-L5|el cuñado / la cuñada », « moi-… ») ; un verbe hors Vocabulaire : son infinitif.
 // Dans la liste « Mes mots en cours », un verbe a pour clé son infinitif : cleOnglet fait le lien.
 
-import { lireDate } from "./donnees.js?v=100";
-import { resoudre, cleDe, mettreMotEnCours, sortirDesCours } from "./motsencours.js?v=100";
-import { difficile, noterDifficile, tousDifficiles, verbesEnCours, mettreEnCours, marquerEntre, dateEnCours, fichesCartes } from "./progression.js?v=100";
+import { lireDate } from "./donnees.js?v=101";
+import { resoudre, cleDe, mettreMotEnCours, sortirDesCours } from "./motsencours.js?v=101";
+import { difficile, noterDifficile, tousDifficiles, verbesEnCours, mettreEnCours, marquerEntre, dateEnCours, fichesCartes } from "./progression.js?v=101";
 
 // La clé de la ligne d'un mot de la liste (clé de la liste → id du mot).
 export const cleOnglet = (ctx, cle) => resoudre(ctx, cle)?.m?.id || cle;

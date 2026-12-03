@@ -1,19 +1,55 @@
-// La page d'une leçon faite : la phrase clé, la grammaire (une ligne par règle, regles.js), les 5 mots avec le son, puis « Pratiquer »,
-// et « S'entraîner » (le bonus de grammaire) si la leçon a une réserve dans bonus.js.
+// La page d'une leçon faite : la phrase clé, « Commencer », le cours (cours.js, chantier 32), « S'entraîner » (le bonus de
+// grammaire, si la leçon a une réserve dans bonus.js), puis les mots avec le son.
+// Une leçon sans cours écrit montre sa grammaire en lignes courtes (regles.js).
 // Une leçon pas encore faite avec le prof ne s'ouvre pas.
 // Ouverte depuis une série, une carte de « Tes mots à revoir » (#/lecon/U1-L3/revision) ou une phrase ratée
-// (#/lecon/U1-L3/exercice) : pas de « Commencer », et le lien du haut te remet sur la même question.
+// (#/lecon/U1-L3/exercice) : pas de « Commencer », les lignes courtes puis le cours plié, et le lien du haut te remet sur la même question.
 // Ouverte depuis le Dico (#/lecon/U1-L3/dico) : tout est là, et le lien du haut ramène au mot.
 
-import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=100";
-import { lecon as trouver } from "../position.js?v=100";
-import { EXERCICES } from "../exercices.js?v=100";
-import { BONUS } from "../bonus.js?v=100";
-import { htmlCartes } from "./cartesmot.js?v=100";
-import { lignesDe, texteDansLaLecon } from "../regles.js?v=100";
+import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=101";
+import { lecon as trouver } from "../position.js?v=101";
+import { EXERCICES } from "../exercices.js?v=101";
+import { BONUS } from "../bonus.js?v=101";
+import { htmlCartes } from "./cartesmot.js?v=101";
+import { lignesDe, texteDansLaLecon } from "../regles.js?v=101";
+import { COURS } from "../cours.js?v=101";
+import { PERSONNES, formesSurlignees, sixFormes } from "../controles.js?v=101";
 
 const bouton = (texte, cls = "") =>
   `<button class="ecoute ${cls}" data-dire="${esc(texte)}" aria-label="Écouter : ${esc(texte)}" aria-pressed="false">${ICONES.lecture}</button>`;
+
+// Le cours : ses morceaux (le format est en haut de cours.js). Une ligne de tableau se touche pour l'écouter.
+const riche = t => md(t).replace(/~~(.+?)~~/g, "<s>$1</s>");
+const surligne = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<span class="term">$1</span>');
+const nu = t => t.replace(/\*/g, "");
+const dit = (es, cls, dedans) => `<button class="${cls}" data-dire="${esc(nu(es))}" aria-pressed="false">${dedans}</button>`;
+const tableau = lignes => `<div class="co-tab">${lignes.join("")}</div>`;
+const ligneEs = ([es, fr]) => dit(es, "co-ligne", `<span class="es" lang="es">${surligne(es)}</span><span class="fr">${esc(fr)}</span>`);
+const repere = ([g, es]) => dit(es, "co-ligne repere", `<span class="fr">${esc(g)}</span><span class="es" lang="es">${surligne(es)}</span>`);
+const tableauVerbe = ({ v, d, sens, fr }) => {
+  const formes = formesSurlignees(v, d);
+  return `<div class="co-tab"><div class="co-tete"><span><b lang="es">${esc(v)}</b>, ${esc(sens)}</span>${bouton(sixFormes(v, d).join(", "))}</div>${formes.map((f, i) =>
+    dit(f, "co-ligne verbe", `<span class="per" lang="es">${PERSONNES[i]}</span><span class="es" lang="es">${surligne(f)}</span><span class="fr">${esc(fr[i])}</span>`)).join("")}</div>`;
+};
+const tableauGroupes = verbes => {
+  const formes = verbes.map(v => formesSurlignees(v));
+  return `<div class="co-tab co-groupes"><span></span>${verbes.map(v => `<b lang="es">${esc(v)}</b>`).join("")}${PERSONNES.map((p, i) =>
+    `<span class="per" lang="es">${p.replace(", ", "<br>")}</span>${formes.map(f => dit(f[i], "co-case", `<span lang="es">${surligne(f[i])}</span>`)).join("")}`).join("")}</div>`;
+};
+const exemple = ([es, fr, aide]) => `<li>${bouton(es)}<p lang="es">${esc(es)}<span lang="fr">${esc(fr)}${aide ? ` · ${esc(aide)}` : ""}</span></p></li>`;
+const htmlPoint = p => `<div class="co-point">
+    ${p.titre ? `<h3>${esc(p.titre)}</h3>` : ""}
+    ${p.texte ? `<p>${riche(p.texte)}</p>` : ""}
+    ${p.verbe ? tableauVerbe(p.verbe) : ""}
+    ${p.groupes ? tableauGroupes(p.groupes) : ""}
+    ${p.grille ? `<div class="co-tab co-grille">${p.grille.map(repere).join("")}</div>` : ""}
+    ${p.lignes && p.reperes ? tableau([...p.lignes.map(ligneEs), ...p.reperes.map(repere)]) : p.lignes ? tableau(p.lignes.map(ligneEs)) : p.reperes ? tableau(p.reperes.map(repere)) : ""}
+    ${p.deux ? `<div class="co-deux">${p.deux.map(c => `<div><b class="nom"${c.es ? ' lang="es"' : ""}>${esc(c.nom)}</b>${c.texte ? `<p>${esc(c.texte)}</p>` : ""}${c.ex.map(([es, fr]) =>
+      dit(es, "co-mini", `<span lang="es">${esc(es)}</span><small>${esc(fr)}</small>`)).join("")}</div>`).join("")}</div>` : ""}
+    ${p.apres ? `<p>${riche(p.apres)}</p>` : ""}
+    ${p.exemples ? `<ul class="co-exemples">${p.exemples.map(exemple).join("")}</ul>` : ""}
+  </div>`;
+const htmlCours = c => `<p class="co-sert">${esc(c.sert)}</p>${c.points.map(htmlPoint).join("")}${c.piege ? `<div class="co-piege"><b>Le piège</b><p>${riche(c.piege)}</p></div>` : ""}`;
 
 export function ecranLecon(ctx, idLecon, depuis) {
   const l = trouver(decodeURIComponent(idLecon || ""));
@@ -45,6 +81,15 @@ export function ecranLecon(ctx, idLecon, depuis) {
   const date = pos.dateFaite[l.id];
   const mots = motsParLecon[l.id] || [];
   const ex = EXERCICES[l.id];
+  const nbPhrases = ex ? ex.ecrire.length + ex.dire.length : 0;
+  const detail = ex ? `${nbPhrases} phrases et ${mots.length} cartes, environ ${Math.round(nbPhrases * 0.6 + mots.length * 0.25)} min`
+    : `les cartes des ${mots.length} mots`;
+  const cours = COURS[l.id];
+  const courtes = `<ul class="gram">${lignesDe(l.id).map(x => `<li>${md(texteDansLaLecon(x))}</li>`).join("")}</ul>`;
+  const leCours = !cours ? `<section aria-labelledby="t-gram"><h2 id="t-gram">La grammaire</h2>${courtes}</section>`
+    : `<section class="cours" aria-labelledby="t-cours"><h2 id="t-cours">Le cours</h2>${serie
+      ? `${courtes}<details class="co-plier"><summary>Voir tout le cours ${ICONES.chevron}</summary><div class="cours">${htmlCours(cours)}</div></details>`
+      : htmlCours(cours)}</section>`;
   return {
     // Ouverte depuis une série : pas de barre du bas, la seule sortie est « Reprendre… » (ou le retour d'Android).
     onglet: serie ? null : onglet,
@@ -55,10 +100,9 @@ export function ecranLecon(ctx, idLecon, depuis) {
           <p class="sous">${id(l.id)}${date ? ` · faite le ${esc(dateLongue(date))}` : ""}</p>
         </div>
         <div class="cle avec-son">${bouton(l.phrase, "grand")}<p><span>La phrase clé</span>${md(l.phrase)}</p></div>
-        <section aria-labelledby="t-gram">
-          <h2 id="t-gram">La grammaire</h2>
-          <ul class="gram">${lignesDe(l.id).map(x => `<li>${md(texteDansLaLecon(x))}</li>`).join("")}</ul>
-        </section>
+        ${serie ? "" : `<a class="primaire" href="#/pratique/${l.id}">Commencer<small>${detail}</small></a>`}
+        ${leCours}
+        ${serie || !BONUS[l.id] ? "" : `<a class="secondaire" href="#/bonus/${l.id}/lecon">S'entraîner · 6 phrases</a>`}
         <section aria-labelledby="t-mots">
           <h2 id="t-mots">Les ${mots.length} mots</h2>
           ${serie ? "" : `<p class="sous">Chaque mot a ses cartes : 1 le mot et 2 la phrase à trou arrivent toutes seules ; touche « + » pour ajouter une phrase à écrire.</p>`}
@@ -67,13 +111,6 @@ export function ecranLecon(ctx, idLecon, depuis) {
               <div class="txt"><b lang="es">${esc(m.es)}</b><span class="fr">${esc(m.fr)}</span>${m.ex ? `<span class="ex" lang="es">${esc(m.ex)}</span>` : ""}${serie ? "" : htmlCartes(ctx, m)}</div>
             </li>`).join("")}</ul>
         </section>
-        <section aria-labelledby="t-prat">
-          <h2 id="t-prat">Pratiquer${ex ? ` · environ ${Math.round((ex.ecrire.length + ex.dire.length) * 0.6 + mots.length * 0.25)} min` : ""}</h2>
-          ${ex ? `<div class="compteurs"><span><b>${ex.ecrire.length}</b>à écrire</span><span><b>${ex.dire.length}</b>à dire</span><span><b>${mots.length}</b>cartes</span></div>`
-            : `<p class="sous">Pour l'instant, les cartes des ${mots.length} mots : les exercices de cette unité arrivent bientôt.</p>`}
-        </section>
-        ${serie ? "" : `<a class="primaire" href="#/pratique/${l.id}">Commencer</a>`}
-        ${serie || !BONUS[l.id] ? "" : `<a class="secondaire" href="#/bonus/${l.id}/lecon">S'entraîner · 6 phrases</a>`}
         ${l.soir ? `<p class="note-soir">Ce soir avec Blanca : ${esc(l.soir)}</p>` : ""}
       </main>${serie ? "" : barreOnglets(onglet)}`,
   };
