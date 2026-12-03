@@ -690,7 +690,7 @@ export const EXERCICES = {
         expl: "*No* se met avant *haber* : no **ha funcionado** (jamais entre *ha* et le participe)." },
     ],
     dire: [
-      { fr: "Ça a été, ta journée ? Tu as beaucoup travaillé ?", es: "¿Qué tal el día? ¿Has trabajado mucho?" },
+      { fr: "Ça a été, ta journée ? Tu as beaucoup travaillé ?", es: "¿Qué tal el día? ¿Has trabajado mucho?", sens: "¿qué tal? = ça va ?" },
       { fr: "Ce matin, j'ai eu trois réunions et j'ai envoyé un tas de courriels.", es: "Esta mañana he tenido tres reuniones y he enviado un montón de correos." },
       { fr: "J'ai travaillé de la maison toute la journée et je ne suis pas sorti.", es: "He trabajado desde casa todo el día y no he salido." },
     ],
@@ -704,7 +704,7 @@ export const EXERCICES = {
     ],
     dire: [
       { fr: "Qu'est-ce que tu as fait aujourd'hui ?", es: "¿Qué has hecho hoy?" },
-      { fr: "Dorian a dit qu'il n'a pas de devoirs.", es: "Dorian ha dicho que no tiene deberes." },
+      { fr: "Dorian a dit qu'il n'a pas de devoirs.", es: "Dorian ha dicho que no tiene deberes.", sens: "los deberes = les devoirs" },
       { fr: "J'ai fait les courses et j'ai lancé la machine.", es: "He hecho la compra y he puesto la lavadora." },
     ],
   },
@@ -726,13 +726,13 @@ export const EXERCICES = {
     ecrire: [
       { consigne: T, fr: "J'ai déjà fait les courses, mais je n'ai pas encore cuisiné.", es: ["Ya he hecho la compra, pero todavía no he cocinado.", "Ya he hecho la compra, pero aún no he cocinado."] },
       { consigne: C, fr: "___ llegar a casa. (je viens de)", es: ["Acabo de"], expl: "« Je viens de » + infinitif : **acabo de** (*acabar de*, au présent)." },
-      { consigne: T, fr: "Dorian a oublié son sac à dos.", es: ["Dorian ha olvidado la mochila.", "Dorian ha olvidado su mochila.", "Dorian se ha olvidado la mochila."] },
+      { consigne: T, fr: "Dorian a oublié son sac à dos.", es: ["Dorian ha olvidado la mochila.", "Dorian ha olvidado su mochila.", "Dorian se ha olvidado la mochila."], sens: "la mochila = le cartable" },
       { consigne: C, fr: "Léo ___ no ha cenado. (pas encore)", es: ["todavía", "aún"], expl: "« Pas encore » : **todavía no** (ou **aún no**), avant *haber*." },
     ],
     dire: [
       { fr: "Tu as déjà mangé ? Non, pas encore.", es: "¿Ya has comido? No, todavía no." },
       { fr: "Je viens de rentrer de la salle.", es: "Acabo de volver del gimnasio." },
-      { fr: "Enfin ! Léo et Dorian sont au lit.", es: "¡Por fin! Léo y Dorian ya están en la cama." },
+      { fr: "Enfin ! Léo et Dorian sont au lit.", es: "¡Por fin! Léo y Dorian ya están en la cama.", sens: "la cama = le lit" },
     ],
   },
   // ── Unité 10 : l'école. a devant une personne, lo / la / los / las (le accepté pour un garçon : leísmo admis par la RAE). ──

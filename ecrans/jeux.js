@@ -14,20 +14,20 @@
 // Le moteur (mots, fausses réponses, points, records, guirlande) est dans jeux.js, sans écran, et se teste avec node.
 // Pendant une partie l'écran n'est pas redessiné : on change seulement ce qui bouge. Rien ici ne touche à la révision des mots.
 
-import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=104";
-import { UNITES } from "../position.js?v=104";
-import { conjuguer, TEMPS, PERSONNES } from "../controles.js?v=104";
-import { mesVerbes, verbesCours } from "../verbes.js?v=104";
-import { motsAMoi, motsAVenir } from "../dico.js?v=104";
-import { cases, apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=104";
-import { dire, taire } from "../voix.js?v=104";
-import { chispa } from "../mascotte.js?v=104";
-import * as J from "../jeux.js?v=104";
-import { ecranDeux } from "./deux.js?v=104";
-import { ecranCaseta, recordCaseta } from "./caseta.js?v=104";
-import { ecranChiringuito, recordChiringuito } from "./chiringuito.js?v=104";
-import { ecranCharla, standCharla } from "./charla.js?v=104";
-import { ecranMision, standMision } from "./missions.js?v=104";
+import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=105";
+import { UNITES } from "../position.js?v=105";
+import { conjuguer, TEMPS, PERSONNES } from "../controles.js?v=105";
+import { mesVerbes, verbesCours } from "../verbes.js?v=105";
+import { motsAMoi, motsAVenir } from "../dico.js?v=105";
+import { cases, apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=105";
+import { dire, taire } from "../voix.js?v=105";
+import { chispa } from "../mascotte.js?v=105";
+import * as J from "../jeux.js?v=105";
+import { ecranDeux } from "./deux.js?v=105";
+import { ecranCaseta, recordCaseta } from "./caseta.js?v=105";
+import { ecranChiringuito, recordChiringuito } from "./chiringuito.js?v=105";
+import { ecranCharla, standCharla } from "./charla.js?v=105";
+import { ecranMision, standMision } from "./missions.js?v=105";
 
 let partie = null;    // la partie en cours
 let derniere = null;  // la dernière partie finie, pour l'écran de fin et le retour dans la salle

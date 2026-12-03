@@ -1,8 +1,8 @@
 // Petits outils partagés par les écrans : échappement, mise en forme, icônes dessinées.
 
-import { chispa } from "./mascotte.js?v=104";
-import { etatJeux } from "./progression.js?v=104";
-import { attrapes, etape } from "./jeux.js?v=104";
+import { chispa } from "./mascotte.js?v=105";
+import { etatJeux } from "./progression.js?v=105";
+import { attrapes, etape } from "./jeux.js?v=105";
 
 export const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 

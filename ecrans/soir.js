@@ -3,10 +3,10 @@
 // Les soirs sans nouvelle fiche (celle de la dernière leçon déjà faite un soir d'avant), c'est un soir de révision :
 // 4 questions de 4 anciennes leçons et un autre défi, fixes pour la journée. « /fiche » remet la fiche normale.
 
-import { esc, id, ICONES, barreOnglets } from "../ui.js?v=104";
-import { cases, cocher, dernierJourCoche } from "../progression.js?v=104";
-import { GUIDE_HTML } from "../guide.js?v=104";
-import { lireReto, tirerPregunta, tirerRepaso, motsDuSoir } from "../donnees.js?v=104";
+import { esc, id, ICONES, barreOnglets } from "../ui.js?v=105";
+import { cases, cocher, dernierJourCoche } from "../progression.js?v=105";
+import { GUIDE_HTML } from "../guide.js?v=105";
+import { lireReto, tirerPregunta, tirerRepaso, motsDuSoir } from "../donnees.js?v=105";
 
 function fiche(ctx) {
   const l = ctx.pos.derniere;
