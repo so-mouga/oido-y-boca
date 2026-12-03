@@ -4,11 +4,11 @@
 // Les temps (chantier 16) : chaque question porte son temps (« present », « pc », « ps », « imp », « fut », « cond »).
 // Une série mélangée prend les temps vus (leurs leçons faites) ; depuis la fiche d'un verbe, un seul temps, même pas encore vu.
 
-import { conjuguer, sixFormes, PERSONNES, irregulierConnu, TEMPS, ORDRE_TEMPS } from "./controles.js?v=106";
-import { verbeDe, motVu, rangLecon, normaliser } from "./dico.js?v=106";
-import { verbesEnCours } from "./progression.js?v=106";
-import { EXERCICES } from "./exercices.js?v=106";
-import { BONUS } from "./bonus.js?v=106";
+import { conjuguer, sixFormes, PERSONNES, irregulierConnu, TEMPS, ORDRE_TEMPS } from "./controles.js?v=107";
+import { verbeDe, motVu, rangLecon, normaliser } from "./dico.js?v=107";
+import { verbesEnCours } from "./progression.js?v=107";
+import { EXERCICES } from "./exercices.js?v=107";
+import { BONUS } from "./bonus.js?v=107";
 
 // ── Les verbes ──
 // Un verbe qu'on peut travailler : l'appli connaît ses 6 formes, et il ne se construit pas comme gustar.

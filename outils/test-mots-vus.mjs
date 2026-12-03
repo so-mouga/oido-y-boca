@@ -71,7 +71,7 @@ const PROPRES = new Set([...NOMS, "navidad", "nochebuena", "galicia", "valencia"
   "internet", "metro",
   // Les prénoms et les villes des phrases à écrire des cartes (cartes 3 et 4 : d'autres gens que Kevin et sa famille, 3 déc.).
   "marta", "rosa", "sara", "elena", "carmen", "laura", "lucía", "ana", "clara", "nuria", "sofía", "irene", "isabel", "teresa", "pablo",
-  "hugo", "luis", "mario", "carlos", "javier", "diego", "andrés", "madrid", "valencia", "bilbao", "sevilla", "zaragoza", "barcelona", "londres", "italia"]);
+  "hugo", "luis", "mario", "lisboa", "málaga", "burgos", "méxico", "jaca", "aragón", "carlos", "javier", "diego", "andrés", "madrid", "valencia", "bilbao", "sevilla", "zaragoza", "barcelona", "londres", "italia"]);
 
 // Les formes d'un verbe aux temps vus à ce rang (gérondif dès U5, « ducharme » dès U3, comme test-lectures.mjs).
 const GERONDIFS = { dormir: "durmiendo", pedir: "pidiendo", servir: "sirviendo", vestir: "vistiendo", decir: "diciendo", venir: "viniendo", poder: "pudiendo", preferir: "prefiriendo", ir: "yendo" };
@@ -206,10 +206,10 @@ for (const [idU, c] of Object.entries(CONTROLES)) {
 // échouer le test. Le reste est listé dans ../PHRASES-A-CORRIGER.md, dans l'ordre où Kevin fera les leçons, à corriger avant d'y
 // arriver : les leçons déplacées par le plan (Noël, U16-L1, U9, U5…), et les phrases à écrire des cartes, vérifiées pour la
 // première fois le 3 déc. Quand une leçon est corrigée, avancer LIMITE (et faire bloquer les cartes) pour qu'elle reste juste.
-// 3 déc. : U1 à U3, Noël, U16-L1, U9 et U5 corrigés (U4, U6 et U7-L1 l'étaient déjà) : tout ce qui vient avant U7-L4
-// fait maintenant échouer le test.
-const LIMITE = "U7-L4";
-const bloque = f => rangLecon(f.lecon) < rangLecon(LIMITE);
+// 3 déc. : tout est corrigé dans l'ordre du plan, jusqu'au mariage et après (les leçons reportées comprises) :
+// une phrase avec un mot pas encore vu fait maintenant échouer le test, où qu'elle soit. LIMITE = null : tout bloque.
+const LIMITE = null;
+const bloque = f => !LIMITE || rangLecon(f.lecon) < rangLecon(LIMITE);
 const bloquantes = fautes.filter(bloque);
 const aRevoir = fautes.filter(f => !bloque(f));
 const parLecon = liste => Object.entries(Object.groupBy(liste, f => f.lecon)).sort((a, b) => rangLecon(a[0]) - rangLecon(b[0]));
@@ -236,5 +236,5 @@ for (const [lecon, fs_] of parLecon(aRevoir)) {
 }
 fs.writeFileSync(path.join(racine, "..", "PHRASES-A-CORRIGER.md"), lignes.join("\n"));
 console.log(`\n${aRevoir.length} phrase(s) à revoir, listées dans PHRASES-A-CORRIGER.md (dans l'ordre du plan).`);
-console.log(bloquantes.length ? `\n${bloquantes.length} phrase(s) avec un mot pas encore vu avant ${LIMITE}.` : `Tout est bon : avant ${LIMITE}, les cartes, les exercices, le bonus et le contrôle n'ont que des mots déjà vus.`);
+console.log(bloquantes.length ? `\n${bloquantes.length} phrase(s) avec un mot pas encore vu${LIMITE ? ` avant ${LIMITE}` : ""}.` : `Tout est bon : les cartes, les exercices, le bonus et le contrôle n'ont que des mots déjà vus${LIMITE ? ` (avant ${LIMITE})` : ""}.`);
 process.exit(bloquantes.length ? 1 : 0);

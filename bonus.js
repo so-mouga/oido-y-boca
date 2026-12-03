@@ -1354,7 +1354,7 @@ export const BONUS = {
       { fr: "Cuando la conocí, yo ___ en París. (vivir)", v: "vivir", p: 0, t: "imp", expl: DECOR("vivía") },
       { fr: "Blanca ___ a verme a París. (venir)", v: "venir", p: 2, t: "ps", expl: ACTION("vino") },
       { fr: "Con el tiempo ___ a hablar con mi suegro. (aprender, yo)", v: "aprender", p: 0, t: "pc", expl: "*Con el tiempo*, jusqu'à aujourd'hui : le passé composé, **he aprendido**." },
-      { fr: "Ese día ___ luces en el balcón. (il y avait)", es: ["había"], mot: "el balcón = le balcon", expl: "Le décor : **había** (il y avait)." },
+      { fr: "Ese día ___ luces en el balcón. (il y avait)", es: ["había"], mot: "el balcón = le balcon · había = il y avait", expl: "Le décor : **había** (il y avait)." },
       { fr: "Ella me ___ que sí. (decir)", v: "decir", p: 2, t: "ps", expl: ACTION("dijo") },
     ],
   },

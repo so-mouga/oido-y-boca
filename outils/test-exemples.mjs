@@ -246,5 +246,7 @@ fs.writeFileSync(fichier, lignes.join("\n"));
 console.log(`${nbEx} exemples, ${nbAides} aides, ${avecAide.length} aides vérifiées (unités 1 et 2).`);
 if (sansCarte.length) console.log(`Aides sans carte dans le Vocabulaire (seuls la leçon et Mes mots les cachent) : ${sansCarte.join(" · ")}`);
 console.log(`Unités 3 à 25 : ${aCorriger.length} exemples à revoir, listés dans EXEMPLES-A-CORRIGER.md.`);
+// 3 déc. : tous les exemples sont corrigés dans l'ordre du plan : un nouvel exemple à revoir fait échouer le test.
+if (aCorriger.length) fautes++;
 console.log(fautes ? `\n${fautes} problème(s).` : "Tout est bon : unités 1 et 2 corrigées, l'aide s'affiche et disparaît dans les 3 cas.");
 process.exit(fautes ? 1 : 0);

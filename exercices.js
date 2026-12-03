@@ -1183,12 +1183,12 @@ export const EXERCICES = {
     ecrire: [
       { consigne: T, fr: "Je l'ai demandée en mariage à Valence, et elle m'a dit oui.", es: ["Le pedí matrimonio en Valencia y me dijo que sí.", "Le pedí matrimonio en Valencia, y me dijo que sí."] },
       { consigne: C, fr: "Ella me ___ que sí. (decir, passé simple)", es: ["dijo"], v: "decir", p: 2, t: "ps" },
-      { consigne: T, fr: "J'ai caché des caméras pour filmer le moment.", es: ["Escondí unas cámaras para grabar el momento.", "Escondí cámaras para grabar el momento."], sens: "la cámara = la caméra · grabar = filmer" },
+      { consigne: T, fr: "J'ai caché des caméras pour filmer le moment.", es: ["Escondí unas cámaras para grabar el momento.", "Escondí cámaras para grabar el momento."], sens: "la cámara = la caméra · grabar = filmer · escondí = j'ai caché" },
       { consigne: C, fr: "La tutora me preguntó ___ Léo comía bien. (si)", es: ["si"], expl: "Rapporter une question : me preguntó **si**… (sans accent : *si* = si)." },
     ],
     dire: [
       { fr: "Elle a été émue ?", es: "¿Se emocionó?" },
-      { fr: "Il y avait plein de lumières.", es: "Había muchas luces." },
+      { fr: "Il y avait plein de lumières.", es: "Había muchas luces.", sens: "había = il y avait" },
       { fr: "Où as-tu acheté la bague ?", es: "¿Dónde compraste el anillo?" },
     ],
   },
