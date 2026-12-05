@@ -2,10 +2,10 @@
 // Ici : les sortes de mots, la recherche, et ce que l'appli sait de chaque verbe.
 // Les écrans sont dans ecrans/dico.js.
 
-import { irregulierConnu, conjuguer } from "./controles.js?v=107";
-import { mesMots, apprisEnAvance } from "./progression.js?v=107";
-import { LECONS } from "./position.js?v=107";
-import { VERBES, CE_QUI_CHANGE, lignesDe, PAS_SUR_LA_CARTE } from "./regles.js?v=107";
+import { irregulierConnu, conjuguer } from "./controles.js?v=108";
+import { mesMots, apprisEnAvance } from "./progression.js?v=108";
+import { LECONS } from "./position.js?v=108";
+import { VERBES, CE_QUI_CHANGE, lignesDe, PAS_SUR_LA_CARTE } from "./regles.js?v=108";
 
 // Les sortes du sommaire, et les catégories du Sheet qui vont dedans.
 // « Mes mots » : les mots que j'ajoute moi-même, gardés sur le téléphone (pas dans le Sheet).
@@ -127,6 +127,8 @@ const PARTICULIERS = {
   // « Hors du livre » (chantier 31, 1er déc.) : mover, sonar (o → ue), encender (e → ie), faltar et importar (comme gustar),
   // coger, oír, sonreír, morir (irréguliers, avec reír plus haut : leurs formes sont dans controles.js).
   mover: { d: "ue" }, sonar: { d: "ue" }, encender: { d: "ie" }, faltar: { gustar: true }, importar: { gustar: true },
+  // 5 déc. : les verbes en plus de U5 et U4 : entender (U5-L4) fait e → ie, comme pensar.
+  entender: { d: "ie" },
   coger: { irr: true }, "oír": { irr: true }, "sonreír": { irr: true }, morir: { irr: true, d: "ue" },
 };
 

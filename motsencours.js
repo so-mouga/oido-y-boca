@@ -11,13 +11,13 @@
 // en tout sur ses cartes) ; entrer ne change plus les cartes ; une séance = 3 questions par mot (10 au plus), sans « choisir
 // le sens » ni tableau à dire. La séance ne touche pas « Tes mots à revoir » (Q77).
 
-import { corriger } from "./corriger.js?v=107";
-import { aideOreille } from "./oreille.js?v=107";
-import { trouDe, phrasesDe } from "./cartes.js?v=107";
-import { verbeDe, sorteDe, motVu, motsAMoi, normaliser } from "./dico.js?v=107";
-import { trouverVerbe, phrasesDe as phrasesDuVerbe, sensDe, tempsVus } from "./verbes.js?v=107";
-import { conjuguer } from "./controles.js?v=107";
-import { verbesEnCours, derniereSerie, mettreEnCours, retirerDesCours, apprendreEnAvance, fichesCartes, difficile, marquerEntre, marquerSorti } from "./progression.js?v=107";
+import { corriger } from "./corriger.js?v=108";
+import { aideOreille } from "./oreille.js?v=108";
+import { trouDe, phrasesDe } from "./cartes.js?v=108";
+import { verbeDe, sorteDe, motVu, motsAMoi, normaliser } from "./dico.js?v=108";
+import { trouverVerbe, phrasesDe as phrasesDuVerbe, sensDe, tempsVus } from "./verbes.js?v=108";
+import { conjuguer } from "./controles.js?v=108";
+import { verbesEnCours, derniereSerie, mettreEnCours, retirerDesCours, apprendreEnAvance, fichesCartes, difficile, marquerEntre, marquerSorti } from "./progression.js?v=108";
 
 export const MOTS_PAR_SEANCE = 5;
 export const QUESTIONS = 10; // au plus

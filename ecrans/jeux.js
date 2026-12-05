@@ -8,26 +8,28 @@
 //   #/jeux/chiringuito…    El Chiringuito, le stand de tapas : monter des phrases (ecrans/chiringuito.js)
 //   #/jeux/charla…         La Charla, le défi du jour : une petite conversation (ecrans/charla.js)
 //   #/jeux/mision…         la mission du jour, juste sous La Charla : les noms, el / la, le pluriel (ecrans/missions.js)
+//   #/jeux/nombres…        Los números, sous la mission : les nombres à l'écrit et à l'oreille (ecrans/nombres.js)
 //   #/jeux/deux, #/jeux/bomba…, #/jeux/frente… : les jeux à deux (ecrans/deux.js)
 //   #/jeux/trophees        les rosettes
 //   #/jeux/chispa          Chispa et ses 6 couleurs
 // Le moteur (mots, fausses réponses, points, records, guirlande) est dans jeux.js, sans écran, et se teste avec node.
 // Pendant une partie l'écran n'est pas redessiné : on change seulement ce qui bouge. Rien ici ne touche à la révision des mots.
 
-import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=107";
-import { UNITES } from "../position.js?v=107";
-import { conjuguer, TEMPS, PERSONNES } from "../controles.js?v=107";
-import { mesVerbes, verbesCours } from "../verbes.js?v=107";
-import { motsAMoi, motsAVenir } from "../dico.js?v=107";
-import { cases, apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=107";
-import { dire, taire } from "../voix.js?v=107";
-import { chispa } from "../mascotte.js?v=107";
-import * as J from "../jeux.js?v=107";
-import { ecranDeux } from "./deux.js?v=107";
-import { ecranCaseta, recordCaseta } from "./caseta.js?v=107";
-import { ecranChiringuito, recordChiringuito } from "./chiringuito.js?v=107";
-import { ecranCharla, standCharla } from "./charla.js?v=107";
-import { ecranMision, standMision } from "./missions.js?v=107";
+import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=108";
+import { UNITES } from "../position.js?v=108";
+import { conjuguer, TEMPS, PERSONNES } from "../controles.js?v=108";
+import { mesVerbes, verbesCours } from "../verbes.js?v=108";
+import { motsAMoi, motsAVenir } from "../dico.js?v=108";
+import { cases, apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=108";
+import { dire, taire } from "../voix.js?v=108";
+import { chispa } from "../mascotte.js?v=108";
+import * as J from "../jeux.js?v=108";
+import { ecranDeux } from "./deux.js?v=108";
+import { ecranCaseta, recordCaseta } from "./caseta.js?v=108";
+import { ecranChiringuito, recordChiringuito } from "./chiringuito.js?v=108";
+import { ecranCharla, standCharla } from "./charla.js?v=108";
+import { ecranMision, standMision } from "./missions.js?v=108";
+import { ecranNombres, standNombres } from "./nombres.js?v=108";
 
 let partie = null;    // la partie en cours
 let derniere = null;  // la dernière partie finie, pour l'écran de fin et le retour dans la salle
@@ -187,6 +189,7 @@ function vueSalle(ctx, d, dv) {
         ${message ? `<p class="s-bulle">${message}</p>` : ""}
         ${standCharla(ctx)}
         ${standMision(ctx)}
+        ${standNombres(ctx)}
         <div class="s-grille">${tuiles}</div>
         <section class="s-canape"><h2>À deux <small>sur le canapé, avec Blanca ou Dorian</small></h2>
           <div class="s-duos">${duo("bomba", "La Bomba", "Un mot chacun, avant le boum.")}${duo("frente", "En la frente", "Le téléphone sur le front.")}</div></section>
@@ -578,6 +581,7 @@ export function ecranJeux(ctx, quoi, etape, plus) {
   if (quoi === "chiringuito") return ecranChiringuito(ctx, etape);
   if (quoi === "charla") return ecranCharla(ctx, etape, plus);
   if (quoi === "mision") return ecranMision(ctx, etape);
+  if (quoi === "nombres") return ecranNombres(ctx, etape);
   if (quoi === "trophees") return vueTrophees();
   if (quoi === "chispa") return vueChispa();
   if (quoi === "verbes") {

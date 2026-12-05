@@ -41,13 +41,13 @@ ok(M.cleDe(ctx, pueblo) === pueblo.id, "clé de el pueblo");
 const tenerPrisa = trouver("tener prisa");
 if (tenerPrisa) ok(M.cleDe(ctx, tenerPrisa) === tenerPrisa.id, "tener prisa doit rester un mot");
 
-// 2. Une vieille sauvegarde : verbes en cours = { casarse, buscar } (buscar n'a pas de carte) → les deux sont là.
-const vieille = JSON.stringify({ mots: {}, jours: {}, ecoute: 0, verbes: { cours: { casarse: "2026-11-20", buscar: "2026-11-21" }, justes: { casarse: 1 } } });
+// 2. Une vieille sauvegarde : verbes en cours = { casarse, vender } (vender n'a pas de carte ; buscar en a une depuis le 5 déc.) → les deux sont là.
+const vieille = JSON.stringify({ mots: {}, jours: {}, ecoute: 0, verbes: { cours: { casarse: "2026-11-20", vender: "2026-11-21" }, justes: { casarse: 1 } } });
 V.restaurer(V.lireSauvegarde(vieille));
 ok(V.seriesJustes("casarse") === 1, "séries justes gardées");
 let liste = M.motsEnCours(ctx);
 ok(liste.some(i => i.cle === "casarse" && i.x && i.m === casarse), "casarse migré", liste.map(i => i.cle));
-ok(liste.some(i => i.cle === "buscar" && i.x && !i.m), "buscar (verbe des exercices, sans carte) migré", liste.map(i => i.cle));
+ok(liste.some(i => i.cle === "vender" && i.x && !i.m), "vender (verbe des exercices, sans carte) migré", liste.map(i => i.cle));
 
 // 3. Ajouter el pueblo et el barrio.
 V.mettreEnCours(M.cleDe(ctx, pueblo), "2026-11-25");
@@ -81,7 +81,7 @@ function verifierSeance(c, items, nom) {
     }
   }
 }
-const trois = M.motsEnCours(ctx).filter(i => i.cle !== "buscar");
+const trois = M.motsEnCours(ctx).filter(i => i.cle !== "vender");
 verifierSeance(ctx, trois, "pueblo + barrio + casarse");
 verifierSeance(ctxU1, trois, "pueblo + barrio + casarse, à U1-L3");
 verifierSeance(ctx, [M.resoudre(ctx, pueblo.id)], "el pueblo seul");

@@ -6,14 +6,17 @@
 // (#/lecon/U1-L3/exercice) : pas de « Commencer », les lignes courtes puis le cours plié, et le lien du haut te remet sur la même question.
 // Ouverte depuis le Dico (#/lecon/U1-L3/dico) : tout est là, et le lien du haut ramène au mot.
 
-import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=107";
-import { lecon as trouver } from "../position.js?v=107";
-import { EXERCICES } from "../exercices.js?v=107";
-import { BONUS } from "../bonus.js?v=107";
-import { htmlCartes } from "./cartesmot.js?v=107";
-import { lignesDe, texteDansLaLecon } from "../regles.js?v=107";
-import { COURS } from "../cours.js?v=107";
-import { PERSONNES, formesSurlignees, sixFormes } from "../controles.js?v=107";
+import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=108";
+import { lecon as trouver } from "../position.js?v=108";
+import { EXERCICES } from "../exercices.js?v=108";
+import { BONUS } from "../bonus.js?v=108";
+import { htmlCartes } from "./cartesmot.js?v=108";
+import { lignesDe, texteDansLaLecon } from "../regles.js?v=108";
+import { COURS } from "../cours.js?v=108";
+import { PERSONNES, formesSurlignees, sixFormes } from "../controles.js?v=108";
+
+// Chantier 33 : le lien vers « Los números » (la Feria), dans les leçons des nombres et des dates.
+const LECONS_NOMBRES = ["U2-L1", "U2-L2", "U2-L5"];
 
 const bouton = (texte, cls = "") =>
   `<button class="ecoute ${cls}" data-dire="${esc(texte)}" aria-label="Écouter : ${esc(texte)}" aria-pressed="false">${ICONES.lecture}</button>`;
@@ -103,6 +106,7 @@ export function ecranLecon(ctx, idLecon, depuis) {
         ${serie ? "" : `<a class="primaire" href="#/pratique/${l.id}">Commencer<small>${detail}</small></a>`}
         ${leCours}
         ${serie || !BONUS[l.id] ? "" : `<a class="secondaire" href="#/bonus/${l.id}/lecon">S'entraîner · 6 phrases</a>`}
+        ${serie || !LECONS_NOMBRES.includes(l.id) ? "" : `<a class="secondaire" href="#/jeux/nombres">S'entraîner aux nombres</a>`}
         <section aria-labelledby="t-mots">
           <h2 id="t-mots">Les ${mots.length} mots</h2>
           ${serie ? "" : `<p class="sous">Chaque mot a ses cartes : 1 le mot et 2 la phrase à trou arrivent toutes seules ; touche « + » pour ajouter une phrase à écrire.</p>`}

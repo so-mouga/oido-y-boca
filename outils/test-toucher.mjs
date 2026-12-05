@@ -49,7 +49,8 @@ for (const [forme, [v, p, t]] of Object.entries(VERBES)) {
   else if (e.p !== p || (t && e.t !== t)) faux(`« ${forme} » : ${v}, attendu personne ${p} temps ${t}, trouvé ${e.p} ${e.t}`);
 }
 const fui = sensDe("fui").verbes.map(x => x.x.v).sort().join(",");
-if (fui !== "ir,ser") faux(`« fui » devrait donner ir et ser (trouvé : ${fui})`);
+// Depuis le 5 déc., irse a sa carte (U5-L6) : « fui » est aussi « me fui ».
+if (fui !== "ir,irse,ser") faux(`« fui » devrait donner ir, irse et ser (trouvé : ${fui})`);
 if (!sensDe("me").petit) faux("« me » devrait être un petit mot");
 if (sensDe("casa").verbes.length) faux("« casa » est une carte, pas « se casa » (casarse)");
 if (!sensDe("frío").carte) faux("« frío » seul devrait montrer l'expression qui le contient (hace frío)");
