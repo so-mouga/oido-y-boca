@@ -3,16 +3,16 @@
 // Les mots vus (leçons faites, appris en avance, mes mots) ; ceux des leçons à venir seulement dans la recherche,
 // sous « Plus loin dans le livre », et en bas de chaque page, dans « Pas encore vus ». Pas de révision ici : on revoit les mots mélangés, dans « Tes mots à revoir ».
 
-import { esc, md, id, titre, ICONES, barreOnglets, dateCourte } from "../ui.js?v=108";
-import { lecon as trouver } from "../position.js?v=108";
-import { PERSONNES, formesSurlignees, conjuguer, TEMPS, ORDRE_TEMPS, reglesDetaillees } from "../controles.js?v=108";
-import { etatRevision, apprisEnAvance, difficile, sourceAvance, tousAppris, oublierAvance, remettreAvance } from "../progression.js?v=108";
-import { SORTES, sorteDe, motsDuDico, motsAVenir, motVu, chercher, verbeDe, etiquette, REGLES, origineMonMot, rangLecon, motsHors, dansMesExemples } from "../dico.js?v=108";
-import { mesVerbes, suggestions } from "../verbes.js?v=108";
-import { motsEnCours, motEnCours, cleDe, MOTS_PAR_SEANCE, nbQuestions, PAR_MOT } from "../motsencours.js?v=108";
-import { htmlCartes } from "./cartesmot.js?v=108";
-import { ligneDe, nouvellesDuProf, blocages } from "../astuces.js?v=108";
-import { phraseTouchable } from "../toucher.js?v=108";
+import { esc, md, id, titre, ICONES, barreOnglets, dateCourte } from "../ui.js?v=109";
+import { lecon as trouver } from "../position.js?v=109";
+import { PERSONNES, formesSurlignees, conjuguer, TEMPS, ORDRE_TEMPS, reglesDetaillees } from "../controles.js?v=109";
+import { etatRevision, apprisEnAvance, difficile, sourceAvance, tousAppris, oublierAvance, remettreAvance } from "../progression.js?v=109";
+import { SORTES, sorteDe, motsDuDico, motsAVenir, motVu, chercher, verbeDe, etiquette, REGLES, origineMonMot, rangLecon, motsHors, dansMesExemples } from "../dico.js?v=109";
+import { mesVerbes, suggestions } from "../verbes.js?v=109";
+import { motsEnCours, motEnCours, cleDe, MOTS_PAR_SEANCE, nbQuestions, PAR_MOT } from "../motsencours.js?v=109";
+import { htmlCartes } from "./cartesmot.js?v=109";
+import { ligneDe, nouvellesDuProf, blocages } from "../astuces.js?v=109";
+import { phraseTouchable } from "../toucher.js?v=109";
 
 // La recherche tapée reste là quand on revient d'une fiche.
 let recherche = "";
@@ -345,10 +345,11 @@ function actionsMot(ctx, m, vb, vu, depuis) {
   if (m.hors && !vu) {
     return `<div class="espace"></div><button class="primaire soleil" data-apprendre="${esc(m.id)}">L'apprendre maintenant<small>Tu le revois demain dans tes cartes.</small></button>`;
   }
-  const effets = [!vu ? "sa carte arrive dans tes cartes à revoir" : ""].filter(Boolean);
+  // 9 déc. (Kevin) : un mot pas encore vu, le bouton dit les deux choses qu'il fait (« M'entraîner » seul laissait croire
+  // qu'on ne pouvait pas apprendre un verbe en avance).
   return `${monAstuce}<div class="espace"></div>
-    <button class="primaire soleil" data-mc-ajouter="${esc(m.id)}">M'entraîner sur ce mot</button>
-    <p class="petit">Il passe dans tes mots en cours${effets.length ? `, et ${effets.join(", et ")}` : ""}.</p>
+    <button class="primaire soleil" data-mc-ajouter="${esc(m.id)}">${vu ? "M'entraîner sur ce mot" : "L'apprendre et m'entraîner"}</button>
+    <p class="petit">${vu ? "Il passe dans tes mots en cours." : "Sa carte arrive demain dans tes cartes à revoir ; tu peux t'entraîner dessus tout de suite."}</p>
     ${!vu && !conj ? `<button class="secondaire" data-apprendre="${esc(m.id)}">L'apprendre maintenant</button>` : ""}
     ${lienConj}`;
 }
