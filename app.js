@@ -1,30 +1,31 @@
 // Oído y Boca : le livre dans ta poche.
 // Charge le tableau, calcule la position dans le livre, puis affiche l'écran demandé par l'adresse (#/…).
 
-import { chargerTableau } from "./donnees.js?v=110";
-import { calculerPosition, LECONS, isoDuJour } from "./position.js?v=110";
-import { cocher, cases, monterEcoute, modeApercu, exporter, lireSauvegarde, restaurer, prendreCarte } from "./progression.js?v=110";
-import { ECOUTES } from "./ecoute.js?v=110";
-import { preparerVoix } from "./voix.js?v=110";
-import { basculerLecture, arreterLecture } from "./lecture.js?v=110";
-import { vibrer } from "./retours.js?v=110";
-import { esc, dateCourte, barreOnglets } from "./ui.js?v=110";
-import { suivreClavier, marquerDebords } from "./clavier.js?v=110";
-import { actionToucher, envoiToucher, suivreBulle, fermerBulle } from "./ecrans/bulle.js?v=110";
-import { ecranAujourdhui } from "./ecrans/aujourdhui.js?v=110";
-import { ecranLivre } from "./ecrans/livre.js?v=110";
-import { ecranLecon } from "./ecrans/lecon.js?v=110";
-import { ecranSoir, ecranBlanca, ecranGuia, actionOtra, actionBlanca, envoiApunte, brouillonNota, guardarNota, leconDuSoir } from "./ecrans/soir.js?v=110";
-import { ecranPratique, ecranBonus, ecranErreurs, actionPratique, microAppui, microRelache } from "./ecrans/pratique.js?v=110";
-import { ecranControle, actionControle } from "./ecrans/controle.js?v=110";
-import { ecranDico, majRecherche, majRecherchePage, actionDico } from "./ecrans/dico.js?v=110";
-import { ecranVerbes, actionVerbes, verifierVerbe } from "./ecrans/verbes.js?v=110";
-import { ecranMots, actionMots, verifierMot } from "./ecrans/motsencours.js?v=110";
-import { ecranMesMots, ecranSemaine, envoiMesMots, actionMesMots } from "./ecrans/mesmots.js?v=110";
-import { ecranLectures } from "./ecrans/lectures.js?v=110";
-import { ecranNovela } from "./ecrans/novela.js?v=110";
-import { ecranJeux } from "./ecrans/jeux.js?v=110";
-import { envoyerGoogle, envoyerSoirs, surveillerGoogle, actionGoogle, rafraichirCarnet, brancherAstuces } from "./sauvegarde-google.js?v=110";
+import { chargerTableau } from "./donnees.js?v=111";
+import { calculerPosition, LECONS, isoDuJour } from "./position.js?v=111";
+import { cocher, cases, monterEcoute, modeApercu, exporter, lireSauvegarde, restaurer, prendreCarte } from "./progression.js?v=111";
+import { ECOUTES } from "./ecoute.js?v=111";
+import { preparerVoix } from "./voix.js?v=111";
+import { basculerLecture, arreterLecture } from "./lecture.js?v=111";
+import { vibrer } from "./retours.js?v=111";
+import { esc, dateCourte, barreOnglets } from "./ui.js?v=111";
+import { suivreClavier, marquerDebords } from "./clavier.js?v=111";
+import { actionToucher, envoiToucher, suivreBulle, fermerBulle } from "./ecrans/bulle.js?v=111";
+import { ecranAujourdhui } from "./ecrans/aujourdhui.js?v=111";
+import { ecranLivre } from "./ecrans/livre.js?v=111";
+import { ecranLecon } from "./ecrans/lecon.js?v=111";
+import { ecranSoir, ecranBlanca, ecranGuia, actionOtra, actionBlanca, envoiApunte, brouillonNota, guardarNota, leconDuSoir } from "./ecrans/soir.js?v=111";
+import { ecranPratique, ecranBonus, ecranErreurs, actionPratique, microAppui, microRelache } from "./ecrans/pratique.js?v=111";
+import { ecranControle, actionControle } from "./ecrans/controle.js?v=111";
+import { ecranDico, majRecherche, majRecherchePage, actionDico } from "./ecrans/dico.js?v=111";
+import { ecranVerbes, actionVerbes, verifierVerbe } from "./ecrans/verbes.js?v=111";
+import { verifierSeis } from "./ecrans/seis.js?v=111";
+import { ecranMots, actionMots, verifierMot } from "./ecrans/motsencours.js?v=111";
+import { ecranMesMots, ecranSemaine, envoiMesMots, actionMesMots } from "./ecrans/mesmots.js?v=111";
+import { ecranLectures } from "./ecrans/lectures.js?v=111";
+import { ecranNovela } from "./ecrans/novela.js?v=111";
+import { ecranJeux } from "./ecrans/jeux.js?v=111";
+import { envoyerGoogle, envoyerSoirs, surveillerGoogle, actionGoogle, rafraichirCarnet, brancherAstuces } from "./sauvegarde-google.js?v=111";
 
 const app = document.getElementById("app");
 let ctx = null;
@@ -143,6 +144,11 @@ app.addEventListener("submit", async e => {
   if (e.target.matches("[data-v-form]")) {
     e.preventDefault();
     if (verifierVerbe()) afficher();
+    return;
+  }
+  if (e.target.matches("[data-s-form]")) {
+    e.preventDefault();
+    if (verifierSeis()) afficher();
     return;
   }
   if (!e.target.matches("[data-p-form]")) return;

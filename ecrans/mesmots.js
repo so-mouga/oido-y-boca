@@ -5,12 +5,12 @@
 // - #/semaine : « Tes mots pour la séance » (la séance orale, après 4 séances de travail), les mots depuis le dernier oral et « Copier pour le prof ».
 // Un mot ajouté va dans « Tes mots à revoir » dès le lendemain, toujours appris : si je n'en veux plus, je le supprime.
 
-import { esc, ICONES, barreOnglets } from "../ui.js?v=110";
-import { mesMots, monMot, ajouterMonMot, modifierMonMot, supprimerMonMot, cases, cocher, dernierJourCoche, apprendreEnAvance, difficile, garderAstuce } from "../progression.js?v=110";
-import { memeMot, motVu } from "../dico.js?v=110";
-import { lecon as trouverLecon, DEBUT_ORAL, SEANCES_AVANT_ORAL } from "../position.js?v=110";
-import { vibrer } from "../retours.js?v=110";
-import { cleDe } from "../motsencours.js?v=110";
+import { esc, ICONES, barreOnglets } from "../ui.js?v=111";
+import { mesMots, monMot, ajouterMonMot, modifierMonMot, supprimerMonMot, cases, cocher, dernierJourCoche, apprendreEnAvance, difficile, garderAstuce } from "../progression.js?v=111";
+import { memeMot, motVu } from "../dico.js?v=111";
+import { lecon as trouverLecon, DEBUT_ORAL, SEANCES_AVANT_ORAL } from "../position.js?v=111";
+import { vibrer } from "../retours.js?v=111";
+import { cleDe } from "../motsencours.js?v=111";
 
 const svg = corps => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${corps}</svg>`;
 const CRAYON = svg('<path d="M4 20h4L19 9l-4-4L4 16z"/>');

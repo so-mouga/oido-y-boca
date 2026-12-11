@@ -742,6 +742,25 @@ details.sec > summary { box-shadow: 0 -12px 0 var(--sun-ground); border-radius: 
 .ajout-verbe { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--sun); color: var(--marine); font-size: 22px; font-weight: 600; line-height: 1; display: grid; place-items: center; }
 .ajout-verbe:active { background: var(--sun-halo); }
 .tous { align-self: stretch; text-align: center; border: 1.5px solid var(--marine-soft); border-radius: 14px; padding: 11px; font-size: 15px; font-weight: 500; color: var(--marine-soft); }
+/* « Los seis » (le tableau entier) : l'entrée dans Verbes, le rappel du verbe d'avant, la correction, la grille de fin. */
+.lien-seis { display: flex; flex-direction: column; gap: 2px; background: var(--marine); color: var(--sun-ground); border-radius: 16px; padding: 12px 14px; }
+.lien-seis b { font-size: 16px; font-weight: 600; }
+.lien-seis small { font-size: 13px; color: #C9D3E4; }
+.rappel-seis { background: #fff; border-radius: 12px; padding: 8px 12px; font-size: 13.5px; color: var(--marine-soft); }
+.rappel-seis b { color: var(--marine); font-weight: 500; }
+.seis-exo .q-verbe { margin-top: 4px; }
+.seis-exo .formes-tableau { font-size: 15.5px; gap: 6px 14px; }
+.seis-exo .formes-tableau dd.ok { color: var(--sage-ink); }
+.seis-exo .formes-tableau mark, .seis-exo .explication mark { background: var(--sun-halo); color: var(--marine); border-radius: 3px; padding: 0 1px; }
+.seis-exo .formes-tableau small { display: block; font-size: 12.5px; color: var(--muted); }
+.grille-seis { display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 6px; align-items: center; font-size: 14px; }
+.grille-seis span { text-align: center; }
+.grille-seis .h { font-size: 12px; font-weight: 600; color: var(--sun-ink); }
+.grille-seis .p { text-align: left; color: var(--marine-soft); padding-right: 6px; }
+.grille-seis .c { background: #DCEBDD; color: var(--sage-ink); border-radius: 8px; padding: 6px 0; font-weight: 600; }
+.grille-seis .c.mi { background: var(--sun-deep); color: var(--sun-ink); }
+.grille-seis .c.ko { background: #FBE4DC; color: #B3412E; }
+.grille-seis .c.vide { background: none; color: var(--muted); }
 .lk.wr { display: inline-flex; align-items: center; gap: 6px; }
 .lk.wr .i { width: 15px; height: 15px; }
 .en-cours { font-size: 14px; color: var(--marine-soft); text-align: center; }

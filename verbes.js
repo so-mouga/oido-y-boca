@@ -4,11 +4,11 @@
 // Les temps (chantier 16) : chaque question porte son temps (« present », « pc », « ps », « imp », « fut », « cond »).
 // Une série mélangée prend les temps vus (leurs leçons faites) ; depuis la fiche d'un verbe, un seul temps, même pas encore vu.
 
-import { conjuguer, sixFormes, PERSONNES, irregulierConnu, TEMPS, ORDRE_TEMPS } from "./controles.js?v=110";
-import { verbeDe, motVu, rangLecon, normaliser } from "./dico.js?v=110";
-import { verbesEnCours } from "./progression.js?v=110";
-import { EXERCICES } from "./exercices.js?v=110";
-import { BONUS } from "./bonus.js?v=110";
+import { conjuguer, sixFormes, PERSONNES, irregulierConnu, TEMPS, ORDRE_TEMPS } from "./controles.js?v=111";
+import { verbeDe, motVu, rangLecon, normaliser } from "./dico.js?v=111";
+import { verbesEnCours } from "./progression.js?v=111";
+import { EXERCICES } from "./exercices.js?v=111";
+import { BONUS } from "./bonus.js?v=111";
 
 // ── Les verbes ──
 // Un verbe qu'on peut travailler : l'appli connaît ses 6 formes, et il ne se construit pas comme gustar.
@@ -74,6 +74,37 @@ export const verbesCours = ctx => { const tous = verbesConnus(ctx); return verbe
 export function suggestions(ctx, n = 3) {
   const cours = new Set(verbesEnCours());
   return tousLesVerbes(ctx).filter(x => !cours.has(x.v) && !vuDe(ctx, x) && !x.carte?.hors).sort((a, b) => a.rang - b.rang || b.irr - a.irr).slice(0, n);
+}
+
+// « Los seis » (maquette vosotros, validée le 11 déc.) : 6 verbes parmi les miens, 2 en -ar, 2 en -er, 2 en -ir,
+// sans les pronominaux (« nos duchamos » ajoute une difficulté qui n'est pas celle-ci). Dans chaque groupe : d'abord ceux
+// ratés à leur dernière série, puis ceux jamais faits ou faits il y a le plus longtemps. 1 ou 2 irréguliers si j'en ai.
+// L'ordre alterne -ar, -er, -ir : un -er et un -ir se suivent, pour comparer. fiches : fichesSeis() de progression.js.
+export const groupeDe = x => (x.inf || x.v).replace(/se$/, "").slice(-2);
+export function tirerSeis(verbes, fiches = {}, hasard = Math.random) {
+  const melange = t => t.map(x => [hasard(), x]).sort((a, b) => a[0] - b[0]).map(y => y[1]);
+  const rang = x => { const f = fiches[x.v]; return f ? (f.rate ? "0" : `1${f.le}`) : "1"; };
+  const candidats = melange(verbes.filter(x => !/se$/.test(x.v) && ["ar", "er", "ir"].includes(groupeDe(x))))
+    .sort((a, b) => rang(a).localeCompare(rang(b)));
+  const groupes = { ar: [], er: [], ir: [] };
+  for (const x of candidats) groupes[groupeDe(x)].push(x);
+  const pris = { ar: [], er: [], ir: [] };
+  let irr = 0;
+  for (const g of ["ar", "er", "ir"]) for (const x of groupes[g]) {
+    if (pris[g].length === 2) break;
+    if (x.irr && irr === 2) continue;
+    pris[g].push(x); irr += x.irr ? 1 : 0;
+  }
+  // Pas d'irrégulier pris alors que j'en ai : le dernier pris de son groupe lui laisse la place.
+  if (!irr) for (const g of ["er", "ir", "ar"]) {
+    const x = groupes[g].find(y => y.irr);
+    if (x && pris[g].length) { pris[g][pris[g].length - 1] = x; break; }
+  }
+  // Un groupe qui manque de verbes : on complète avec les autres, pour rester à 6 si possible.
+  const ordre = [];
+  for (let k = 0; k < 2; k++) for (const g of ["ar", "er", "ir"]) if (pris[g][k]) ordre.push(pris[g][k]);
+  for (const x of candidats) if (ordre.length < 6 && !ordre.includes(x)) ordre.push(x);
+  return ordre;
 }
 
 // Le sens à afficher (« hacer = faire »), sauf s'il est le même mot (« venir = venir »).

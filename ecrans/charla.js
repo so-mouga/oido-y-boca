@@ -12,16 +12,16 @@
 // jamais ceux des réponses : la bulle donnerait la réponse.
 // Le moteur (choix du jour, réponses, ampoule) est dans charla.js ; les conversations dans charlas/.
 
-import { esc, ICONES, barreOnglets, id } from "../ui.js?v=110";
-import { LECONS } from "../position.js?v=110";
-import { phraseTouchable } from "../toucher.js?v=110";
-import { etatJeux, garderJeux } from "../progression.js?v=110";
-import { dire, taire } from "../voix.js?v=110";
-import { demarrerEnregistrement, arreterEnregistrement, reecouterEnregistrement, effacerEnregistrement, enregistrementEnCours } from "../enregistrement.js?v=110";
-import { chispa } from "../mascotte.js?v=110";
-import * as J from "../jeux.js?v=110";
-import * as C from "../charla.js?v=110";
-import { CHARLAS, TROUPE, BLOCS } from "../charlas/index.js?v=110";
+import { esc, ICONES, barreOnglets, id } from "../ui.js?v=111";
+import { LECONS } from "../position.js?v=111";
+import { phraseTouchable } from "../toucher.js?v=111";
+import { etatJeux, garderJeux } from "../progression.js?v=111";
+import { dire, taire } from "../voix.js?v=111";
+import { demarrerEnregistrement, arreterEnregistrement, reecouterEnregistrement, effacerEnregistrement, enregistrementEnCours } from "../enregistrement.js?v=111";
+import { chispa } from "../mascotte.js?v=111";
+import * as J from "../jeux.js?v=111";
+import * as C from "../charla.js?v=111";
+import { CHARLAS, TROUPE, BLOCS } from "../charlas/index.js?v=111";
 
 const $ = (s, r = document) => r.querySelector(s);
 const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;

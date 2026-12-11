@@ -218,6 +218,14 @@ export function retirerDesCours(v) {
 }
 export const seriesJustes = v => verbes().justes[v] || 0;
 export const derniereSerie = v => (verbes().derniere || {})[v] || "";
+// « Los seis » (le tableau entier, 11 déc.) : par verbe, { le : la date de sa dernière série, rate : une erreur ce jour-là }.
+export const fichesSeis = () => verbes().seis || {};
+export function noterSeis(parVerbe, aujourdhui) {
+  const seis = { ...fichesSeis() };
+  for (const [v, ok] of Object.entries(parVerbe)) seis[v] = { le: aujourdhui, rate: !ok };
+  etat.verbes = { ...verbes(), seis };
+  sauver();
+}
 // À la fin d'une série : pour chaque verbe interrogé, true = tout juste (on ajoute 1), false = une erreur (on repart de 0).
 export function noterSerieVerbes(resultats, aujourdhui) {
   const justes = { ...verbes().justes }, derniere = { ...verbes().derniere };

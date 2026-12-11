@@ -3,16 +3,16 @@
 // Les mots vus (leçons faites, appris en avance, mes mots) ; ceux des leçons à venir seulement dans la recherche,
 // sous « Plus loin dans le livre », et en bas de chaque page, dans « Pas encore vus ». Pas de révision ici : on revoit les mots mélangés, dans « Tes mots à revoir ».
 
-import { esc, md, id, titre, ICONES, barreOnglets, dateCourte } from "../ui.js?v=110";
-import { lecon as trouver } from "../position.js?v=110";
-import { PERSONNES, formesSurlignees, conjuguer, TEMPS, ORDRE_TEMPS, reglesDetaillees } from "../controles.js?v=110";
-import { etatRevision, apprisEnAvance, difficile, sourceAvance, tousAppris, oublierAvance, remettreAvance } from "../progression.js?v=110";
-import { SORTES, sorteDe, motsDuDico, motsAVenir, motVu, chercher, verbeDe, etiquette, REGLES, origineMonMot, rangLecon, motsHors, dansMesExemples } from "../dico.js?v=110";
-import { mesVerbes, suggestions } from "../verbes.js?v=110";
-import { motsEnCours, motEnCours, cleDe, MOTS_PAR_SEANCE, nbQuestions, PAR_MOT } from "../motsencours.js?v=110";
-import { htmlCartes } from "./cartesmot.js?v=110";
-import { ligneDe, nouvellesDuProf, blocages } from "../astuces.js?v=110";
-import { phraseTouchable } from "../toucher.js?v=110";
+import { esc, md, id, titre, ICONES, barreOnglets, dateCourte } from "../ui.js?v=111";
+import { lecon as trouver } from "../position.js?v=111";
+import { PERSONNES, formesSurlignees, conjuguer, TEMPS, ORDRE_TEMPS, reglesDetaillees } from "../controles.js?v=111";
+import { etatRevision, apprisEnAvance, difficile, sourceAvance, tousAppris, oublierAvance, remettreAvance } from "../progression.js?v=111";
+import { SORTES, sorteDe, motsDuDico, motsAVenir, motVu, chercher, verbeDe, etiquette, REGLES, origineMonMot, rangLecon, motsHors, dansMesExemples } from "../dico.js?v=111";
+import { mesVerbes, suggestions } from "../verbes.js?v=111";
+import { motsEnCours, motEnCours, cleDe, MOTS_PAR_SEANCE, nbQuestions, PAR_MOT } from "../motsencours.js?v=111";
+import { htmlCartes } from "./cartesmot.js?v=111";
+import { ligneDe, nouvellesDuProf, blocages } from "../astuces.js?v=111";
+import { phraseTouchable } from "../toucher.js?v=111";
 
 // La recherche tapée reste là quand on revient d'une fiche.
 let recherche = "";
@@ -298,6 +298,7 @@ function carteEntrainement(ctx) {
           <button class="ajout-verbe" data-mc-ajouter="${esc(x.carte.id)}" aria-label="Mettre ${esc(x.v)} dans mes mots en cours">+</button>
         </li>`).join("")}</ul><p class="petit">Le « + » le met dans « Mes mots en cours », en haut du Dico.</p></div>` : ""}
       ${tous.length ? `<a class="tous" href="#/verbes/tous">Conjuguer tous mes verbes · ${tous.length}</a>` : ""}
+      ${tous.length >= 3 ? `<a class="lien-seis" href="#/verbes/seis"><b>Los seis · 6 verbes</b><small>Tu écris tout le tableau, de yo à ellos</small></a>` : ""}
     </section>`;
 }
 

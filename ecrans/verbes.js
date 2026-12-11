@@ -5,16 +5,17 @@
 // Pas de chrono ni de record ici (ce sera la « Course de conjugaison » des jeux). Rien ne touche à la révision des mots.
 // Ici aussi : les boutons « Je l'apprends », « + » et « Je le sais » de la page Verbes et des fiches du Dico.
 
-import { esc, md, ICONES } from "../ui.js?v=110";
-import { corriger } from "../corriger.js?v=110";
-import { PERSONNES, formesSurlignees, TEMPS } from "../controles.js?v=110";
-import { verbesCours, mesVerbes, trouverVerbe, tirerSerie, libelle, sensDe, tempsVus, tempsVu } from "../verbes.js?v=110";
-import { sortirDesCours } from "../motsencours.js?v=110";
-import { mettreEnCours, verbeEnCours, verbesEnCours, seriesJustes, noterSerieVerbes, apprendreEnAvance, derniereSerie } from "../progression.js?v=110";
-import { motVu } from "../dico.js?v=110";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=110";
-import { vibrer, son } from "../retours.js?v=110";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=110";
+import { esc, md, ICONES } from "../ui.js?v=111";
+import { corriger } from "../corriger.js?v=111";
+import { PERSONNES, formesSurlignees, TEMPS } from "../controles.js?v=111";
+import { verbesCours, mesVerbes, trouverVerbe, tirerSerie, libelle, sensDe, tempsVus, tempsVu } from "../verbes.js?v=111";
+import { sortirDesCours } from "../motsencours.js?v=111";
+import { mettreEnCours, verbeEnCours, verbesEnCours, seriesJustes, noterSerieVerbes, apprendreEnAvance, derniereSerie } from "../progression.js?v=111";
+import { motVu } from "../dico.js?v=111";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=111";
+import { vibrer, son } from "../retours.js?v=111";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=111";
+import { ecranSeis, actionSeis } from "./seis.js?v=111";
 
 // Plus de limite au nombre de verbes en cours (Q10-16) : une série en prend VERBES_PAR_SERIE, d'abord ceux jamais
 // travaillés en série (souvent tout juste ajoutés), puis ceux travaillés il y a le plus longtemps. Chaque verbe revient ainsi
@@ -196,6 +197,7 @@ function vueFin() {
 
 // #/verbes/cours, #/verbes/tous, #/verbes/un/VERBE/ID/DEPUIS/TEMPS (le temps de l'onglet ouvert sur la fiche ; présent sinon)
 export function ecranVerbes(ctx, mode, a, b, c, d) {
+  if (mode === "seis") return ecranSeis(ctx); // « Los seis » : le tableau entier (ecrans/seis.js)
   const v = mode === "un" ? decodeURIComponent(a || "") : null;
   const t = mode === "un" && TEMPS[d] ? d : "present";
   const retour = mode === "un" ? `#/dico/mot/${b || ""}/${c || "verbes"}` : "#/dico/verbes";
@@ -291,6 +293,8 @@ export function actionVerbes(ctx, e) {
   const retirer = e.target.closest("[data-v-retirer]");
   if (retirer) { sortirDesCours(ctx, retirer.dataset.vRetirer, null); vibrer(); return true; } // étape 4 : retiré (sans date)
 
+  const seis = actionSeis(ctx, e);
+  if (seis !== null) return seis;
   const b = e.target.closest("[data-v]");
   if (!b || !s) return null;
   const q = s.items[s.i];
