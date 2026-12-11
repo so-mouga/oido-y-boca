@@ -1,30 +1,30 @@
 // Oído y Boca : le livre dans ta poche.
 // Charge le tableau, calcule la position dans le livre, puis affiche l'écran demandé par l'adresse (#/…).
 
-import { chargerTableau } from "./donnees.js?v=109";
-import { calculerPosition, LECONS, isoDuJour } from "./position.js?v=109";
-import { cocher, cases, monterEcoute, modeApercu, exporter, lireSauvegarde, restaurer, prendreCarte } from "./progression.js?v=109";
-import { ECOUTES } from "./ecoute.js?v=109";
-import { preparerVoix } from "./voix.js?v=109";
-import { basculerLecture, arreterLecture } from "./lecture.js?v=109";
-import { vibrer } from "./retours.js?v=109";
-import { esc, dateCourte, barreOnglets } from "./ui.js?v=109";
-import { suivreClavier, marquerDebords } from "./clavier.js?v=109";
-import { actionToucher, envoiToucher, suivreBulle, fermerBulle } from "./ecrans/bulle.js?v=109";
-import { ecranAujourdhui } from "./ecrans/aujourdhui.js?v=109";
-import { ecranLivre } from "./ecrans/livre.js?v=109";
-import { ecranLecon } from "./ecrans/lecon.js?v=109";
-import { ecranSoir, ecranBlanca, ecranGuia, actionOtra, actionBlanca, envoiApunte, brouillonNota, guardarNota, leconDuSoir } from "./ecrans/soir.js?v=109";
-import { ecranPratique, ecranBonus, ecranErreurs, actionPratique, microAppui, microRelache } from "./ecrans/pratique.js?v=109";
-import { ecranControle, actionControle } from "./ecrans/controle.js?v=109";
-import { ecranDico, majRecherche, majRecherchePage, actionDico } from "./ecrans/dico.js?v=109";
-import { ecranVerbes, actionVerbes, verifierVerbe } from "./ecrans/verbes.js?v=109";
-import { ecranMots, actionMots, verifierMot } from "./ecrans/motsencours.js?v=109";
-import { ecranMesMots, ecranSemaine, envoiMesMots, actionMesMots } from "./ecrans/mesmots.js?v=109";
-import { ecranLectures } from "./ecrans/lectures.js?v=109";
-import { ecranNovela } from "./ecrans/novela.js?v=109";
-import { ecranJeux } from "./ecrans/jeux.js?v=109";
-import { envoyerGoogle, envoyerSoirs, surveillerGoogle, actionGoogle, rafraichirCarnet, brancherAstuces } from "./sauvegarde-google.js?v=109";
+import { chargerTableau } from "./donnees.js?v=110";
+import { calculerPosition, LECONS, isoDuJour } from "./position.js?v=110";
+import { cocher, cases, monterEcoute, modeApercu, exporter, lireSauvegarde, restaurer, prendreCarte } from "./progression.js?v=110";
+import { ECOUTES } from "./ecoute.js?v=110";
+import { preparerVoix } from "./voix.js?v=110";
+import { basculerLecture, arreterLecture } from "./lecture.js?v=110";
+import { vibrer } from "./retours.js?v=110";
+import { esc, dateCourte, barreOnglets } from "./ui.js?v=110";
+import { suivreClavier, marquerDebords } from "./clavier.js?v=110";
+import { actionToucher, envoiToucher, suivreBulle, fermerBulle } from "./ecrans/bulle.js?v=110";
+import { ecranAujourdhui } from "./ecrans/aujourdhui.js?v=110";
+import { ecranLivre } from "./ecrans/livre.js?v=110";
+import { ecranLecon } from "./ecrans/lecon.js?v=110";
+import { ecranSoir, ecranBlanca, ecranGuia, actionOtra, actionBlanca, envoiApunte, brouillonNota, guardarNota, leconDuSoir } from "./ecrans/soir.js?v=110";
+import { ecranPratique, ecranBonus, ecranErreurs, actionPratique, microAppui, microRelache } from "./ecrans/pratique.js?v=110";
+import { ecranControle, actionControle } from "./ecrans/controle.js?v=110";
+import { ecranDico, majRecherche, majRecherchePage, actionDico } from "./ecrans/dico.js?v=110";
+import { ecranVerbes, actionVerbes, verifierVerbe } from "./ecrans/verbes.js?v=110";
+import { ecranMots, actionMots, verifierMot } from "./ecrans/motsencours.js?v=110";
+import { ecranMesMots, ecranSemaine, envoiMesMots, actionMesMots } from "./ecrans/mesmots.js?v=110";
+import { ecranLectures } from "./ecrans/lectures.js?v=110";
+import { ecranNovela } from "./ecrans/novela.js?v=110";
+import { ecranJeux } from "./ecrans/jeux.js?v=110";
+import { envoyerGoogle, envoyerSoirs, surveillerGoogle, actionGoogle, rafraichirCarnet, brancherAstuces } from "./sauvegarde-google.js?v=110";
 
 const app = document.getElementById("app");
 let ctx = null;

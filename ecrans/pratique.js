@@ -7,31 +7,31 @@
 // Sert aussi à la partie écrite d'un contrôle blanc (#/controle/U1/ecrit) : sans indice,
 // avec l'explication de la règle après chaque réponse, et un bilan par thème à la fin.
 
-import { esc, md, id, ICONES } from "../ui.js?v=109";
-import { lecon as trouver } from "../position.js?v=109";
-import { EXERCICES } from "../exercices.js?v=109";
-import { corriger } from "../corriger.js?v=109";
-import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon } from "../progression.js?v=109";
-import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=109";
-import { jugerMot, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=109";
-import { dire } from "../voix.js?v=109";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=109";
-import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=109";
+import { esc, md, id, ICONES } from "../ui.js?v=110";
+import { lecon as trouver } from "../position.js?v=110";
+import { EXERCICES } from "../exercices.js?v=110";
+import { corriger } from "../corriger.js?v=110";
+import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon, difficile, garderAstuce } from "../progression.js?v=110";
+import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=110";
+import { jugerMot, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=110";
+import { dire } from "../voix.js?v=110";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=110";
+import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=110";
 // Le micro « On me comprend ? » répond plus tard : l'écran se redessine par cet événement (écouté dans app.js).
 const redessiner = () => window.dispatchEvent(new Event("oyb-redessiner"));
-import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=109";
-import { RESERVE } from "../erreurs-phrases.js?v=109";
-import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=109";
-import { BONUS } from "../bonus.js?v=109";
-import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=109";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=109";
-import { entrerSiBloque } from "../motsencours.js?v=109";
-import { phraseTouchable, marquesDe } from "../toucher.js?v=109";
-import { vibrer, son } from "../retours.js?v=109";
+import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=110";
+import { RESERVE } from "../erreurs-phrases.js?v=110";
+import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=110";
+import { BONUS } from "../bonus.js?v=110";
+import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=110";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=110";
+import { entrerSiBloque, cleDe } from "../motsencours.js?v=110";
+import { phraseTouchable, marquesDe } from "../toucher.js?v=110";
+import { vibrer, son } from "../retours.js?v=110";
 import {
   enregistrementPossible, demarrerEnregistrement, arreterEnregistrement,
   effacerEnregistrement, aUnEnregistrement,
-} from "../enregistrement.js?v=109";
+} from "../enregistrement.js?v=110";
 
 const mouvementReduit = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -297,6 +297,7 @@ function vueEcrire(it, enTete) {
       ${it.v && !it.controle ? lesSixFormes(it.v, it.d, it.p, it.t) : ""}
       ${!it.controle && !s.revision && !ok ? `<a class="lien revoir" href="#/lecon/${it.lecon}/exercice">Revoir la leçon</a>` : ""}
     </div>
+    ${it.cle ? blocTonAstuce(it.mot, ok) : ""}
     <div class="espace"></div>
     ${suiteErreur(it)}<button class="primaire" data-p="suivant">Suivant</button>`;
 }
@@ -605,6 +606,16 @@ function blocRepete(texte, rate = false) {
     </div>`;
 }
 
+// Mon astuce dans « Tes cartes à revoir » (maquette astuce-perso, validée le 11 déc.) : après une réponse fausse ou « presque »,
+// sous la bonne réponse. C'est la même que dans Mes mots en cours (difficiles, clé cleDe) ; « Modifier mon astuce » la change sur place.
+function blocTonAstuce(m, ok) {
+  if (ok || !m || !ctxVue) return "";
+  const cle = cleDe(ctxVue, m), a = difficile(cle).astuce;
+  return a ? `<div class="ton-astuce" data-cle="${esc(cle)}">${contenuAstuce(a)}</div>` : "";
+}
+const contenuAstuce = a => `<span class="k">Ton astuce</span><span>${esc(a)}</span>
+      <button type="button" class="lien" data-p="astuce-modifier">Modifier mon astuce</button>`;
+
 // La carte 1 en révision : « Dis-le à voix haute, puis écris-le ». Ce que j'écris note (oreille.js, jugerMot).
 function vueMotEcrit(it, enTete) {
   if (it.mot.moi) it.mot = { ...it.mot, ...monMot(it.mot.id) };
@@ -635,6 +646,7 @@ function vueMotEcrit(it, enTete) {
       ${r.niveau === "article" ? `<p>Un nom s'apprend avec son article : <i lang="es">${esc(r.attendu)}</i>.</p>` : ""}
       ${r.astuce ? `<p>${esc(r.astuce)}</p>` : ""}
     </div>
+    ${blocTonAstuce(m, ok)}
     ${m.ex ? `<p class="exemple" lang="es">${phraseTouchable(ctxVue, m.ex)}</p>` : ""}
     ${lignesDuMot(m)}${formesCarte(m)}
     ${blocRepete(m.es, !ok)}
@@ -699,6 +711,7 @@ function vueOreille(it, enTete) {
       <div class="bonne">${ecouter(it.phrase)}<p lang="es">${phraseTouchable(ctxVue, it.phrase, { marques: r.reponse ? marquesDe(it.phrase, r.reponse, "bon") : [] })}</p></div>
     </div>
     ${rappels ? `<p class="rappel-o">${rappels}</p>` : ""}
+    ${blocTonAstuce(it.mot, ok)}
     <p class="sous">Le mot de la carte : <span lang="es">${esc(it.mot.es)}</span> · ${esc(it.mot.fr)}</p>
     ${pastilleAide(it.aide, true)}
     <div class="reec">
@@ -1181,6 +1194,22 @@ export async function actionPratique(ctx, action, el) {
     case "suivant":
       suivant();
       return "suivant";
+    case "astuce-modifier": { // sur place, sans redessiner : la carte et sa note restent
+      const bloc = el.closest(".ton-astuce");
+      bloc.innerHTML = `<span class="k">Ton astuce</span>
+      <textarea class="astuce-zone" rows="3" aria-label="Mon astuce">${esc(difficile(bloc.dataset.cle).astuce || "")}</textarea>
+      <button type="button" class="primaire" data-p="astuce-garder">Garder</button>`;
+      bloc.querySelector("textarea").focus();
+      return false;
+    }
+    case "astuce-garder": {
+      const bloc = el.closest(".ton-astuce");
+      garderAstuce(bloc.dataset.cle, bloc.querySelector("textarea").value, ctx.jour);
+      const a = difficile(bloc.dataset.cle).astuce;
+      if (a) bloc.innerHTML = contenuAstuce(a); else bloc.remove();
+      vibrer();
+      return false;
+    }
     case "ecouter-dire": { // « On me comprend ? » : toucher le micro pour parler, toucher encore pour finir
       if (ecouteEnCours()) { ecouterMicro({}); return false; }
       arreterLecture();

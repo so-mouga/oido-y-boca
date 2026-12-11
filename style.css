@@ -676,6 +676,7 @@ textarea.texte:focus { border-color: var(--marine); box-shadow: 0 2px 10px rgba(
 .plus summary::-webkit-details-marker { display: none; }
 .plus[open] summary { display: none; }
 .champ small { font-weight: 400; }
+.champ .aide-champ { font-size: 13px; color: var(--muted); line-height: 1.4; }
 
 /* Les mots à venir (recherche, « Pas encore vus »), « L'apprendre maintenant », « appris en avance ».
    Lisibles : la mention « arrive en … » dit que le mot est à venir, pas une couleur pâle. */
@@ -1147,6 +1148,11 @@ mark .tx-mot.touche { box-shadow: none; }
 .zone-indice { display: flex; flex-direction: column; gap: 8px; }
 .astuce-zone { width: 100%; font: inherit; font-size: 16px; color: var(--marine); background: #fff; border: 2px solid var(--hair); border-radius: 14px; padding: 10px 12px; resize: vertical; }
 .astuce-zone:focus { outline: none; border-color: var(--marine-soft); }
+/* Ton astuce, après une erreur dans « Tes cartes à revoir » (maquette astuce-perso) */
+.ton-astuce { background: var(--sun-deep); border-left: 4px solid var(--sun); border-radius: 14px; padding: 10px 12px; margin-top: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.4; }
+.ton-astuce .k { font-size: 11px; font-weight: 600; color: var(--sun-ink); text-transform: uppercase; letter-spacing: .04em; }
+.ton-astuce .lien { align-self: flex-start; font-size: 14px; padding: 4px 0; }
+.ton-astuce .primaire { margin-top: 4px; }
 .entre-cours { background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 10px 12px; font-size: 14px; line-height: 1.4; }
 
 /* Aujourd'hui, étape 5 (maquette aujourdhui-v2) : « En plus, si tu veux », sous « Ta journée », plus discret, sans rond à cocher */

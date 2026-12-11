@@ -5,11 +5,12 @@
 // - #/semaine : « Tes mots pour la séance » (la séance orale, après 4 séances de travail), les mots depuis le dernier oral et « Copier pour le prof ».
 // Un mot ajouté va dans « Tes mots à revoir » dès le lendemain, toujours appris : si je n'en veux plus, je le supprime.
 
-import { esc, ICONES, barreOnglets } from "../ui.js?v=109";
-import { mesMots, monMot, ajouterMonMot, modifierMonMot, supprimerMonMot, cases, cocher, dernierJourCoche, apprendreEnAvance } from "../progression.js?v=109";
-import { memeMot, motVu } from "../dico.js?v=109";
-import { lecon as trouverLecon, DEBUT_ORAL, SEANCES_AVANT_ORAL } from "../position.js?v=109";
-import { vibrer } from "../retours.js?v=109";
+import { esc, ICONES, barreOnglets } from "../ui.js?v=110";
+import { mesMots, monMot, ajouterMonMot, modifierMonMot, supprimerMonMot, cases, cocher, dernierJourCoche, apprendreEnAvance, difficile, garderAstuce } from "../progression.js?v=110";
+import { memeMot, motVu } from "../dico.js?v=110";
+import { lecon as trouverLecon, DEBUT_ORAL, SEANCES_AVANT_ORAL } from "../position.js?v=110";
+import { vibrer } from "../retours.js?v=110";
+import { cleDe } from "../motsencours.js?v=110";
 
 const svg = corps => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${corps}</svg>`;
 const CRAYON = svg('<path d="M4 20h4L19 9l-4-4L4 16z"/>');
@@ -58,7 +59,10 @@ const champs = (m = {}) => `
     <details class="plus"${m.ex ? " open" : ""}><summary>+ Ajouter une phrase d'exemple</summary>
       <label class="champ"><span>Une phrase d'exemple <small>(facultatif)</small></span>
         <input name="ex" lang="es" value="${esc(m.ex)}" placeholder="Este café es muy barato." autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done"></label>
-    </details>`;
+    </details>
+    <label class="champ"><span>Mon astuce <small>(facultatif)</small></span>
+      <input name="astuce" value="${esc(m.astuce)}" placeholder="La semana est féminin → a la semana" autocomplete="off" enterkeyhint="done">
+      <small class="aide-champ">Elle s'affichera quand tu te trompes sur cette carte.</small></label>`;
 
 // ── Ajouter : après l'écoute, ou depuis le Dico ──
 function ecranAjout(ctx, via) {
@@ -100,7 +104,7 @@ function ecranModifier(ctx, idMot) {
         <h1>Modifier ton mot</h1>
         <p class="conseil">Le prof t'a corrigé ? Change le mot : il garde sa place dans tes cartes à revoir.</p>
         <form class="formulaire" data-mm-form="modifier" data-id="${esc(m.id)}">
-          ${champs(m)}
+          ${champs({ ...m, astuce: difficile(cleDe(ctx, m)).astuce })}
           <button class="primaire" type="submit">Enregistrer</button>
         </form>
         <div class="espace"></div>
@@ -150,10 +154,14 @@ export function envoiMesMots(ctx, form) {
   const es = form.es.value.trim().replace(/\s+/g, " ");
   const fr = form.fr.value.trim().replace(/\s+/g, " ");
   const ex = (form.ex?.value || "").trim().replace(/\s+/g, " ");
+  const astuce = (form.astuce?.value || "").trim().replace(/\s+/g, " ");
   if (!es || !fr) return false;
   const mode = form.dataset.mmForm;
   if (mode === "modifier") {
     modifierMonMot(form.dataset.id, es, fr, ex);
+    // Mon astuce : la même que dans Mes mots en cours et après une erreur (clé cleDe). Vide = effacée, si elle existait.
+    const cle = cleDe(ctx, monMot(form.dataset.id));
+    if (astuce || difficile(cle).astuce) garderAstuce(cle, astuce, ctx.jour);
     vibrer();
     revenir("#/dico/mes-mots");
     return false;
@@ -162,13 +170,13 @@ export function envoiMesMots(ctx, form) {
   const deja = mesMots().find(m => memeMot(m.es, es));
   if (deja) {
     message = `<span>Tu as déjà <b lang="es">${esc(deja.es)}</b> dans tes mots : « ${esc(deja.fr)} ».</span>`;
-    saisie = { es, fr, ex };
+    saisie = { es, fr, ex, astuce };
     return true;
   }
   // Chantier 31 : un mot de la liste « Hors du livre » se propose comme un mot du livre (« L'apprendre maintenant »).
   const livre = ctx.mots.find(m => memeMot(m.es, es)) || ctx.hors.find(m => memeMot(m.es, es));
   if (livre) {
-    saisie = { es, fr, ex };
+    saisie = { es, fr, ex, astuce };
     const ou = livre.hors ? "hors du livre, un mot courant" : `${esc(livre.lecon)}`;
     message = motVu(ctx, livre)
       ? `<span><b lang="es">${esc(livre.es)}</b> est déjà dans ${livre.hors ? "tes mots appris en plus" : "tes mots du livre"} (${ou}) : « ${esc(livre.fr)} ». Il est déjà dans ta révision.</span>`
@@ -177,7 +185,8 @@ export function envoiMesMots(ctx, form) {
         <button type="button" class="non" data-mm-annuler>Annuler</button></span>`;
     return true;
   }
-  ajouterMonMot(es, fr, ex, ctx.jour, mode === "ecoute" ? "ecoute" : "dico");
+  const nouveau = ajouterMonMot(es, fr, ex, ctx.jour, mode === "ecoute" ? "ecoute" : "dico");
+  if (astuce) garderAstuce(cleDe(ctx, nouveau), astuce, ctx.jour);
   vibrer();
   return true;
 }
@@ -199,6 +208,9 @@ export async function actionMesMots(ctx, e) {
     const m = ctx.mots.find(x => x.id === apprendre.dataset.apprendre) || ctx.hors.find(x => x.id === apprendre.dataset.apprendre);
     if (!m) return false;
     apprendreEnAvance(m.id, ctx.jour, "Dico");
+    // L'astuce tapée dans « Ajouter un mot » suit le mot du livre.
+    const astuce = (apprendre.closest("[data-mm-form]")?.astuce?.value || "").trim().replace(/\s+/g, " ");
+    if (astuce) garderAstuce(cleDe(ctx, m), astuce, ctx.jour);
     if (apprendre.closest("[data-mm-form]")) message = `<span><b lang="es">${esc(m.es)}</b> arrive dans tes cartes à revoir dès demain.</span>`;
     vibrer();
     return true;
