@@ -2,24 +2,23 @@
 // dessous, « Ta journée », un simple suivi sans case à cocher : ✓ fait, point jaune = maintenant, rond vide = à venir.
 // Chaque ligne se touche pour faire cette chose-là plutôt que celle de la carte.
 
-import { esc, id, dateCourte, ICONES, barreOnglets } from "../ui.js?v=111";
-import { cases, cocher, valeurAvant, niveauEcoute, derniereSauvegarde, fichesErreurs, etatJeux } from "../progression.js?v=111";
-import { carnetActuel, cartesDuJour, faitesAujourdhui } from "../carnet.js?v=111";
-import { ECOUTES, MINUTES_ECOUTE, SANS_TARRETER } from "../ecoute.js?v=111";
-import { EXERCICES } from "../exercices.js?v=111";
-import { controlePret, dernierResultat } from "./controle.js?v=111";
-import { motsDus, PAQUET } from "./pratique.js?v=111";
-import { BONUS } from "../bonus.js?v=111";
-import { motsPourLOral, copieFaite } from "./mesmots.js?v=111";
-import { estOrale, MARIAGE } from "../position.js?v=111";
-import { soirRepaso } from "./soir.js?v=111";
-import { googleBranche, envoiRate } from "../sauvegarde-google.js?v=111";
-import { rattraperEntrees, motsEnCours, nbQuestions } from "../motsencours.js?v=111";
-import { importerAstuces } from "../astuces.js?v=111";
-import { missionDuJour } from "./missions.js?v=111";
-import { faiteAujourdhui } from "../missions.js?v=111";
-import { JEUX_VIDE } from "../jeux.js?v=111";
-import { motsAMoi } from "../dico.js?v=111";
+import { esc, id, dateCourte, ICONES, barreOnglets } from "../ui.js?v=112";
+import { cases, cocher, valeurAvant, niveauEcoute, derniereSauvegarde, fichesErreurs, etatJeux } from "../progression.js?v=112";
+import { carnetActuel, cartesDuJour, faitesAujourdhui } from "../carnet.js?v=112";
+import { ECOUTES, MINUTES_ECOUTE, SANS_TARRETER } from "../ecoute.js?v=112";
+import { EXERCICES } from "../exercices.js?v=112";
+import { controlePret, dernierResultat } from "./controle.js?v=112";
+import { motsDus, PAQUET } from "./pratique.js?v=112";
+import { BONUS } from "../bonus.js?v=112";
+import { estOrale, MARIAGE } from "../position.js?v=112";
+import { soirRepaso } from "./soir.js?v=112";
+import { googleBranche, envoiRate } from "../sauvegarde-google.js?v=112";
+import { rattraperEntrees, motsEnCours, nbQuestions } from "../motsencours.js?v=112";
+import { importerAstuces } from "../astuces.js?v=112";
+import { missionDuJour } from "./missions.js?v=112";
+import { faiteAujourdhui } from "../missions.js?v=112";
+import { JEUX_VIDE } from "../jeux.js?v=112";
+import { motsAMoi } from "../dico.js?v=112";
 
 const HEURE_SOIR = 18; // « Ce soir avec Blanca » ne monte dans la carte qu'à partir de 18 h
 const mots = n => `${n} mot${n > 1 ? "s" : ""}`;
@@ -133,32 +132,22 @@ export function ecranAujourdhui(ctx) {
   const journee = [];
 
   // 1. La séance avec le prof : cochée toute seule grâce à « Suivi ». Cachée le week-end s'il n'y en a pas eu.
-  // Chantier 22 : plus de jour fixe pour l'oral. Après 4 séances de travail, la suivante est orale (pos.seance, règle du prof) :
-  // la ligne propose alors de copier tes mots depuis le dernier oral, à coller au début (voir copieFaite dans mesmots.js).
-  // Avant l'oral, le prof peut demander une consolidation (grammaire non validée, contrôle raté) : la ligne l'annonce.
+  // Plus de séance orale régulière depuis le 13 déc. 2026 : une ligne « orale » exceptionnelle s'affiche seulement comme faite.
+  // Le prof peut demander une consolidation (grammaire non validée, contrôle raté) : la ligne l'annonce.
   const numJour = new Date(jour + "T12:00:00").getDay();
   const semaine = [1, 2, 3, 4, 5].includes(numJour);
   const sea = pos.seance;
   const duJour = pos.ligneDuJour;
   if (duJour) {
-    // Déjà faite aujourd'hui : on dit laquelle, et si la prochaine est l'oral (pour préparer ses mots).
-    const ensuite = sea.type === "orale" ? " · prochaine séance : l'oral" : sea.type === "consolidation" ? " · prochaine séance : une consolidation" : "";
+    // Déjà faite aujourd'hui : on dit laquelle, et si la prochaine est une consolidation.
+    const ensuite = sea.type === "consolidation" ? " · prochaine séance : une consolidation" : "";
     const unite = duJour.lecon.replace(/-contr[oô]le$/i, "").replace(/^U/, "");
-    journee.push(estOrale(duJour) ? { titre: "Séance orale avec le prof", fait: true, href: "#/semaine", detail: "faite" }
+    journee.push(estOrale(duJour) ? { titre: "Séance orale avec le prof", fait: true, detail: "faite" }
       : duJour.type === "consolidation" ? { titre: "Consolidation avec le prof", fait: true, detail: `${id(duJour.lecon)}, ce matin${ensuite}` }
       : duJour.type === "contrôle" ? { titre: `Contrôle de l'unité ${esc(unite)} avec le prof`, fait: true,
         detail: `${Number.isNaN(duJour.score) ? "fait ce matin" : `${duJour.score} %`}${ensuite}` }
       : { titre: "Leçon avec le prof", fait: true,
         detail: `${leconDuJour ? `${id(der.id)}, ce matin` : "séance notée aujourd'hui"}${ensuite}` });
-  } else if (semaine && sea.type === "orale") {
-    const n = motsPourLOral(ctx).length;
-    const copie = copieFaite(ctx);
-    journee.push({
-      titre: "Séance orale avec le prof", fait: false, href: "#/semaine",
-      detail: copie && n ? `${mots(n)} copié${n > 1 ? "s" : ""}, à coller au début` : "jeux de rôle, pas de nouvelle leçon",
-      bouton: !n ? "" : copie ? `<span class="mini copiee">Copié ✓</span>`
-        : `<button class="mini" data-mm-copier>Copier ${mots(n)}</button>`,
-    });
   } else if (semaine && sea.type === "consolidation") {
     journee.push({
       titre: "Consolidation avec le prof", fait: false,

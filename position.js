@@ -1,8 +1,8 @@
 // Où j'en suis dans le livre, d'après l'onglet « Suivi » (écrit seulement par le prof).
 // Fait = une ligne de type « leçon » pour cette leçon. L'appli n'ouvre que ce qui est fait.
-// Chantier 22 : la prochaine séance avec le prof (leçon, contrôle, consolidation ou oral), dans l'ordre du prof (prochaineSeance).
+// Chantier 22 : la prochaine séance avec le prof (leçon, contrôle ou consolidation), dans l'ordre du prof (prochaineSeance).
 
-import { PARTIES } from "./livre.js?v=111";
+import { PARTIES } from "./livre.js?v=112";
 
 export const UNITES = PARTIES.flatMap(p => p.unites.map(u => ({ ...u, partie: p.n })));
 export const LECONS = UNITES.flatMap(u => u.lecons.map(l => ({ ...l, unite: u, partie: u.partie })));
@@ -49,19 +49,15 @@ export function calculerPosition(suivi, aujourdhui = isoDuJour()) {
   };
 }
 
-// ── Chantier 22 : la séance orale (règle du prof, 27 nov. 2026) ──
-// Plus de jour fixe : après 4 séances de travail (lignes leçon, consolidation, contrôle ou reprise ; pas orale ni bilan),
-// la suivante est orale, quel que soit le jour. On compte depuis la dernière ligne « orale », ou, s'il n'y en a pas encore,
-// les lignes datées du 30 nov. 2026 ou après (ce lundi-là, c'est une leçon). « oral » sans e est accepté aussi.
+// ── Chantier 22 : la prochaine séance (règle du prof) ──
+// Depuis le 13 déc. 2026, plus de séance orale régulière : 5 séances de travail par semaine (leçon, consolidation, contrôle,
+// reprise). L'appli n'annonce donc plus d'oral ; une ligne « orale » exceptionnelle (ou « oral ») s'affiche seulement comme faite.
 // L'ordre du prof, pour la prochaine séance :
 //   1. la dernière séance est un contrôle sous 80 % → une consolidation, puis on refait le contrôle ;
 //   2. sinon, la dernière leçon a « Grammaire non validée » et moins de 2 consolidations depuis (aucune « Grammaire validée »)
 //      → une consolidation (une 3e si je la choisis : le prof écrit sa ligne, l'appli suit le lendemain) ;
-//   3. sinon, 4 séances de travail depuis le dernier oral → l'oral ;
-//   4-5. sinon, le contrôle de l'unité terminée, ou la leçon suivante (prochaineEtape).
+//   3. sinon, le contrôle de l'unité terminée, ou la leçon suivante (prochaineEtape).
 // L'appli ne fait qu'annoncer : c'est le prof qui décide, et sa ligne du lendemain fait foi.
-export const DEBUT_ORAL = "2026-11-30";
-export const SEANCES_AVANT_ORAL = 4;
 const TRAVAIL = new Set(["leçon", "consolidation", "contrôle", "reprise"]);
 export const estOrale = s => s.type === "orale" || s.type === "oral";
 // La remarque commence toujours par « Grammaire validée : 85 %. » ou « Grammaire non validée : 70 %. » (règle du prof, 28 nov.) :
@@ -74,11 +70,7 @@ const ordreSuivi = (a, b) => (a.date || "").localeCompare(b.date || "") || a.ran
 
 export function prochaineSeance(suivi, prochaine) {
   const lignes = [...suivi].sort(ordreSuivi);
-  const iOrale = lignes.findLastIndex(estOrale);
-  const derniereOrale = iOrale >= 0 ? lignes[iOrale].date : "";
-  const depuis = iOrale >= 0 ? lignes.slice(iOrale + 1) : lignes.filter(s => s.date >= DEBUT_ORAL);
-  const compteur = depuis.filter(s => TRAVAIL.has(s.type)).length;
-  const base = { compteur, derniereOrale };
+  const base = {};
 
   // 1. Un contrôle raté juste avant (les lignes « bilan » ne comptent pas comme séance).
   const derniere = lignes.filter(s => TRAVAIL.has(s.type) || estOrale(s)).at(-1);
@@ -96,10 +88,7 @@ export function prochaineSeance(suivi, prochaine) {
       return { ...base, type: "consolidation", idLecon, lecon: PAR_ID[idLecon] || null, n: conso.length + 1 };
   }
 
-  // 3. L'oral.
-  if (compteur >= SEANCES_AVANT_ORAL) return { ...base, type: "orale" };
-
-  // 4-5. Le contrôle de l'unité, ou la leçon suivante (rien si le livre est fini).
+  // 3. Le contrôle de l'unité, ou la leçon suivante (rien si le livre est fini).
   return prochaine ? { ...base, ...prochaine } : { ...base, type: "fin" };
 }
 
