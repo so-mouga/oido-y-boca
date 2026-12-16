@@ -6,14 +6,14 @@
 // (#/lecon/U1-L3/exercice) : pas de « Commencer », les lignes courtes puis le cours plié, et le lien du haut te remet sur la même question.
 // Ouverte depuis le Dico (#/lecon/U1-L3/dico) : tout est là, et le lien du haut ramène au mot.
 
-import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=112";
-import { lecon as trouver } from "../position.js?v=112";
-import { EXERCICES } from "../exercices.js?v=112";
-import { BONUS } from "../bonus.js?v=112";
-import { htmlCartes } from "./cartesmot.js?v=112";
-import { lignesDe, texteDansLaLecon } from "../regles.js?v=112";
-import { COURS } from "../cours.js?v=112";
-import { PERSONNES, formesSurlignees, sixFormes } from "../controles.js?v=112";
+import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=113";
+import { lecon as trouver } from "../position.js?v=113";
+import { EXERCICES } from "../exercices.js?v=113";
+import { BONUS } from "../bonus.js?v=113";
+import { htmlCartes } from "./cartesmot.js?v=113";
+import { lignesDe, texteDansLaLecon } from "../regles.js?v=113";
+import { COURS } from "../cours.js?v=113";
+import { PERSONNES, formesSurlignees, sixFormes } from "../controles.js?v=113";
 
 // Chantier 33 : le lien vers « Los números » (la Feria), dans les leçons des nombres et des dates.
 const LECONS_NOMBRES = ["U2-L1", "U2-L2", "U2-L5"];

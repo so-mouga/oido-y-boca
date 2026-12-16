@@ -3,16 +3,17 @@
 // Les mots vus (leçons faites, appris en avance, mes mots) ; ceux des leçons à venir seulement dans la recherche,
 // sous « Plus loin dans le livre », et en bas de chaque page, dans « Pas encore vus ». Pas de révision ici : on revoit les mots mélangés, dans « Tes mots à revoir ».
 
-import { esc, md, id, titre, ICONES, barreOnglets, dateCourte } from "../ui.js?v=112";
-import { lecon as trouver } from "../position.js?v=112";
-import { PERSONNES, formesSurlignees, conjuguer, TEMPS, ORDRE_TEMPS, reglesDetaillees } from "../controles.js?v=112";
-import { etatRevision, apprisEnAvance, difficile, sourceAvance, tousAppris, oublierAvance, remettreAvance } from "../progression.js?v=112";
-import { SORTES, sorteDe, motsDuDico, motsAVenir, motVu, chercher, verbeDe, etiquette, REGLES, origineMonMot, rangLecon, motsHors, dansMesExemples } from "../dico.js?v=112";
-import { mesVerbes, suggestions } from "../verbes.js?v=112";
-import { motsEnCours, motEnCours, cleDe, MOTS_PAR_SEANCE, nbQuestions, PAR_MOT } from "../motsencours.js?v=112";
-import { htmlCartes } from "./cartesmot.js?v=112";
-import { ligneDe, nouvellesDuProf, blocages } from "../astuces.js?v=112";
-import { phraseTouchable } from "../toucher.js?v=112";
+import { esc, md, id, titre, ICONES, barreOnglets, dateCourte } from "../ui.js?v=113";
+import { lecon as trouver } from "../position.js?v=113";
+import { PERSONNES, formesSurlignees, conjuguer, TEMPS, ORDRE_TEMPS, reglesDetaillees } from "../controles.js?v=113";
+import { etatRevision, apprisEnAvance, difficile, sourceAvance, tousAppris, oublierAvance, remettreAvance } from "../progression.js?v=113";
+import { SORTES, sorteDe, motsDuDico, motsAVenir, motVu, chercher, verbeDe, etiquette, REGLES, origineMonMot, rangLecon, motsHors, dansMesExemples } from "../dico.js?v=113";
+import { mesVerbes, suggestions } from "../verbes.js?v=113";
+import { motsEnCours, motEnCours, cleDe, MOTS_PAR_SEANCE, nbQuestions, PAR_MOT } from "../motsencours.js?v=113";
+import { htmlCartes } from "./cartesmot.js?v=113";
+import { ligneDe, nouvellesDuProf, blocages } from "../astuces.js?v=113";
+import { phraseTouchable } from "../toucher.js?v=113";
+import { pastilleCarte } from "./mesmots.js?v=113";
 
 // La recherche tapée reste là quand on revient d'une fiche.
 let recherche = "";
@@ -141,17 +142,20 @@ export function appris(ctx) {
     .filter(m => dates[m.id]).sort((a, b) => (dates[b.id] > dates[a.id]) - (dates[b.id] < dates[a.id]));
 }
 const SOURCES = { bulle: "en touchant un mot", Dico: "Dico", Jeu: "Jeu", Verbes: "Verbes", "Mes mots en cours": "Mes mots en cours" };
+// Dico → Mes mots (maquette du 16 déc.) : le français sous l'espagnol, puis la pastille (où en est la carte) et d'où vient le mot.
 function ligneAppris(ctx, m) {
-  const quoi = m.hors ? "Hors du livre" : `${id(m.lecon)}, en avance`;
+  const quoi = m.hors ? "Hors du livre" : `${esc(m.lecon)}, en avance`;
   const via = sourceAvance(m.id);
-  const petit = [quoi, via && (SOURCES[via] || via), `le ${dateCourte(apprisEnAvance(m.id))}`].filter(Boolean).join(" · ");
-  return `<li class="a-venir appris"><a href="${lienMot(m, "mes-mots")}">
-      <span class="l1"><span class="es" lang="es">${esc(m.es)}</span><span class="fr">${esc(m.fr)}</span></span><small>${esc(petit)}</small></a>
+  const petit = [quoi, via && esc(SOURCES[via] || via), `le ${dateCourte(apprisEnAvance(m.id))}`].filter(Boolean).join(" · ");
+  return `<li class="a-venir appris mm-ligne"><a href="${lienMot(m, "mes-mots")}">
+      <span class="es" lang="es">${esc(m.es)}</span><span class="fr">${esc(m.fr)}</span>
+      <span class="etat">${pastilleCarte(m.id, apprisEnAvance(m.id), ctx.jour)}<small>${petit}</small></span></a>
     <button class="oublier" data-avance-oublier="${esc(m.id)}" aria-label="Sortir ${esc(m.es)} de mes cartes">×</button></li>`;
 }
-const ligneMonMot = m => `<li class="a-venir"><a href="${lienMot(m, "mes-mots")}">
-    <span class="l1"><span class="es" lang="es">${esc(m.es)}</span><span class="fr">${esc(m.fr)}</span></span><small>${esc(origineMonMot(m))}${
-      m.via && !["ecoute", "dico", "toucher"].includes(m.via) ? ` · ${esc(m.via)}` : ""}</small></a></li>`;
+const ligneMonMot = (ctx, m) => `<li class="a-venir mm-ligne"><a href="${lienMot(m, "mes-mots")}">
+    <span class="es" lang="es">${esc(m.es)}</span><span class="fr">${esc(m.fr)}</span>
+    <span class="etat">${pastilleCarte(m.id, m.le, ctx.jour)}<small>${esc(origineMonMot(m))}${
+      m.via && !["ecoute", "dico", "toucher"].includes(m.via) ? ` · ${esc(m.via)}` : ""}</small></span></a></li>`;
 // La croix, et « Annuler » juste après (tant qu'on reste sur la page).
 let dernierOubli = null;
 const toastOubli = () => dernierOubli ? `<p class="toast-oubli" role="status">« <span lang="es">${esc(dernierOubli.es)}</span> » sort de tes cartes · <button data-avance-remettre>Annuler</button></p>` : "";
@@ -178,10 +182,10 @@ function corpsPage(ctx, sorte) {
   if (sorte.cle === "mes-mots") {
     // Chantier 31 : « Appris en plus » (en avance ou hors du livre, d'où qu'ils viennent), puis mes mots, du plus récent au plus ancien.
     const plus = texte ? chercher(appris(ctx), texte) : appris(ctx);
-    corps = `${toastOubli()}${plus.length ? `<details class="sec" open><summary><h2><span>Appris en plus · ${plus.length}</span><small>dans tes cartes</small>${ICONES.chevron}</h2></summary>
+    corps = `${toastOubli()}${plus.length ? `<details class="sec" open><summary><h2><span>Appris en plus · ${plus.length}</span><small>mots du livre</small>${ICONES.chevron}</h2></summary>
         <ul class="liste">${plus.map(m => ligneAppris(ctx, m)).join("")}</ul></details>` : ""}
       ${mots.length ? `<section class="sec"><h2><span>Mes mots à moi · ${mots.length}</span><small>écrits par toi</small></h2>
-        <ul class="liste">${mots.map(m => ligneMonMot(m)).join("")}</ul></section>` : ""}`.trim();
+        <ul class="liste">${mots.map(m => ligneMonMot(ctx, m)).join("")}</ul></section>` : ""}`.trim();
   } else if (sorte.cle === "verbes") {
     // Rangés par famille de conjugaison, chacune avec la leçon de sa règle.
     corps = FAMILLES.map(f => {

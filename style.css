@@ -1234,6 +1234,21 @@ mark .tx-mot.touche { box-shadow: none; }
 .liste li.appris > a { flex: 1; min-width: 0; }
 .oublier { flex: none; width: 44px; height: 44px; font-size: 22px; line-height: 1; color: var(--marine-soft); border-radius: 12px; }
 .oublier:active { background: var(--sun-deep); }
+/* Dico → Mes mots (16 déc.) : le français sous l'espagnol, et la pastille de la carte. */
+.liste .mm-ligne a { gap: 1px; }
+.mm-ligne .es { font-weight: 600; color: var(--marine); }
+.mm-ligne .fr { font-size: 14.5px; color: var(--muted); }
+.mm-ligne .etat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 5px; }
+.pastille { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 9px 2px 7px; font-size: 12.5px; font-weight: 500; line-height: 1.5; }
+.pastille::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pastille.dans { background: #DCEBDD; color: var(--sage-ink); }
+.pastille.maint { background: var(--sun-halo); color: var(--sun-ink); }
+.pastille.demain { background: #fff; color: var(--marine-soft); border: 1px dashed var(--hair); }
+.mm-liste .mm-corps { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 0; }
+.mm-liste .mm-corps .pastille { margin-top: 4px; }
+.mm-msg.ok { flex-direction: row; gap: 10px; background: #DCEBDD; color: var(--marine); }
+.mm-msg.ok .coche { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sage-ink); color: #fff; margin-top: 1px; }
+.mm-msg.ok .coche .i { width: 14px; height: 14px; }
 .toast-oubli { align-self: center; background: var(--marine); color: var(--sun-ground); font-size: 13.5px; border-radius: 999px; padding: 8px 14px; margin-bottom: 10px; text-align: center; }
 .toast-oubli button { color: var(--sun-halo); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .lien-hors { text-align: center; }

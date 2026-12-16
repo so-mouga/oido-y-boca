@@ -4,12 +4,12 @@
 // - #/mes-mots/modifier/ID : corriger ou supprimer un mot (depuis une carte, une liste ou le Dico) ;
 // Un mot ajouté va dans « Tes mots à revoir » dès le lendemain, toujours appris : si je n'en veux plus, je le supprime.
 
-import { esc, ICONES, barreOnglets } from "../ui.js?v=112";
-import { mesMots, monMot, ajouterMonMot, modifierMonMot, supprimerMonMot, apprendreEnAvance, difficile, garderAstuce } from "../progression.js?v=112";
-import { memeMot, motVu } from "../dico.js?v=112";
-import { lecon as trouverLecon } from "../position.js?v=112";
-import { vibrer } from "../retours.js?v=112";
-import { cleDe } from "../motsencours.js?v=112";
+import { esc, ICONES, barreOnglets, dateCourte } from "../ui.js?v=113";
+import { mesMots, monMot, ajouterMonMot, modifierMonMot, supprimerMonMot, apprendreEnAvance, difficile, garderAstuce, etatRevision } from "../progression.js?v=113";
+import { memeMot, motVu } from "../dico.js?v=113";
+import { lecon as trouverLecon } from "../position.js?v=113";
+import { vibrer } from "../retours.js?v=113";
+import { cleDe } from "../motsencours.js?v=113";
 
 const svg = corps => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${corps}</svg>`;
 const CRAYON = svg('<path d="M4 20h4L19 9l-4-4L4 16z"/>');
@@ -18,11 +18,25 @@ const POUBELLE = svg('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>');
 const pluriel = n => `${n} mot${n > 1 ? "s" : ""}`;
 // « Tu as déjà… », « … est déjà dans le livre » : affiché une fois sous les champs, qui gardent ce qui était tapé.
 let message = "";
+let messageOk = false; // la confirmation verte (mot ajouté), à la place du message jaune
 let saisie = null;
 
+// Où en est un mot dans mes cartes (sa carte 1) : la pastille de Dico → Mes mots et de « Déjà ajouté aujourd'hui ».
+// entre = le jour où il est entré (ajouté, ou appris en avance) : il arrive dans les cartes le lendemain (motsDus).
+export function pastilleCarte(idMot, entre, jour) {
+  if (!entre || entre >= jour) return `<span class="pastille demain">Arrive dans tes cartes demain</span>`;
+  const r = etatRevision(idMot, jour);
+  const dans = r ? r.dans : 0;
+  if (dans <= 0) return `<span class="pastille maint">À revoir aujourd'hui</span>`;
+  if (dans === 1) return `<span class="pastille dans">Revient demain</span>`;
+  if (dans <= 6) return `<span class="pastille dans">Revient dans ${dans} jours</span>`;
+  const d = new Date(jour + "T12:00:00"); d.setDate(d.getDate() + dans);
+  return `<span class="pastille dans">Revient le ${dateCourte(d.toISOString().slice(0, 10))}</span>`;
+}
+
 // Une ligne de liste : le mot, ce qu'il veut dire, modifier, supprimer.
-const ligne = m => `<li>
-    <span class="es" lang="es">${esc(m.es)}</span><span class="fr">${esc(m.fr)}</span>
+const ligne = (m, jour) => `<li>
+    <span class="mm-corps"><span class="es" lang="es">${esc(m.es)}</span><span class="fr">${esc(m.fr)}</span>${pastilleCarte(m.id, m.le, jour)}</span>
     <a class="act" href="#/mes-mots/modifier/${encodeURIComponent(m.id)}" aria-label="Modifier ${esc(m.es)}">${CRAYON}</a>
     <button class="act" data-mm-suppr="${esc(m.id)}" aria-label="Supprimer ${esc(m.es)}">${POUBELLE}</button>
   </li>`;
@@ -45,8 +59,8 @@ function ecranAjout(ctx, via) {
   const ecoute = via === "ecoute";
   const aujourdhui = mesMots().filter(m => m.le === ctx.jour).reverse();
   const fin = ecoute ? "#/" : "#/dico/mes-mots";
-  const msg = message, tape = saisie || {};
-  message = ""; saisie = null;
+  const msg = message, ok = messageOk, tape = saisie || {};
+  message = ""; messageOk = false; saisie = null;
   return {
     onglet: null,
     apres: () => document.querySelector('.mes-mots input[name="es"]')?.focus({ preventScroll: true }),
@@ -58,10 +72,10 @@ function ecranAjout(ctx, via) {
           : "Un mot entendu, ou donné par le prof. Il arrive"} dans tes cartes à revoir dès demain.</p>
         <form class="formulaire" data-mm-form="${ecoute ? "ecoute" : "dico"}">
           ${champs(tape)}
-          ${msg ? `<div class="mm-msg" role="status">${msg}</div>` : ""}
+          ${msg ? `<div class="mm-msg${ok ? " ok" : ""}" role="status">${ok ? `<span class="coche">${ICONES.coche}</span>` : ""}${msg}</div>` : ""}
           <button class="primaire" type="submit">Ajouter</button>
         </form>
-        ${aujourdhui.length ? `<section><h2>Déjà ajouté aujourd'hui</h2><ul class="mm-liste">${aujourdhui.map(ligne).join("")}</ul></section>` : ""}
+        ${aujourdhui.length ? `<section><h2>Déjà ajouté aujourd'hui</h2><ul class="mm-liste">${aujourdhui.map(m => ligne(m, ctx.jour)).join("")}</ul></section>` : ""}
         <div class="espace"></div>
         <a class="secondaire cadre" href="${fin}" data-remplace>${ecoute ? (aujourdhui.length ? "Pas d'autre mot · Terminer" : "Pas de mot · Terminer") : "Terminer"}</a>
       </main>`,
@@ -128,13 +142,15 @@ export function envoiMesMots(ctx, form) {
     const ou = livre.hors ? "hors du livre, un mot courant" : `${esc(livre.lecon)}`;
     message = motVu(ctx, livre)
       ? `<span><b lang="es">${esc(livre.es)}</b> est déjà dans ${livre.hors ? "tes mots appris en plus" : "tes mots du livre"} (${ou}) : « ${esc(livre.fr)} ». Il est déjà dans ta révision.</span>`
-      : `<span><b lang="es">${esc(livre.es)}</b> est déjà dans ${livre.hors ? "ton Dico" : "le livre"} (${ou}${trouverLecon(livre.lecon) ? ` · ${esc(trouverLecon(livre.lecon).titre)}` : ""}) : « ${esc(livre.fr)} ».</span>
-        <span class="deux"><button type="button" class="oui" data-apprendre="${esc(livre.id)}">L'apprendre maintenant</button>
+      : `<span><b lang="es">${esc(livre.es)}</b> est déjà dans ${livre.hors ? "ton Dico" : "le livre"} (${ou}${trouverLecon(livre.lecon) ? ` · ${esc(trouverLecon(livre.lecon).titre)}` : ""}) : « ${esc(livre.fr)} ». Il n'est pas encore dans tes cartes.</span>
+        <span class="deux"><button type="button" class="oui" data-apprendre="${esc(livre.id)}">L'ajouter à mes cartes</button>
         <button type="button" class="non" data-mm-annuler>Annuler</button></span>`;
     return true;
   }
   const nouveau = ajouterMonMot(es, fr, ex, ctx.jour, mode === "ecoute" ? "ecoute" : "dico");
   if (astuce) garderAstuce(cleDe(ctx, nouveau), astuce, ctx.jour);
+  message = `<span>C'est ajouté : <b lang="es">${esc(nouveau.es)}</b> arrive dans tes cartes à revoir <b>demain</b>.</span>`;
+  messageOk = true;
   vibrer();
   return true;
 }
@@ -159,7 +175,10 @@ export async function actionMesMots(ctx, e) {
     // L'astuce tapée dans « Ajouter un mot » suit le mot du livre.
     const astuce = (apprendre.closest("[data-mm-form]")?.astuce?.value || "").trim().replace(/\s+/g, " ");
     if (astuce) garderAstuce(cleDe(ctx, m), astuce, ctx.jour);
-    if (apprendre.closest("[data-mm-form]")) message = `<span><b lang="es">${esc(m.es)}</b> arrive dans tes cartes à revoir dès demain.</span>`;
+    if (apprendre.closest("[data-mm-form]")) {
+      message = `<span><b lang="es">${esc(m.es)}</b> est dans tes cartes à partir de <b>demain</b>. Tu le retrouves dans Mes mots → « Appris en plus ».</span>`;
+      messageOk = true;
+    }
     vibrer();
     return true;
   }
