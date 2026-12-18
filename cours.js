@@ -162,4 +162,78 @@ export const COURS = {
     ],
     piege: "Deux fois **de** : el diecinueve **de** junio **de** dos mil veintisiete.",
   },
+  "U3-L1": {
+    sert: "Pour raconter ton matin avec les verbes en ‑se : se lever, se doucher…",
+    points: [
+      { titre: "Les verbes en ‑se", texte: "Devant le verbe, un petit mot qui change avec la personne : **me**, **te**, **se**, **nos**, **os**, **se**.",
+        verbe: { v: "levantarse", sens: "se lever", fr: ["je me lève", "tu te lèves", "il, elle se lève", "nous nous levons", "vous vous levez", "ils, elles se lèvent"] },
+        exemples: [
+          ["¿A qué hora te levantas?", "Tu te lèves à quelle heure ?"],
+          ["Nos levantamos a las siete y media.", "Nous nous levons à sept heures et demie."],
+          ["Me ducho y desayuno en casa.", "Je me douche et je prends le petit-déjeuner à la maison."],
+        ] },
+    ],
+    piege: "Le petit mot suit la personne : avec *nosotros*, c'est **nos levantamos**, pas ~~me levantamos~~.",
+  },
+  "U3-L2": {
+    sert: "Pour parler des repas, et de leurs heures en Espagne.",
+    points: [
+      { titre: "1. Les heures des repas", texte: "En Espagne, on déjeune vers 14 h et on dîne vers 21 h.",
+        reperes: [["le matin", "desayunar"], ["14 h", "comer"], ["l'après-midi", "merendar"], ["21 h", "cenar"]] },
+      { titre: "2. comer", texte: "*comer* veut dire manger, et aussi déjeuner.",
+        lignes: [["Como con Blanca a las dos.", "Je déjeune avec Blanca à deux heures."], ["Los domingos comemos en casa.", "Le dimanche, nous déjeunons à la maison."]] },
+      { titre: "3. Sans « prendre »", texte: "Un seul verbe pour chaque repas : *desayunar*, *comer*, *merendar*, *cenar*.",
+        exemples: [["¿A qué hora cenáis?", "Vous dînez à quelle heure ?"], ["Desayuno en casa.", "Je prends le petit-déjeuner à la maison."], ["La comida es a las dos.", "Le déjeuner est à deux heures."]] },
+    ],
+    piege: "« Je dîne » : **ceno**, pas ~~tomo la cena~~.",
+  },
+  "U3-L3": {
+    sert: "Pour dire dans quel ordre tu fais les choses.",
+    points: [
+      { titre: "1. antes de, después de", texte: "Après **antes de** et **después de**, le verbe reste à l'infinitif.",
+        lignes: [["**antes de** comer", "avant de manger"], ["**después de** cenar", "après le dîner"]],
+        exemples: [["Antes de comer, trabajo en casa.", "Avant de manger, je travaille à la maison."], ["Después de cenar, hablo español con Blanca.", "Après le dîner, je parle espagnol avec Blanca."]] },
+      { titre: "2. Avec un verbe en ‑se", texte: "À l'infinitif, le verbe garde son r, et le petit mot se colle à la fin. Il change avec la personne.",
+        lignes: [["antes de duchar**me**", "avant de me doucher"], ["antes de duchar**nos**", "avant de nous doucher"], ["después de levantar**te**", "après t'être levé"]],
+        apres: "Conjugué, le petit mot repasse devant : **nos duchamos**, **nos levantamos**.",
+        exemples: [["Me ducho antes de desayunar.", "Je me douche avant le petit-déjeuner."]] },
+      { titre: "3. tarde, la tarde",
+        lignes: [["Ceno **tarde**.", "Je dîne tard."], ["Trabajo por **la tarde**.", "Je travaille l'après-midi."]] },
+    ],
+    piege: "« Avant de nous doucher, de nous habiller » : **antes de ducharnos**, **antes de vestirnos**. Pas ~~antes de duchamos~~, pas ~~vestiramos~~.",
+  },
+  "U3-L4": {
+    sert: "Pour dire ce que tu peux faire, quand tu rentres, comment tu dors.",
+    points: [
+      { titre: "Le o devient ue", texte: "Dans certains verbes, le **o** devient **ue**, sauf avec *nosotros* et *vosotros*.",
+        verbe: { v: "poder", d: "ue", sens: "pouvoir", fr: ["je peux", "tu peux", "il, elle peut", "nous pouvons", "vous pouvez", "ils, elles peuvent"] },
+        lignes: [["v**ue**lvo", "je rentre"], ["d**ue**rmo", "je dors"]],
+        exemples: [["Hoy no puedo ir al gimnasio.", "Aujourd'hui, je ne peux pas aller à la salle."], ["¿Puedes cocinar hoy?", "Tu peux cuisiner aujourd'hui ?"], ["Dorian duerme mucho los domingos.", "Dorian dort beaucoup le dimanche."]] },
+    ],
+    piege: "Avec *nosotros*, pas de ue : **podemos**, pas ~~puedemos~~.",
+  },
+  "U3-L5": {
+    sert: "Pour dire ce que tu veux, ce que tu commences, et à quelle fréquence tu fais les choses.",
+    points: [
+      { titre: "1. Le e devient ie", texte: "Dans certains verbes, le **e** devient **ie**, sauf avec *nosotros* et *vosotros*.",
+        verbe: { v: "querer", d: "ie", sens: "vouloir", fr: ["je veux", "tu veux", "il, elle veut", "nous voulons", "vous voulez", "ils, elles veulent"] },
+        lignes: [["emp**ie**zo", "je commence"], ["p**ie**nso", "je pense"]],
+        exemples: [["¿Quieres cenar en casa?", "Tu veux dîner à la maison ?"], ["Empiezo a trabajar a las nueve.", "Je commence à travailler à neuf heures."]] },
+      { titre: "2. nunca", texte: "*nunca* se met avant le verbe. Devant le verbe, il suffit : pas besoin de *no*.",
+        lignes: [["**Nunca** ceno tarde.", "Je ne dîne jamais tard."]],
+        exemples: [["Mañana empiezo temprano.", "Demain, je commence tôt."]] },
+    ],
+    piege: "Avec *nosotros*, le e reste : **queremos**, pas ~~quieremos~~.",
+  },
+  "U3-L6": {
+    sert: "Pour dire où tu vas, et qui tu vas chercher.",
+    points: [
+      { titre: "ir", texte: "Il est irrégulier : ses 6 formes s'apprennent par cœur.",
+        verbe: { v: "ir", sens: "aller", fr: ["je vais", "tu vas", "il, elle va", "nous allons", "vous allez", "ils, elles vont"] } },
+      { titre: "Après ir, toujours a", texte: "Devant *el*, les deux se collent : **a + el = al**.",
+        lignes: [["Voy **a** Huesca.", "Je vais à Huesca."], ["Voy **a la** oficina.", "Je vais au bureau."], ["Voy **al** gimnasio.", "Je vais à la salle."]],
+        exemples: [["Hoy no vamos al gimnasio.", "Aujourd'hui, nous n'allons pas à la salle."], ["Léo y Dorian van al cole por la mañana.", "Léo et Dorian vont à l'école le matin."], ["¿Vas al pueblo el fin de semana?", "Tu vas au village le week-end ?"]] },
+    ],
+    piege: "**a** pour où tu vas, **en** pour où tu es : *voy a Huesca*, *estoy en Huesca*. Pas ~~voy en Huesca~~.",
+  },
 };

@@ -6,11 +6,11 @@
 // Pas de record, pas de trophée, pas d'ampoule : c'est un entraînement. Les séries vont dans jeux().nombres (la sauvegarde).
 // Le moteur (lettres, niveaux, série, correction, suivi) est dans nombres.js.
 
-import { esc, ICONES } from "../ui.js?v=114";
-import { etatJeux, garderJeux } from "../progression.js?v=114";
-import { dire, taire } from "../voix.js?v=114";
-import * as J from "../jeux.js?v=114";
-import * as N from "../nombres.js?v=114";
+import { esc, ICONES } from "../ui.js?v=115";
+import { etatJeux, garderJeux } from "../progression.js?v=115";
+import { dire, taire } from "../voix.js?v=115";
+import * as J from "../jeux.js?v=115";
+import * as N from "../nombres.js?v=115";
 
 const $ = (s, r = document) => r.querySelector(s);
 const jeux = () => ({ ...J.JEUX_VIDE(), ...etatJeux() });

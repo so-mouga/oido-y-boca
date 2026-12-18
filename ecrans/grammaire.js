@@ -5,13 +5,13 @@
 // jamais l'état (prof, 18 déc.). « Pas de son maintenant » enlève les 2 phrases d'écoute. « Encore » : une nouvelle série.
 // La logique est dans grammaire.js, les phrases dans grammaire-reserves.js. Rien ne touche à la révision des mots.
 
-import { esc, md, dateCourte, ICONES } from "../ui.js?v=114";
-import { RESERVES } from "../grammaire-reserves.js?v=114";
-import { tirer, jugerLigne, pourquoi, reponses, phraseEntiere, etatGrammaire, nonValidees, aSuivre, ilYA, ETATS, NB_ECRIT } from "../grammaire.js?v=114";
-import { fichesGrammaire, noterGrammaire, dateAlerte } from "../progression.js?v=114";
-import { carnetActuel } from "../carnet.js?v=114";
-import { dire } from "../voix.js?v=114";
-import { vibrer, son } from "../retours.js?v=114";
+import { esc, md, dateCourte, ICONES } from "../ui.js?v=115";
+import { RESERVES } from "../grammaire-reserves.js?v=115";
+import { tirer, jugerLigne, pourquoi, reponses, phraseEntiere, etatGrammaire, nonValidees, aSuivre, ilYA, ETATS, NB_ECRIT } from "../grammaire.js?v=115";
+import { fichesGrammaire, noterGrammaire, dateAlerte } from "../progression.js?v=115";
+import { carnetActuel } from "../carnet.js?v=115";
+import { dire } from "../voix.js?v=115";
+import { vibrer, son } from "../retours.js?v=115";
 
 let s = null; // la série en cours
 

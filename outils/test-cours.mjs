@@ -22,8 +22,10 @@ globalThis.localStorage = { getItem: k => memoire[k] ?? null, setItem: (k, v) =>
 
 const { lireCsv, versMots } = await import(path.join(tmp, "donnees.js"));
 const { conjuguer, sixFormes, TEMPS } = await import(path.join(tmp, "controles.js"));
-const { verbeDe, rangLecon } = await import(path.join(tmp, "dico.js"));
-const { LECONS } = await import(path.join(tmp, "position.js"));
+const { verbeDe } = await import(path.join(tmp, "dico.js"));
+const { LECONS, rangPlan } = await import(path.join(tmp, "position.js"));
+// « Déjà vu » suit l'ordre où Kevin fait les leçons (PLAN_JUIN), comme test-exemples et test-grammaire.
+const rangLecon = rangPlan;
 const { NOMS } = await import(path.join(tmp, "lectures.js"));
 const { COURS } = await import(path.join(tmp, "cours.js"));
 
@@ -99,6 +101,8 @@ function vusJusqua(rang) {
     if (!vb) continue;
     if (vb.regles.some(r => r.lecon && !r.texte.startsWith("Un verbe en -se") && rangLecon(r.lecon) > rang)) {
       if (/\s/.test(es.trim())) for (let p = 0; p < 6; p++) { try { for (const w of motsDe(conjuguer(vb.v, p, vb.d))) vus.add(w); } catch { /* */ } }
+      // Un verbe en -se à l'infinitif, avec le petit mot de chaque personne (« vestirnos ») : vu dès U3, même si sa règle vient plus tard.
+      if (vb.se && u >= 3) for (const pr of ["me", "te", "se", "nos", "os"]) vus.add(vb.v.replace(/se$/, "") + pr);
       continue;
     }
     for (const w of formes(vb.v, vb.d, rang, u, vb.se)) vus.add(w);
@@ -140,7 +144,7 @@ for (const [idL, c] of Object.entries(COURS)) {
     for (const k of Object.keys(p)) ok(CLES.has(k), `${idL} : clé inconnue « ${k} »`);
     if (p.verbe) {
       ok(p.verbe.fr?.length === 6 && p.verbe.sens, `${idL} : ${p.verbe.v} : 6 traductions et un sens`);
-      sixFormes(p.verbe.v, p.verbe.d).forEach(f => controler(f));
+      sixFormes(p.verbe.v, p.verbe.d, p.verbe.t).forEach(f => controler(f));
     }
     if (p.groupes) { ok(p.groupes.length === 3, `${idL} : 3 verbes dans les groupes`); p.groupes.forEach(v => sixFormes(v).forEach(f => controler(f))); }
     for (const [, es] of [...(p.grille || []), ...(p.reperes || [])]) controler(es);

@@ -6,14 +6,14 @@
 // (#/lecon/U1-L3/exercice) : pas de « Commencer », les lignes courtes puis le cours plié, et le lien du haut te remet sur la même question.
 // Ouverte depuis le Dico (#/lecon/U1-L3/dico) : tout est là, et le lien du haut ramène au mot.
 
-import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=114";
-import { lecon as trouver } from "../position.js?v=114";
-import { EXERCICES } from "../exercices.js?v=114";
-import { blocLecon } from "./grammaire.js?v=114";
-import { htmlCartes } from "./cartesmot.js?v=114";
-import { lignesDe, texteDansLaLecon } from "../regles.js?v=114";
-import { COURS } from "../cours.js?v=114";
-import { PERSONNES, formesSurlignees, sixFormes } from "../controles.js?v=114";
+import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=115";
+import { lecon as trouver } from "../position.js?v=115";
+import { EXERCICES } from "../exercices.js?v=115";
+import { blocLecon } from "./grammaire.js?v=115";
+import { htmlCartes } from "./cartesmot.js?v=115";
+import { lignesDe, texteDansLaLecon } from "../regles.js?v=115";
+import { COURS } from "../cours.js?v=115";
+import { PERSONNES, formesSurlignees, sixFormes } from "../controles.js?v=115";
 
 // Chantier 33 : le lien vers « Los números » (la Feria), dans les leçons des nombres et des dates.
 const LECONS_NOMBRES = ["U2-L1", "U2-L2", "U2-L5"];
@@ -29,9 +29,9 @@ const dit = (es, cls, dedans) => `<button class="${cls}" data-dire="${esc(nu(es)
 const tableau = lignes => `<div class="co-tab">${lignes.join("")}</div>`;
 const ligneEs = ([es, fr]) => dit(es, "co-ligne", `<span class="es" lang="es">${surligne(es)}</span><span class="fr">${esc(fr)}</span>`);
 const repere = ([g, es]) => dit(es, "co-ligne repere", `<span class="fr">${esc(g)}</span><span class="es" lang="es">${surligne(es)}</span>`);
-const tableauVerbe = ({ v, d, sens, fr }) => {
-  const formes = formesSurlignees(v, d);
-  return `<div class="co-tab"><div class="co-tete"><span><b lang="es">${esc(v)}</b>, ${esc(sens)}</span>${bouton(sixFormes(v, d).join(", "))}</div>${formes.map((f, i) =>
+const tableauVerbe = ({ v, d, t, sens, fr }) => {
+  const formes = formesSurlignees(v, d, t);
+  return `<div class="co-tab"><div class="co-tete"><span><b lang="es">${esc(v)}</b>, ${esc(sens)}</span>${bouton(sixFormes(v, d, t).join(", "))}</div>${formes.map((f, i) =>
     dit(f, "co-ligne verbe", `<span class="per" lang="es">${PERSONNES[i]}</span><span class="es" lang="es">${surligne(f)}</span><span class="fr">${esc(fr[i])}</span>`)).join("")}</div>`;
 };
 const tableauGroupes = verbes => {
