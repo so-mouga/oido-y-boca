@@ -5,13 +5,13 @@
 // jamais l'état (prof, 18 déc.). « Pas de son maintenant » enlève les 2 phrases d'écoute. « Encore » : une nouvelle série.
 // La logique est dans grammaire.js, les phrases dans grammaire-reserves.js. Rien ne touche à la révision des mots.
 
-import { esc, md, dateCourte, ICONES } from "../ui.js?v=122";
-import { RESERVES } from "../grammaire-reserves.js?v=122";
-import { tirer, jugerLigne, accentCompte, pourquoi, reponses, phraseEntiere, etatGrammaire, nonValidees, aSuivre, ilYA, ETATS, NB_ECRIT } from "../grammaire.js?v=122";
-import { fichesGrammaire, noterGrammaire, dateAlerte } from "../progression.js?v=122";
-import { carnetActuel } from "../carnet.js?v=122";
-import { dire } from "../voix.js?v=122";
-import { vibrer, son } from "../retours.js?v=122";
+import { esc, md, dateCourte, ICONES } from "../ui.js?v=123";
+import { RESERVES } from "../grammaire-reserves.js?v=123";
+import { tirer, jugerLigne, accentCompte, pourquoi, reponses, phraseEntiere, etatGrammaire, nonValidees, aSuivre, ilYA, ligneTableau, ETATS, NB_ECRIT } from "../grammaire.js?v=123";
+import { fichesGrammaire, noterGrammaire, dateAlerte } from "../progression.js?v=123";
+import { carnetActuel } from "../carnet.js?v=123";
+import { dire } from "../voix.js?v=123";
+import { vibrer, son } from "../retours.js?v=123";
 
 let s = null; // la série en cours
 
@@ -25,6 +25,8 @@ export function etatDe(ctx, id) {
     alertes.push({ date: dateAlerte(a.cle, ctx.jour), texte: `Le prof a noté un point « à suivre » dans ton carnet : ${a.bonne}.` });
   return etatGrammaire(fichesGrammaire(id), ctx.jour, alertes);
 }
+// Les lignes de l'onglet « Grammaire » du tableau : les leçons pratiquées, dans l'ordre de RESERVES.
+export const lignesGrammaire = ctx => Object.keys(RESERVES).map(id => ligneTableau(id, RESERVES[id], fichesGrammaire(id), etatDe(ctx, id))).filter(Boolean);
 export const pastille = (etat, long = false) => `<span class="pg-etat ${etat}">${esc(long ? ETATS[etat].long : ETATS[etat].nom)}</span>`;
 
 // Le bloc sous « Commencer » (page de la leçon).

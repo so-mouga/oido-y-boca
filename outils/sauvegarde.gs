@@ -35,6 +35,12 @@
 // Après avoir collé cette version : lancer une fois « testerAstuces » AVANT que le prof n'écrive dans l'onglet (il le crée avec ses titres),
 // puis Déployer → Gérer les déploiements → crayon → Version : « Nouvelle version » → Déployer.
 
+//
+// L'onglet « Grammaire » (chantier 34) : l'appli envoie { cle, quoi: "grammaire", lignes: [[leçon, point, état, …], …] } ; le script écrit
+// une ligne par leçon pratiquée dans « Pratiquer la grammaire », ou la remplace si la leçon y est déjà. Le prof la lit, il n'y écrit rien.
+// Après avoir collé cette version : lancer une fois « testerGrammaire » (il crée l'onglet avec ses titres),
+// puis Déployer → Gérer les déploiements → crayon → Version : « Nouvelle version » → Déployer.
+
 const DOSSIER = "Oído y Boca – sauvegardes";
 const TABLEAU = "1xG8SU6emfDAjz8Xxh_GTXEgxm5i_G2ixCXKIkcobKxQ"; // « Espagnol – Vocabulaire »
 // Les mêmes titres que COLONNES_SOIRS dans donnees.js.
@@ -165,6 +171,45 @@ function ecrireAstuces_(lignes) {
   return n;
 }
 
+// Les mêmes titres que COLONNES_GRAMMAIRE dans grammaire.js.
+const COLONNES_GRAMMAIRE = ["leçon", "point", "état", "dernière pratique", "dernier score", "scores précédents", "écoute", "nombre de séries", "à reprendre"];
+
+// L'onglet « Grammaire », créé au bout avec ses titres. Tout est en texte : « 5/6 » ne doit pas devenir une date.
+function ongletGrammaire_() {
+  const classeur = SpreadsheetApp.openById(TABLEAU);
+  let f = classeur.getSheetByName("Grammaire");
+  if (!f) {
+    f = classeur.insertSheet("Grammaire", classeur.getSheets().length);
+    f.getRange(1, 1, f.getMaxRows(), COLONNES_GRAMMAIRE.length).setNumberFormat("@");
+    f.getRange(1, 1, 1, COLONNES_GRAMMAIRE.length).setValues([COLONNES_GRAMMAIRE]).setFontWeight("bold");
+    f.setFrozenRows(1);
+  }
+  return f;
+}
+
+// Écrit la ligne de chaque leçon, ou remplace celle de la même leçon. Toutes les colonnes sont à l'appli.
+function ecrireGrammaire_(lignes) {
+  const f = ongletGrammaire_();
+  const dernier = f.getLastRow();
+  const lecons = dernier > 1 ? f.getRange(2, 1, dernier - 1, 1).getDisplayValues().map(r => r[0].trim()) : [];
+  let n = 0;
+  lignes.forEach(ligne => {
+    const valeurs = COLONNES_GRAMMAIRE.map((_, i) => String(ligne[i] == null ? "" : ligne[i]).slice(0, 2000));
+    if (!valeurs[0]) return;
+    let i = lecons.indexOf(valeurs[0]);
+    if (i < 0) { lecons.push(valeurs[0]); i = lecons.length - 1; }
+    f.getRange(i + 2, 1, 1, valeurs.length).setNumberFormat("@").setValues([valeurs]);
+    n++;
+  });
+  return n;
+}
+
+// À lancer une fois à la main après avoir collé cette version : l'onglet est créé s'il manque.
+function testerGrammaire() {
+  const f = ongletGrammaire_();
+  Logger.log("Onglet « Grammaire » prêt : " + Math.max(f.getLastRow() - 1, 0) + " leçon(s).");
+}
+
 // À lancer une fois à la main après avoir collé cette version : Google demande l'accès au tableau, l'onglet est créé s'il manque.
 function testerAstuces() {
   const f = ongletAstuces_();
@@ -180,7 +225,8 @@ function testerSoirs() {
 
 // L'appli envoie sa progression : { cle, le: "2026-11-23", progression: {…} },
 // ou la ligne d'un soir : { cle, quoi: "soir", ligne: ["2026-11-27", "U1-L4", …] },
-// ou les lignes « Astuces » : { cle, quoi: "astuces", lignes: [{ cle, mot, origine, ajoute, astuce, retenu }] }.
+// ou les lignes « Astuces » : { cle, quoi: "astuces", lignes: [{ cle, mot, origine, ajoute, astuce, retenu }] },
+// ou les lignes « Grammaire » : { cle, quoi: "grammaire", lignes: [["U3-L3", "antes de…", "En bonne voie", …]] }.
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, erreur: "envoi illisible" }); }
@@ -200,6 +246,14 @@ function doPost(e) {
     verrou.waitLock(20000);
     try { return json_({ ok: true, lignes: ecrireAstuces_(d.lignes) }); }
     catch (err) { return json_({ ok: false, erreur: "onglet Astuces : " + err.message }); }
+    finally { verrou.releaseLock(); }
+  }
+  if (d.quoi === "grammaire") {
+    if (!Array.isArray(d.lignes) || !d.lignes.every(Array.isArray)) return json_({ ok: false, erreur: "grammaire incomplète" });
+    const verrou = LockService.getScriptLock();
+    verrou.waitLock(20000);
+    try { return json_({ ok: true, lignes: ecrireGrammaire_(d.lignes) }); }
+    catch (err) { return json_({ ok: false, erreur: "onglet Grammaire : " + err.message }); }
     finally { verrou.releaseLock(); }
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.le || "") || !d.progression || typeof d.progression !== "object") {

@@ -13,9 +13,9 @@
 //   dans le carnet) tant qu'aucune série à 80 % ou plus n'a été faite depuis. Le prof peut faire descendre, jamais monter ;
 // - le tirage : les phrases ratées d'abord, puis celles vues il y a le plus longtemps.
 
-import { conjuguer, explicationConjugaison, PERSONNES } from "./controles.js?v=122";
-import { enLettres, MOIS } from "./nombres.js?v=122";
-import { rangPlan, debutUnite } from "./position.js?v=122";
+import { conjuguer, explicationConjugaison, PERSONNES } from "./controles.js?v=123";
+import { enLettres, MOIS } from "./nombres.js?v=123";
+import { rangPlan, debutUnite } from "./position.js?v=123";
 
 export const SEUIL = 0.8;
 export const ECART_ACQUISE = 3;   // jours entre deux séries réussies pour « Acquise »
@@ -249,6 +249,27 @@ export function pourquoi(ph, saisie, strict = false) {
 
 // La phrase entière (pour la voix) : le trou rempli par la bonne réponse.
 export const phraseEntiere = ph => ph.dire || ph.fr.replace("___", reponses(ph)[0]);
+
+// ——— l'onglet « Grammaire » du tableau (décidé avec le prof le 18 déc.) ———
+// Une ligne par leçon pratiquée, écrite par l'appli seule ; le prof la lit avant chaque séance. Les mêmes titres sont dans outils/sauvegarde.gs.
+export const COLONNES_GRAMMAIRE = ["leçon", "point", "état", "dernière pratique", "dernier score", "scores précédents", "écoute", "nombre de séries", "à reprendre"];
+const NB_REPRENDRE = 8;
+// e : l'état de la leçon (etatGrammaire). null si la leçon n'a jamais été pratiquée : pas de ligne.
+// « à reprendre » : les phrases ratées la dernière fois qu'elles sont tombées (les plus récentes d'abord), avec la bonne réponse entre crochets.
+export function ligneTableau(id, reserve, fiche, e) {
+  const series = fiche?.series || [];
+  if (!reserve || !series.length) return null;
+  const s = series.at(-1), sur = x => `${x.ok}/${x.sur}`;
+  const ratees = Object.entries(fiche.phrases || {}).filter(([, f]) => f.rate).sort((a, b) => (b[1].le || "").localeCompare(a[1].le || ""))
+    .map(([cle]) => (reserve.phrases || []).find(ph => cleDe(ph) === cle)).filter(Boolean)
+    .map(ph => ph.fr.replace("___", `[${reponses(ph)[0]}]`));
+  // Les phrases fabriquées (nombres, heure, dates) ne gardent que leur forme : « y cuarto », « 60 à 100 ».
+  const formes = reserve.gen || reserve.gens ? Object.entries(fiche.formes || {}).filter(([, f]) => f.rate).map(([nom]) => nom) : [];
+  const tout = [...formes, ...ratees];
+  const reprendre = tout.slice(0, NB_REPRENDRE).join(" | ") + (tout.length > NB_REPRENDRE ? ` | et ${tout.length - NB_REPRENDRE} autre(s)` : "");
+  const etat = ETATS[e.etat].long + (e.etat === "jaune" && e.raison ? " (noté par le prof)" : "");
+  return [id, reserve.desc, etat, s.le, sur(s), series.slice(-4, -1).map(sur).join(", "), s.ecoute ? `${s.ecoute[0]}/${s.ecoute[1]}` : "", String(series.length), reprendre];
+}
 
 // ——— les phrases fabriquées (nombres, heure, dates) ———
 // Une question fabriquée : { cle, f (sa forme), fr (avec ___), indice, es (à l'écrit), dire et chiffres (à l'écoute), expl }.
