@@ -1,19 +1,19 @@
-// La page d'une leçon faite : la phrase clé, « Commencer », « Pratiquer la grammaire » avec son état (chantier 34, si la leçon
+// La page d'une leçon faite : la phrase clé, « Phrases et mots de la leçon », « Pratiquer la grammaire » avec son état (chantier 34, si la leçon
 // a une réserve dans grammaire-reserves.js), le cours (cours.js, chantier 32), puis les mots avec le son.
 // Une leçon sans cours écrit montre sa grammaire en lignes courtes (regles.js).
 // Une leçon pas encore faite avec le prof ne s'ouvre pas.
 // Ouverte depuis une série, une carte de « Tes mots à revoir » (#/lecon/U1-L3/revision) ou une phrase ratée
-// (#/lecon/U1-L3/exercice) : pas de « Commencer », les lignes courtes puis le cours plié, et le lien du haut te remet sur la même question.
+// (#/lecon/U1-L3/exercice) : pas de « Phrases et mots de la leçon », les lignes courtes puis le cours plié, et le lien du haut te remet sur la même question.
 // Ouverte depuis le Dico (#/lecon/U1-L3/dico) : tout est là, et le lien du haut ramène au mot.
 
-import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=123";
-import { lecon as trouver } from "../position.js?v=123";
-import { EXERCICES } from "../exercices.js?v=123";
-import { blocLecon } from "./grammaire.js?v=123";
-import { htmlCartes } from "./cartesmot.js?v=123";
-import { lignesDe, texteDansLaLecon } from "../regles.js?v=123";
-import { COURS } from "../cours.js?v=123";
-import { PERSONNES, formesSurlignees, sixFormes } from "../controles.js?v=123";
+import { esc, md, id, dateLongue, ICONES, barreOnglets } from "../ui.js?v=124";
+import { lecon as trouver } from "../position.js?v=124";
+import { EXERCICES } from "../exercices.js?v=124";
+import { blocLecon } from "./grammaire.js?v=124";
+import { htmlCartes } from "./cartesmot.js?v=124";
+import { lignesDe, texteDansLaLecon } from "../regles.js?v=124";
+import { COURS } from "../cours.js?v=124";
+import { PERSONNES, formesSurlignees, sixFormes } from "../controles.js?v=124";
 
 // Chantier 33 : le lien vers « Los números » (la Feria), dans les leçons des nombres et des dates.
 const LECONS_NOMBRES = ["U2-L1", "U2-L2", "U2-L5"];
@@ -103,7 +103,7 @@ export function ecranLecon(ctx, idLecon, depuis) {
           <p class="sous">${id(l.id)}${date ? ` · faite le ${esc(dateLongue(date))}` : ""}</p>
         </div>
         <div class="cle avec-son">${bouton(l.phrase, "grand")}<p><span>La phrase clé</span>${md(l.phrase)}</p></div>
-        ${serie ? "" : `<a class="primaire" href="#/pratique/${l.id}">Commencer<small>${detail}</small></a>`}
+        ${serie ? "" : `<a class="primaire" href="#/pratique/${l.id}">Phrases et mots de la leçon<small>${detail}</small></a>`}
         ${serie ? "" : blocLecon(ctx, l.id)}
         ${leCours}
         ${serie || !LECONS_NOMBRES.includes(l.id) ? "" : `<a class="secondaire" href="#/jeux/nombres">S'entraîner aux nombres</a>`}

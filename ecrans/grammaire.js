@@ -5,13 +5,13 @@
 // jamais l'état (prof, 18 déc.). « Pas de son maintenant » enlève les 2 phrases d'écoute. « Encore » : une nouvelle série.
 // La logique est dans grammaire.js, les phrases dans grammaire-reserves.js. Rien ne touche à la révision des mots.
 
-import { esc, md, dateCourte, ICONES } from "../ui.js?v=123";
-import { RESERVES } from "../grammaire-reserves.js?v=123";
-import { tirer, jugerLigne, accentCompte, pourquoi, reponses, phraseEntiere, etatGrammaire, nonValidees, aSuivre, ilYA, ligneTableau, ETATS, NB_ECRIT } from "../grammaire.js?v=123";
-import { fichesGrammaire, noterGrammaire, dateAlerte } from "../progression.js?v=123";
-import { carnetActuel } from "../carnet.js?v=123";
-import { dire } from "../voix.js?v=123";
-import { vibrer, son } from "../retours.js?v=123";
+import { esc, md, dateCourte, ICONES } from "../ui.js?v=124";
+import { RESERVES } from "../grammaire-reserves.js?v=124";
+import { tirer, jugerLigne, accentCompte, pourquoi, reponses, phraseEntiere, etatGrammaire, nonValidees, aSuivre, ilYA, ligneTableau, ETATS, NB_ECRIT } from "../grammaire.js?v=124";
+import { fichesGrammaire, noterGrammaire, dateAlerte } from "../progression.js?v=124";
+import { carnetActuel } from "../carnet.js?v=124";
+import { dire } from "../voix.js?v=124";
+import { vibrer, son } from "../retours.js?v=124";
 
 let s = null; // la série en cours
 
@@ -29,7 +29,7 @@ export function etatDe(ctx, id) {
 export const lignesGrammaire = ctx => Object.keys(RESERVES).map(id => ligneTableau(id, RESERVES[id], fichesGrammaire(id), etatDe(ctx, id))).filter(Boolean);
 export const pastille = (etat, long = false) => `<span class="pg-etat ${etat}">${esc(long ? ETATS[etat].long : ETATS[etat].nom)}</span>`;
 
-// Le bloc sous « Commencer » (page de la leçon).
+// Le bloc sous « Phrases et mots de la leçon » (page de la leçon).
 export function blocLecon(ctx, id) {
   const r = RESERVES[id];
   if (!r) return "";

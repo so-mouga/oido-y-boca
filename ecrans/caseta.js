@@ -9,14 +9,14 @@
 // Le moteur (paquets, niveaux, points, pièges de l'oreille) est dans jeux.js ; les paires de pièges dans themes.js.
 // Rien ici ne touche à la révision des mots, sauf « Je le garde » sur un mot nouveau, comme dans le Dico.
 
-import { esc, ICONES } from "../ui.js?v=123";
-import { motsAMoi, motsAVenir } from "../dico.js?v=123";
-import { apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=123";
-import { dire, taire } from "../voix.js?v=123";
-import { chispa } from "../mascotte.js?v=123";
-import { PIEGES } from "../themes.js?v=123";
-import * as J from "../jeux.js?v=123";
-import { rosette, braises, confettis } from "./jeux.js?v=123";
+import { esc, ICONES } from "../ui.js?v=124";
+import { motsAMoi, motsAVenir } from "../dico.js?v=124";
+import { apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=124";
+import { dire, taire } from "../voix.js?v=124";
+import { chispa } from "../mascotte.js?v=124";
+import { PIEGES } from "../themes.js?v=124";
+import * as J from "../jeux.js?v=124";
+import { rosette, braises, confettis } from "./jeux.js?v=124";
 
 const $ = (s, r = document) => r.querySelector(s);
 const calme = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
