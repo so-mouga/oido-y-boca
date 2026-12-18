@@ -185,12 +185,18 @@ const nombres = w => [/[aeiouáéó]$/.test(w) ? w + "s" : /[áéíóú][ns]$/.t
   w.endsWith("s") && w.slice(0, -1), w.endsWith("es") && w.slice(0, -2)].filter(Boolean);
 const feminin = w => [w.replace(/o$/, "a"), w.replace(/os$/, "as")];
 const PROPRES = new Set([...NOMS, "galicia", "francia", "españa", "huesca", "zaragoza", "marta", "rosa", "isabel", "pablo", "carlos"]);
+const GERONDIFS = { dormir: "durmiendo", pedir: "pidiendo", servir: "sirviendo", vestir: "vistiendo", decir: "diciendo", venir: "viniendo", poder: "pudiendo", preferir: "prefiriendo", ir: "yendo" };
 function formes(v, d, rang, se) {
   const out = new Set();
   const inf = v.replace(/se$/, "");
   for (const def of Object.values(TEMPS)) {
     if (rangPlan(def.lecon) > rang) continue;
     for (let p = 0; p < 6; p++) { try { for (const w of motsDe(conjuguer(v, p, d, Object.keys(TEMPS).find(k => TEMPS[k] === def)))) out.add(w); } catch { /* */ } }
+  }
+  // Le gérondif dès l'unité 5, comme test-mots-vus.mjs (*estoy trabajando*).
+  if (rang >= debutUnite(5)) {
+    const r = inf.slice(0, -2);
+    out.add(GERONDIFS[inf] || (inf.endsWith("ar") ? r + "ando" : /[aeo]$/.test(r) ? r + "yendo" : r + "iendo"));
   }
   if (se && rang >= debutUnite(3)) for (const pr of ["me", "te", "se", "nos", "os"]) out.add(inf + pr);
   out.add(inf); out.add(v);

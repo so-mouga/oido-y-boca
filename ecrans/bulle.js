@@ -9,12 +9,12 @@
 // - rien de trouvé → « Ajouter à Mes mots » (l'espagnol déjà écrit, le français à écrire soi-même).
 // Toucher un mot ne change rien à la révision : seul le bouton agit. On reste sur l'écran.
 
-import { esc, ICONES, id } from "../ui.js?v=115";
-import { sens, statut, personneEtTemps, lireExtras } from "../toucher.js?v=115";
-import { noterMot, apprendreEnAvance, apprisEnAvance, mettreEnCours, verbeEnCours, ajouterMonMot } from "../progression.js?v=115";
-import { motEnCours, mettreMotEnCours } from "../motsencours.js?v=115";
-import { motVu, memeMot, motsAMoi } from "../dico.js?v=115";
-import { vibrer } from "../retours.js?v=115";
+import { esc, ICONES, id } from "../ui.js?v=116";
+import { sens, statut, personneEtTemps, lireExtras } from "../toucher.js?v=116";
+import { noterMot, apprendreEnAvance, apprisEnAvance, mettreEnCours, verbeEnCours, ajouterMonMot } from "../progression.js?v=116";
+import { motEnCours, mettreMotEnCours } from "../motsencours.js?v=116";
+import { motVu, memeMot, motsAMoi } from "../dico.js?v=116";
+import { vibrer } from "../retours.js?v=116";
 
 let ouvert = null;            // { mot, ph, bulle }
 const revusIci = new Set();   // les cartes mises « à revoir demain » depuis l'ouverture de l'appli

@@ -31,6 +31,33 @@ const CONJ = f => `Pas de *antes de* ni *después de* devant : le verbe se conju
 const AL = "*a* + *el* = **al** (*voy al gimnasio*) ; avec *la*, rien ne change (*a la reunión*).";
 const IR_A = ["voy a", "vas a", "va a", "vamos a", "vais a", "van a"];
 const IRA = p => `*Ir a* + l'infinitif = ce que tu vas faire : **${IR_A[p]}** (voy, vas, va, vamos, vais, van, puis *a*).`;
+// U9 : le passé composé (t: "pc" sur chaque phrase : la réponse et l'explication se calculent, controles.js).
+const PC = "pc";
+const NO_HABER = f => `*No* se met avant *haber*, jamais entre *haber* et le participe : **${f}**.`;
+const INVARIABLE = "Après *haber*, le participe ne change jamais : *Blanca ha vuelto* (pas *vuelta*).";
+const YA = "« Déjà » : **ya**, devant *haber* (*ya he comido*).";
+const TODAVIA = "« Pas encore » : **todavía no** ou **aún no**, devant *haber* (*todavía no he terminado*).";
+const ACABAR = ["acabo de", "acabas de", "acaba de", "acabamos de", "acabáis de", "acaban de"];
+const ACABA = p => `« Venir de » + un infinitif : **acabar de** (acabo, acabas, acaba, acabamos, acabáis, acaban, puis *de*) : **${ACABAR[p]}**.`;
+// U5-L1 : avec usted, le verbe est à la 3e personne (sans ce texte, l'explication calculée dirait « avec él, ella »).
+const USTED = f => `Avec **usted** (une personne âgée, très formelle), le verbe se met à la 3e personne, comme *él, ella* : **${f}**.`;
+// U5-L2
+const MUY = "**Muy** + un adjectif ou un adverbe (*muy cansada, muy temprano*).";
+const MUCHO = "**Mucho** + un nom (*mucho frío, mucho trabajo*) : ici, *frío*, *calor*, *viento*… sont des noms.";
+const HACE = "Pour la météo : **hace** (*hace frío, hace calor, hace sol, hace viento*), pas *es* ni *está*.";
+// U5-L3
+const QUE = x => `Pour réagir sans faire de phrase : **¡Qué** + un adjectif ou un nom ! → **¡${x}!** (*qué* avec un accent).`;
+// U5-L4
+const Q = (mot, quoi) => `${quoi} : **¿${mot}?**, avec un accent.`;
+const PORQUE = "La réponse : **porque**, en un mot et sans accent ; la question : *¿por qué?*, en deux mots avec un accent.";
+// U5-L5 : estar + gérondif (-ando pour -ar, -iendo pour -er et -ir) ; que des gérondifs réguliers.
+const ESTAR_P = ["estoy", "estás", "está", "estamos", "estáis", "están"];
+const gerondif = inf => inf.slice(0, -2) + (inf.endsWith("ar") ? "ando" : "iendo");
+const EG = (p, inf) => `${ESTAR_P[p]} ${gerondif(inf)}`;
+const GER = (p, inf) => `Ce qu'on fait en ce moment : **estar** + le gérondif (-ar → **-ando**, -er et -ir → **-iendo**) : **${EG(p, inf)}**.`;
+const PART_OU_GER = (aux, f) => aux === "haber"
+  ? `Après *haber* (he, has, ha…) : le participe, en **-ado / -ido** : **${f}** (j'ai fait). Le gérondif (-ando, -iendo) va avec *estar*.`
+  : `Après *estar* : le gérondif, en **-ando / -iendo** : **${f}** (en train de). Le participe (-ado, -ido) va avec *haber*.`;
 
 export const RESERVES = {
   "U1-L1": {
@@ -323,6 +350,237 @@ export const RESERVES = {
       { fr: "¿Isabel y tú ___ cocinar esta noche?", es: [IR_A[4]], p: 4, expl: IRA(4) },
       { fr: "Mis amigos ___ ir a otro país.", es: [IR_A[5]], p: 5, expl: IRA(5) },
       { fr: "Isabel y Rosa ___ preparar una tortilla.", es: [IR_A[5]], p: 5, expl: IRA(5) },
+    ],
+  },
+  // ── Unité 9 : le passé composé (écrit le 18 déc. 2026, d'après PROGRAMME.md) ──
+  "U9-L1": {
+    titre: "Le passé composé", consigne: "Écris le verbe au passé composé : he, has, ha, hemos, habéis, han + le participe en -ado ou -ido.",
+    desc: "Le passé composé : haber + -ado / -ido", sorte: "personnes",
+    phrases: [
+      { fr: "Hoy yo ___ en casa todo el día.", v: "trabajar", p: 0, t: PC },
+      { fr: "Esta mañana yo ___ con mi jefe.", v: "hablar", p: 0, t: PC },
+      { fr: "Hoy yo ___ la comida.", v: "pagar", p: 0, t: PC },
+      { fr: "¿Tú ___ esta mañana?", v: "desayunar", p: 1, t: PC },
+      { fr: "¿Tú ___ hoy?", v: "entrenar", p: 1, t: PC },
+      { fr: "Blanca ___ en el despacho todo el día.", v: "estar", p: 2, t: PC },
+      { fr: "Léo ___ la siesta esta tarde.", v: "dormir", d: "ue", p: 2, t: PC },
+      { fr: "Mi jefe ___ tarde esta mañana.", v: "llegar", p: 2, t: PC },
+      { fr: "Esta semana nosotros ___ mucho.", v: "trabajar", p: 3, t: PC },
+      { fr: "Esta tarde Blanca y yo ___ por el barrio.", v: "pasear", p: 3, t: PC },
+      { fr: "¿Vosotros ___ esta semana?", v: "descansar", p: 4, t: PC },
+      { fr: "¿Isabel y tú ___ al gimnasio hoy?", v: "ir", p: 4, t: PC },
+      { fr: "Los niños ___ a las cinco.", v: "merendar", d: "ie", p: 5, t: PC },
+      { fr: "Isabel y Rosa ___ en casa todo el día.", v: "estar", p: 5, t: PC },
+      { fr: "Mis amigos ___ un montón.", v: "comer", p: 5, t: PC },
+    ],
+  },
+  "U9-L2": {
+    titre: "*No*, *me*, *te*, *se* avant *haber*", consigne: "Écris le passé composé. *No* et me, te, se… se mettent avant *haber*, jamais au milieu.",
+    desc: "No et me, te, se avant haber", sorte: "groupes", groupes: [3, 3],
+    phrases: [
+      { fr: "Yo ___ el trabajo.", indice: "n'ai pas fini", es: ["no he terminado"], p: 0, expl: NO_HABER("no he terminado") },
+      { fr: "Yo ___ el correo al cliente.", indice: "n'ai pas envoyé", es: ["no he enviado"], p: 0, expl: NO_HABER("no he enviado") },
+      { fr: "¿Tú ___ mi correo?", indice: "n'as pas reçu", es: ["no has recibido"], p: 1, expl: NO_HABER("no has recibido") },
+      { fr: "Blanca ___ la reunión.", indice: "n'a pas fini", es: ["no ha terminado"], p: 2, expl: NO_HABER("no ha terminado") },
+      { fr: "Hoy Léo ___.", indice: "ne s'est pas douché", es: ["no se ha duchado"], p: 2, expl: NO_HABER("no se ha duchado") + " *No* d'abord, puis *se*, puis *haber*." },
+      { fr: "Blanca y yo ___ el proyecto.", indice: "n'avons pas fini", es: ["no hemos terminado"], p: 3, expl: NO_HABER("no hemos terminado") },
+      { fr: "¿Vosotros ___ el correo?", indice: "n'avez pas envoyé", es: ["no habéis enviado"], p: 4, expl: NO_HABER("no habéis enviado") },
+      { fr: "¿Isabel y tú ___ hoy?", indice: "n'avez pas déjeuné", es: ["no habéis comido"], p: 4, expl: NO_HABER("no habéis comido") },
+      { fr: "Los clientes ___ hoy.", indice: "n'ont pas payé", es: ["no han pagado"], p: 5, expl: NO_HABER("no han pagado") },
+      { fr: "Mis amigos ___ mi correo.", indice: "n'ont pas reçu", es: ["no han recibido"], p: 5, expl: NO_HABER("no han recibido") },
+      { fr: "Hoy yo ___ a las seis.", v: "levantarse", p: 0, t: PC, g: 1 },
+      { fr: "Esta mañana yo ___ en el gimnasio.", v: "ducharse", p: 0, t: PC, g: 1 },
+      { fr: "¿Tú ___ esta mañana?", v: "ducharse", p: 1, t: PC, g: 1 },
+      { fr: "¿A qué hora ___ tú?", v: "despertarse", d: "ie", p: 1, t: PC, g: 1 },
+      { fr: "Léo ___ solo hoy.", v: "vestirse", d: "i", p: 2, t: PC, g: 1 },
+      { fr: "Blanca ___ temprano.", v: "levantarse", p: 2, t: PC, g: 1 },
+      { fr: "Esta semana Blanca y yo ___ tarde.", v: "acostarse", d: "ue", p: 3, t: PC, g: 1 },
+      { fr: "¿Isabel y tú ___ temprano?", v: "levantarse", p: 4, t: PC, g: 1 },
+      { fr: "Los niños ___ a las siete.", v: "despertarse", d: "ie", p: 5, t: PC, g: 1 },
+      { fr: "Léo y Dorian ___ solos.", v: "vestirse", d: "i", p: 5, t: PC, g: 1 },
+    ],
+  },
+  "U9-L3": {
+    titre: "*Hecho*, *dicho*, *visto*, *puesto*, *escrito*", consigne: "Écris le verbe au passé composé. Attention aux 5 participes irréguliers.",
+    desc: "Les participes irréguliers : hecho, dicho, visto, puesto, escrito", sorte: "personnes",
+    phrases: [
+      { fr: "Hoy yo ___ la lavadora.", v: "poner", p: 0, t: PC },
+      { fr: "Esta mañana yo ___ las noticias.", v: "ver", p: 0, t: PC },
+      { fr: "Esta tarde yo ___ la compra.", v: "hacer", p: 0, t: PC },
+      { fr: "¿Qué ___ tú hoy?", v: "hacer", p: 1, t: PC },
+      { fr: "¿Tú ___ la tele esta tarde?", v: "ver", p: 1, t: PC },
+      { fr: "¿Tú ___ a tu hermana?", v: "escribir", p: 1, t: PC },
+      { fr: "Blanca ___ que sí.", v: "decir", p: 2, t: PC },
+      { fr: "Léo ___ su nombre.", v: "escribir", p: 2, t: PC },
+      { fr: "Dorian ___ la tele todo el día.", v: "ver", p: 2, t: PC },
+      { fr: "Blanca y yo ___ la cena.", v: "hacer", p: 3, t: PC },
+      { fr: "Nosotros ___ un correo al cliente.", v: "escribir", p: 3, t: PC },
+      { fr: "Esta mañana nosotros ___ la lavadora.", v: "poner", p: 3, t: PC },
+      { fr: "¿Vosotros ___ las noticias?", v: "ver", p: 4, t: PC },
+      { fr: "¿Isabel y tú ___ la compra?", v: "hacer", p: 4, t: PC },
+      { fr: "¿Qué ___ vosotros?", v: "decir", p: 4, t: PC },
+      { fr: "Mis amigos ___ que no.", v: "decir", p: 5, t: PC },
+      { fr: "Isabel y Rosa ___ la lavadora.", v: "poner", p: 5, t: PC },
+      { fr: "Los clientes ___ un correo.", v: "escribir", p: 5, t: PC },
+    ],
+  },
+  "U9-L4": {
+    titre: "*Vuelto*, *roto*, *abierto*", consigne: "Écris le verbe au passé composé. Attention aux participes irréguliers : ils ne changent jamais.",
+    desc: "Les participes irréguliers : vuelto, roto, abierto", sorte: "personnes",
+    phrases: [
+      { fr: "Yo ___ la ventana.", v: "abrir", p: 0, t: PC },
+      { fr: "Hoy yo ___ del gimnasio a la una.", v: "volver", d: "ue", p: 0, t: PC },
+      { fr: "Hoy yo ___ después de comer.", v: "fregar", d: "ie", p: 0, t: PC },
+      { fr: "¿Tú ___ la puerta?", v: "abrir", p: 1, t: PC },
+      { fr: "¿A qué hora ___ tú del trabajo?", v: "volver", d: "ue", p: 1, t: PC },
+      { fr: "Léo ___ un vaso.", v: "romper", p: 2, t: PC },
+      { fr: "Blanca ___ del gimnasio.", v: "volver", d: "ue", p: 2, t: PC, aussi: INVARIABLE },
+      { fr: "Isabel ___ la ventana.", v: "abrir", p: 2, t: PC, aussi: INVARIABLE },
+      { fr: "Blanca y yo ___ tarde a casa.", v: "volver", d: "ue", p: 3, t: PC },
+      { fr: "Esta mañana nosotros ___ el ordenador.", v: "romper", p: 3, t: PC },
+      { fr: "Nosotros ___ la puerta.", v: "cerrar", d: "ie", p: 3, t: PC },
+      { fr: "¿Vosotros ___ las ventanas?", v: "abrir", p: 4, t: PC },
+      { fr: "¿Isabel y tú ___ hoy?", v: "fregar", d: "ie", p: 4, t: PC },
+      { fr: "¿A qué hora ___ vosotros a casa?", v: "volver", d: "ue", p: 4, t: PC },
+      { fr: "Los niños ___ la ventana.", v: "romper", p: 5, t: PC },
+      { fr: "Isabel y Rosa ___ del trabajo.", v: "volver", d: "ue", p: 5, t: PC, aussi: INVARIABLE },
+      { fr: "Léo y Dorian ___ la ventana.", v: "cerrar", d: "ie", p: 5, t: PC },
+    ],
+  },
+  "U9-L5": {
+    titre: "*Ya*, *todavía no*, *acabar de*", consigne: "Écris en espagnol le morceau en français entre parenthèses.",
+    desc: "Ya, todavía no, acabar de", sorte: "groupes", groupes: [3, 3],
+    phrases: [
+      { fr: "___ he comido.", indice: "déjà", es: ["Ya"], p: 0, choix: "ya", expl: YA },
+      { fr: "___ he terminado el trabajo.", indice: "pas encore", es: ["Todavía no", "Aún no"], p: 0, choix: "no", expl: TODAVIA },
+      { fr: "¿___ has hecho la compra?", indice: "déjà", es: ["Ya"], p: 1, choix: "ya", expl: YA },
+      { fr: "Blanca ___ ha enviado el correo.", indice: "déjà", es: ["ya"], p: 2, choix: "ya", expl: YA },
+      { fr: "Léo ___ se ha duchado.", indice: "pas encore", es: ["todavía no", "aún no"], p: 2, choix: "no", expl: TODAVIA },
+      { fr: "Blanca y yo ___ hemos cenado.", indice: "pas encore", es: ["todavía no", "aún no"], p: 3, choix: "no", expl: TODAVIA },
+      { fr: "¿Vosotros ___ habéis desayunado?", indice: "déjà", es: ["ya"], p: 4, choix: "ya", expl: YA },
+      { fr: "Los niños ___ se han vestido.", indice: "pas encore", es: ["todavía no", "aún no"], p: 5, choix: "no", expl: TODAVIA },
+      { fr: "Mis amigos ___ han llegado.", indice: "déjà", es: ["ya"], p: 5, choix: "ya", expl: YA },
+      { fr: "Isabel ___ ha terminado la reunión.", indice: "pas encore", es: ["todavía no", "aún no"], p: 2, choix: "no", expl: TODAVIA },
+      { fr: "Yo ___ volver del gimnasio.", indice: "viens de", es: [ACABAR[0]], p: 0, g: 1, expl: ACABA(0) },
+      { fr: "¿Tú ___ llegar?", indice: "viens de", es: [ACABAR[1]], p: 1, g: 1, expl: ACABA(1) },
+      { fr: "Blanca ___ llegar a casa.", indice: "vient de", es: [ACABAR[2]], p: 2, g: 1, expl: ACABA(2) },
+      { fr: "Mi jefe ___ enviar el correo.", indice: "vient de", es: [ACABAR[2]], p: 2, g: 1, expl: ACABA(2) },
+      { fr: "Blanca y yo ___ comer.", indice: "venons de", es: [ACABAR[3]], p: 3, g: 1, expl: ACABA(3) },
+      { fr: "¿Vosotros ___ desayunar?", indice: "venez de", es: [ACABAR[4]], p: 4, g: 1, expl: ACABA(4) },
+      { fr: "Los niños ___ despertarse.", indice: "viennent de", es: [ACABAR[5]], p: 5, g: 1, expl: ACABA(5) },
+      { fr: "Isabel y Rosa ___ llegar.", indice: "viennent de", es: [ACABAR[5]], p: 5, g: 1, expl: ACABA(5) },
+    ],
+  },
+  // ── Unité 5 : les conversations dans la rue (écrit le 18 déc. 2026). U5-L6 est une révision : pas de bouton. ──
+  "U5-L1": {
+    titre: "*Tú* ou *usted*", consigne: "Écris le verbe au présent. Avec *usted*, le verbe est à la 3e personne (comme *él*).",
+    desc: "Tú ou usted", sorte: "groupes", groupes: [4, 2],
+    phrases: [
+      { fr: "Señora, ¿cómo ___ usted?", v: "estar", p: 2, expl: USTED("está") },
+      { fr: "Señor, ¿usted ___ francés?", v: "hablar", p: 2, expl: USTED("habla") },
+      { fr: "Señora, ¿usted ___ en el barrio?", v: "vivir", p: 2, expl: USTED("vive") },
+      { fr: "Señora, ¿usted ___ hambre?", v: "tener", p: 2, expl: USTED("tiene") },
+      { fr: "Señor, ¿cómo ___ usted?", v: "llamarse", p: 2, expl: USTED("se llama") },
+      { fr: "Señora, ¿usted ___ turrón?", v: "querer", d: "ie", p: 2, expl: USTED("quiere") },
+      { fr: "Señor, ¿usted ___ a Zaragoza hoy?", v: "ir", p: 2, expl: USTED("va") },
+      { fr: "Señora, ¿usted ___ cansada?", v: "estar", p: 2, expl: USTED("está") },
+      { fr: "Señor, ¿usted ___ en la empresa?", v: "trabajar", p: 2, expl: USTED("trabaja") },
+      { fr: "Señora, ¿usted ___ la siesta?", v: "dormir", d: "ue", p: 2, expl: USTED("duerme") },
+      { fr: "Blanca, ¿cómo ___ tú?", v: "estar", p: 1, g: 1 },
+      { fr: "Isabel, ¿tú ___ en Zaragoza?", v: "vivir", p: 1, g: 1 },
+      { fr: "Marta, ¿tú ___ hambre?", v: "tener", p: 1, g: 1 },
+      { fr: "Carlos, ¿tú ___ francés?", v: "hablar", p: 1, g: 1 },
+      { fr: "Dorian, ¿tú ___ turrón?", v: "querer", d: "ie", p: 1, g: 1 },
+      { fr: "Pablo, ¿tú ___ al gimnasio hoy?", v: "ir", p: 1, g: 1 },
+    ],
+  },
+  "U5-L2": {
+    titre: "*Muy* ou *mucho*, et *hace*", consigne: "Écris le petit mot qui manque : *muy* ou *mucho*, ou le temps qu'il fait.",
+    desc: "Muy ou mucho, et hace pour la météo", sorte: "groupes", groupes: [4, 2],
+    phrases: [
+      { fr: "Hoy hace ___ frío.", indice: "muy ou mucho", es: ["mucho"], choix: "mucho", expl: MUCHO },
+      { fr: "En Huesca hace ___ viento.", indice: "muy ou mucho", es: ["mucho"], choix: "mucho", expl: MUCHO },
+      { fr: "En agosto hace ___ calor.", indice: "muy ou mucho", es: ["mucho"], choix: "mucho", expl: MUCHO },
+      { fr: "Hoy hace ___ sol.", indice: "muy ou mucho", es: ["mucho"], choix: "mucho", expl: MUCHO },
+      { fr: "Esta semana tengo ___ trabajo.", indice: "muy ou mucho", es: ["mucho"], choix: "mucho", expl: MUCHO },
+      { fr: "Blanca está ___ cansada.", indice: "muy ou mucho", es: ["muy"], choix: "muy", expl: MUY },
+      { fr: "La comida está ___ caliente.", indice: "muy ou mucho", es: ["muy"], choix: "muy", expl: MUY },
+      { fr: "Huesca es una ciudad ___ pequeña.", indice: "muy ou mucho", es: ["muy"], choix: "muy", expl: MUY },
+      { fr: "Hoy me he levantado ___ temprano.", indice: "muy ou mucho", es: ["muy"], choix: "muy", expl: MUY },
+      { fr: "Léo está ___ bien.", indice: "muy ou mucho", es: ["muy"], choix: "muy", expl: MUY },
+      { fr: "En enero ___ frío en Huesca.", indice: "il fait", es: ["hace"], g: 1, expl: HACE },
+      { fr: "En agosto ___ calor.", indice: "il fait", es: ["hace"], g: 1, expl: HACE },
+      { fr: "¿Hoy ___ viento?", indice: "il fait", es: ["hace"], g: 1, expl: HACE },
+      { fr: "Hoy ___ mucho sol.", indice: "il fait", es: ["hace"], g: 1, expl: HACE },
+      { fr: "En Galicia ___ mucho.", indice: "il pleut", es: ["llueve"], g: 1, expl: "« Il pleut » : **llueve**, sans *hace*." },
+    ],
+  },
+  "U5-L3": {
+    titre: "*¡Qué…!*", consigne: "Réagis avec *¡Qué…!* : écris en espagnol le français entre parenthèses.",
+    desc: "Réagir avec ¡Qué + adjectif ou nom!", sorte: "groupes", groupes: [6],
+    phrases: [
+      { fr: "Hoy hace mucho frío. ¡___!", indice: "quel froid", es: ["Qué frío"], expl: QUE("Qué frío") },
+      { fr: "En agosto hace mucho calor. ¡___!", indice: "quelle chaleur", es: ["Qué calor"], expl: QUE("Qué calor") },
+      { fr: "Hoy hace mucho viento. ¡___!", indice: "quel vent", es: ["Qué viento"], expl: QUE("Qué viento") },
+      { fr: "Son las once de la noche. ¡___!", indice: "qu'il est tard", es: ["Qué tarde"], expl: QUE("Qué tarde") },
+      { fr: "Me levanto a las cinco. ¡___!", indice: "que c'est tôt", es: ["Qué temprano"], expl: QUE("Qué temprano") },
+      { fr: "No he comido nada hoy. ¡___!", indice: "quelle faim", es: ["Qué hambre"], expl: QUE("Qué hambre") },
+      { fr: "He trabajado todo el día. ¡___!", indice: "quelle journée", es: ["Qué día"], expl: QUE("Qué día") },
+      { fr: "Esta semana he tenido un montón de reuniones. ¡___!", indice: "quelle semaine", es: ["Qué semana"], expl: QUE("Qué semana") },
+      { fr: "Blanca se ha vestido para la boda. ¡___!", indice: "qu'elle est belle", es: ["Qué guapa"], expl: QUE("Qué guapa") },
+      { fr: "Hoy llueve y no paseamos. ¡___!", indice: "dommage", es: ["Qué pena"], expl: QUE("Qué pena") },
+      { fr: "Mañana no trabajo. ¡___!", indice: "super", es: ["Qué bien"], expl: QUE("Qué bien") },
+      { fr: "La cena está muy caliente. ¡___!", indice: "que c'est chaud", es: ["Qué caliente"], expl: QUE("Qué caliente") },
+    ],
+  },
+  "U5-L4": {
+    titre: "Les mots des questions, et *vosotros*", consigne: "Écris le mot de la question (avec son accent), ou le verbe au présent avec *vosotros*.",
+    desc: "Les mots des questions, et vosotros", sorte: "groupes", groupes: [4, 2],
+    phrases: [
+      { fr: "¿___ vives? En Huesca.", es: ["Dónde"], expl: Q("dónde", "Le lieu") },
+      { fr: "¿___ está Léo? En el cole.", es: ["Dónde"], expl: Q("dónde", "Le lieu") },
+      { fr: "¿___ es la boda? En junio.", es: ["Cuándo"], expl: Q("cuándo", "Le moment") },
+      { fr: "¿___ vuelves a Francia? El sábado.", es: ["Cuándo"], expl: Q("cuándo", "Le moment") },
+      { fr: "¿___ es? Son diez euros.", es: ["Cuánto"], expl: Q("cuánto", "Le prix, la quantité") },
+      { fr: "¿___ dinero tienes? Veinte euros.", es: ["Cuánto"], expl: Q("cuánto", "Le prix, la quantité") },
+      { fr: "¿___ no duermes? Porque tengo hambre.", es: ["Por qué"], expl: Q("por qué", "Pourquoi, en deux mots") },
+      { fr: "¿___ es? Es la hermana de Blanca.", es: ["Quién"], expl: Q("quién", "Une personne") },
+      { fr: "¿___ va a buscar a Léo? Blanca.", es: ["Quién"], expl: Q("quién", "Une personne") },
+      { fr: "¿___ es tu número de teléfono?", es: ["Cuál"], expl: Q("cuál", "Lequel, quel (parmi plusieurs)") },
+      { fr: "¿Por qué no comes? ___ no tengo hambre.", es: ["Porque"], expl: PORQUE },
+      { fr: "¿Por qué estás cansado? ___ he trabajado todo el día.", es: ["Porque"], expl: PORQUE },
+      { fr: "¿Dónde ___ vosotros?", v: "vivir", p: 4, g: 1 },
+      { fr: "¿Cuándo ___ vosotros de Galicia?", v: "volver", d: "ue", p: 4, g: 1 },
+      { fr: "¿A qué hora ___ vosotros?", v: "cenar", p: 4, g: 1 },
+      { fr: "¿Por qué no ___ vosotros a la boda?", v: "ir", p: 4, g: 1 },
+      { fr: "¿Dónde ___ vosotros los lunes?", v: "trabajar", p: 4, g: 1 },
+      { fr: "¿Cuándo ___ vosotros?", v: "casarse", p: 4, g: 1 },
+      { fr: "¿Vosotros ___ el francés?", v: "entender", d: "ie", p: 4, g: 1 },
+    ],
+  },
+  "U5-L5": {
+    titre: "*Estar* + gérondif", consigne: "Écris *estar* + le gérondif (en train de…), ou le bon mot : participe (-ado) ou gérondif (-ando).",
+    desc: "Estar + gérondif, et trabajado ou trabajando", sorte: "groupes", groupes: [4, 2],
+    phrases: [
+      { fr: "Esta semana yo ___ mucho.", indice: "trabajar", es: [EG(0, "trabajar")], p: 0, expl: GER(0, "trabajar") },
+      { fr: "Yo ___ la boda con Blanca.", indice: "organizar", es: [EG(0, "organizar")], p: 0, expl: GER(0, "organizar") },
+      { fr: "¿Qué ___ tú?", indice: "hacer", es: [EG(1, "hacer")], p: 1, expl: GER(1, "hacer") },
+      { fr: "¿Tú ___ tu teléfono?", indice: "buscar", es: [EG(1, "buscar")], p: 1, expl: GER(1, "buscar") },
+      { fr: "Blanca ___ por teléfono.", indice: "hablar", es: [EG(2, "hablar")], p: 2, expl: GER(2, "hablar") },
+      { fr: "Léo ___ en el cole.", indice: "comer", es: [EG(2, "comer")], p: 2, expl: GER(2, "comer") },
+      { fr: "Mi jefe ___ un proyecto.", indice: "preparar", es: [EG(2, "preparar")], p: 2, expl: GER(2, "preparar") },
+      { fr: "Blanca y yo ___ las vacaciones.", indice: "organizar", es: [EG(3, "organizar")], p: 3, expl: GER(3, "organizar") },
+      { fr: "Nosotros ___ en Huesca.", indice: "vivir", es: [EG(3, "vivir")], p: 3, expl: GER(3, "vivir") },
+      { fr: "¿Vosotros ___ ya?", indice: "cenar", es: [EG(4, "cenar")], p: 4, expl: GER(4, "cenar") },
+      { fr: "¿Isabel y tú ___ mucho?", indice: "trabajar", es: [EG(4, "trabajar")], p: 4, expl: GER(4, "trabajar") },
+      { fr: "Los niños ___.", indice: "merendar", es: [EG(5, "merendar")], p: 5, expl: GER(5, "merendar") },
+      { fr: "Mis amigos ___ el finde.", indice: "preparar", es: [EG(5, "preparar")], p: 5, expl: GER(5, "preparar") },
+      { fr: "Hoy he ___ en casa.", indice: "trabajar", es: ["trabajado"], g: 1, choix: "participe", expl: PART_OU_GER("haber", "trabajado") },
+      { fr: "Estoy ___ en casa.", indice: "trabajar", es: ["trabajando"], g: 1, choix: "gérondif", expl: PART_OU_GER("estar", "trabajando") },
+      { fr: "Blanca ha ___ con su jefe.", indice: "hablar", es: ["hablado"], g: 1, choix: "participe", expl: PART_OU_GER("haber", "hablado") },
+      { fr: "Blanca está ___ con su jefe.", indice: "hablar", es: ["hablando"], g: 1, choix: "gérondif", expl: PART_OU_GER("estar", "hablando") },
+      { fr: "Los niños han ___ a las dos.", indice: "comer", es: ["comido"], g: 1, choix: "participe", expl: PART_OU_GER("haber", "comido") },
+      { fr: "Los niños están ___.", indice: "comer", es: ["comiendo"], g: 1, choix: "gérondif", expl: PART_OU_GER("estar", "comiendo") },
     ],
   },
 };
