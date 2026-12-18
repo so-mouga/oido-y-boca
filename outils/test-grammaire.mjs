@@ -235,7 +235,12 @@ for (const [id, r] of Object.entries(RESERVES)) {
     // Le verbe donné : ses formes comptent comme vues seulement si l'infinitif est déjà vu.
     if (q.v) { if (vus.has(q.v) || vus.has(q.v.replace(/se$/, ""))) for (const w of formes(q.v, q.d, Infinity, /se$/.test(q.v))) donnes.add(w); }
     const connu = w => vus.has(w) || donnes.has(w) || vus.has(sansAccent(w)) || PROPRES.has(w)
-      || CLITIQUES.some(c => w.endsWith(c) && vus.has(w.slice(0, -c.length)) && /[aeií]r$/.test(w.slice(0, -c.length)) && rang >= debutUnite(3));
+      || CLITIQUES.some(c => w.endsWith(c) && vus.has(w.slice(0, -c.length)) && /[aeií]r$/.test(w.slice(0, -c.length)) && rang >= debutUnite(3))
+      // Lo, la, los, las collés à un verbe connu (*comprarlo, ciérrala, ponlos*) dès l'unité 10, comme test-mots-vus.mjs.
+      || rang >= debutUnite(10) && ["los", "las", "lo", "la", "les", "le"].some(c => w.endsWith(c) && w.length - c.length >= 2
+        && [w.slice(0, -c.length), sansAccent(w.slice(0, -c.length))].some(b => vus.has(b) || donnes.has(b)))
+      // L'impératif avec vosotros d'un verbe déjà vu (*levantad, venid*), appris en U24-L5.
+      || rang >= debutUnite(24) && /[aei]d$/.test(w) && vus.has(w.slice(0, -1) + "r");
     // Seulement la première réponse, celle que Kevin voit : les autres sont acceptées même avec un mot pas encore vu (*quisiera*).
     const espagnol = [q.fr, G.reponses(q)[0], q.v && !r.verbe ? q.v : ""].join(" ");
     const inconnus = [...new Set(motsDe(espagnol))].filter(w => !connu(w));

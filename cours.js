@@ -662,4 +662,765 @@ export const COURS = {
     ],
     piege: "Deux verbes, mais toujours **gusta** : **me gusta leer y viajar**, pas ~~me gustan leer y viajar~~.",
   },
+  "U7-L1": {
+    sert: "Pour faire visiter la maison.",
+    points: [
+      { titre: "hay ou está",
+        deux: [
+          { nom: "hay", texte: "il y a : une chose nouvelle, avec un, una, dos… ou rien", ex: [["Hay una mesa.", "Il y a une table."]] },
+          { nom: "está", texte: "se trouve : une chose connue, avec el, la, mi…", ex: [["La mesa está en el salón.", "La table est dans le salon."]] },
+        ],
+        apres: "Sans article : **hay pan** (il y a du pain), **no hay sillas** (il n'y a pas de chaises). **hay** ne change jamais, même au pluriel. *estar* change : **está**, **están**.",
+        exemples: [
+          ["En el dormitorio hay dos sillas.", "Dans la chambre, il y a deux chaises."],
+          ["¿Dónde está el baño?", "Où est la salle de bain ?"],
+          ["Blanca está en la cocina.", "Blanca est dans la cuisine."],
+        ] },
+    ],
+    piege: "Avec *el* ou *la*, jamais *hay* : **la mesa está en el salón**, pas ~~hay la mesa en el salón~~.",
+  },
+  "U7-L4": {
+    sert: "Pour mettre la table, et dire qui fait quoi.",
+    points: [
+      { titre: "hacer, poner, traer", texte: "Seul *yo* est irrégulier : **hago**, **pongo**, **traigo**. Le reste suit la règle des ‑er.",
+        groupes: ["hacer", "poner", "traer"],
+        exemples: [
+          ["Yo pongo la mesa.", "Moi, je mets la table."],
+          ["¿Traes los vasos, Dorian?", "Tu apportes les verres, Dorian ?"],
+          ["Hago la cena y Blanca pone los platos.", "Je fais le dîner et Blanca met les assiettes."],
+        ] },
+    ],
+    piege: "Avec *yo*, il y a un g : **pongo**, **traigo**. Pas ~~pono~~, pas ~~trao~~.",
+  },
+  "U7-L5": {
+    sert: "Pour parler avec un voisin : sortir, dire, venir.",
+    points: [
+      { titre: "salir, decir, venir", texte: "Avec *yo*, il y a un g : **salgo**, **digo**, **vengo**.",
+        groupes: ["salir", "decir", "venir"],
+        apres: "Dans *decir*, le e devient **i** ; dans *venir*, il devient **ie**. Jamais avec *nosotros* et *vosotros*.",
+        exemples: [
+          ["Salgo de casa a las ocho.", "Je sors de la maison à huit heures."],
+          ["¿Qué dice el vecino?", "Qu'est-ce que dit le voisin ?"],
+          ["¿Vienes a la terraza?", "Tu viens en terrasse ?"],
+        ] },
+    ],
+    piege: "**vengo**, c'est vers l'endroit où on est ; **voy**, c'est vers ailleurs. Au téléphone, « j'arrive » : **ya voy**, pas ~~ya vengo~~.",
+  },
+  "U7-L6": {
+    sert: "Pour demander quelque chose dans un magasin.",
+    points: [
+      { titre: "1. Avec un vendeur : usted", texte: "Le verbe se met à la forme de *él, ella*.",
+        lignes: [["¿**Tiene** pan?", "Vous avez du pain ?"], ["¿Me **da** una bolsa?", "Vous me donnez un sac ?"]] },
+      { titre: "2. ¿Cuánto cuesta?", texte: "Le verbe suit ce que tu achètes : une chose, *cuesta* ; plusieurs, il prend un n.",
+        lignes: [["¿Cuánto **cuesta** el vino?", "Combien coûte le vin ?"]],
+        exemples: [
+          ["¿Cuánto cuestan los vasos?", "Combien coûtent les verres ?", "cuestan = coûtent"],
+          ["¿Me da dos bolsas, por favor?", "Vous me donnez deux sacs, s'il vous plaît ?"],
+          ["Son tres euros con cincuenta.", "Ça fait trois euros cinquante."],
+        ] },
+    ],
+    piege: "« J'ai besoin d'un sac » : **necesito una bolsa**, sans *de*. Pas ~~necesito de una bolsa~~.",
+  },
+  "U8-L1": {
+    sert: "Pour donner une consigne aux enfants.",
+    points: [
+      { titre: "L'impératif avec tú", texte: "C'est la forme de *él, ella* au présent, tout simplement. Pour une seule personne.",
+        lignes: [["¡Termin**a**!", "Termine !"], ["¡Com**e**!", "Mange !"], ["¡Escrib**e**!", "Écris !"]],
+        apres: "Si le verbe change au présent, il change aussi ici : *cerrar*, **¡Cierra!**",
+        exemples: [
+          ["¡Termina el desayuno, Léo!", "Termine ton petit-déjeuner, Léo !"],
+          ["¡Lleva tu mochila, Dorian!", "Porte ton cartable, Dorian !"],
+          ["¡Come la fruta!", "Mange tes fruits !"],
+        ] },
+    ],
+    piege: "Pas de s à la fin : **¡Come!**, pas ~~¡Comes!~~",
+  },
+  "U8-L2": {
+    sert: "Pour les consignes les plus courantes : viens, mets, fais…",
+    points: [
+      { titre: "Les 8 irréguliers", texte: "Ils sont très courts, et ils s'apprennent par cœur.",
+        lignes: [["**ven**", "viens (venir)"], ["**pon**", "mets (poner)"], ["**sal**", "sors (salir)"], ["**haz**", "fais (hacer)"], ["**di**", "dis (decir)"], ["**ve**", "va (ir)"], ["**ten**", "tiens, aie (tener)"], ["**sé**", "sois (ser)"]],
+        exemples: [
+          ["¡Ven aquí, Léo!", "Viens ici, Léo !"],
+          ["¡Pon los vasos en la mesa!", "Mets les verres sur la table !"],
+          ["¡Haz los deberes, Dorian!", "Fais tes devoirs, Dorian !"],
+        ] },
+    ],
+    piege: "« Viens » : **ven**, pas ~~viene~~. « Mets » : **pon**, pas ~~pone~~.",
+  },
+  "U8-L3": {
+    sert: "Pour dire aux enfants de se laver et de s'habiller.",
+    points: [
+      { titre: "Le petit mot se colle à la fin", texte: "À l'impératif, **te** se met derrière le verbe, en un seul mot, avec un accent.",
+        lignes: [["lavarse → **¡Lávate!**", "Lave-toi !"], ["sentarse → **¡Siéntate!**", "Assieds-toi !"], ["quitarse → **¡Quítate!**", "Enlève !"], ["ponerse → **¡Ponte!**", "Mets !"]],
+        apres: "**¡Ponte!** n'a pas d'accent : il n'a que deux syllabes.",
+        exemples: [
+          ["¡Lávate las manos!", "Lave-toi les mains !"],
+          ["¡Ponte el abrigo, Dorian!", "Mets ton manteau, Dorian !"],
+          ["¡Siéntate a la mesa, Léo!", "Assieds-toi à table, Léo !"],
+        ] },
+    ],
+    piege: "« Mets ton manteau » : on dit **¡Ponte el abrigo!**, plutôt que *tu abrigo*. Le *te* dit déjà à qui il est.",
+  },
+  "U8-L4": {
+    sert: "Pour dire non à un enfant, et pour le coucher.",
+    points: [
+      { titre: "1. Dire non : 4 phrases par cœur", texte: "Après *no*, la forme du verbe change. La règle vient plus tard : pour l'instant, apprends ces quatre-là.",
+        lignes: [["¡No **toques** eso!", "Ne touche pas à ça !"], ["¡No **corras**!", "Ne cours pas !"], ["¡No **grites**!", "Ne crie pas !"], ["¡No **hagas** eso!", "Ne fais pas ça !"]] },
+      { titre: "2. Les phrases du coucher",
+        exemples: [
+          ["¡Ponte el pijama, Léo!", "Mets ton pyjama, Léo !"],
+          ["¿Te leo un cuento?", "Je te lis une histoire ?"],
+          ["¡A la cama! Apago la luz.", "Au lit ! J'éteins la lumière."],
+        ] },
+    ],
+    piege: "« Ne crie pas » : **¡No grites!**, pas ~~¡No grita!~~",
+  },
+  "U8-L5": {
+    sert: "Pour jouer avec les enfants, et les encourager.",
+    points: [
+      { titre: "1. jugar : le u devient ue", texte: "Sauf avec *nosotros* et *vosotros*.",
+        verbe: { v: "jugar", d: "ue", sens: "jouer", fr: ["je joue", "tu joues", "il, elle joue", "nous jouons", "vous jouez", "ils, elles jouent"] } },
+      { titre: "2. jugar a + le jeu", texte: "Avec *el*, les deux se collent : **a + el = al**.",
+        lignes: [["jugar **al** fútbol", "jouer au foot"], ["jugar **a un** juego", "jouer à un jeu"]],
+        exemples: [
+          ["¿Jugamos al fútbol, Dorian?", "On joue au foot, Dorian ?"],
+          ["Léo juega en el salón.", "Léo joue dans le salon."],
+          ["¡Muy bien! ¡Qué bien lo haces!", "Très bien ! Qu'est-ce que tu le fais bien !"],
+        ] },
+    ],
+    piege: "Avec *nosotros*, le u reste : **jugamos**, pas ~~juegamos~~.",
+  },
+  "U10-L1": {
+    sert: "Pour parler de la sortie de l'école : qui va chercher qui.",
+    points: [
+      { titre: "1. a devant une personne", texte: "Quand l'action porte sur une personne, on ajoute **a**. Pas pour une chose.",
+        deux: [
+          { nom: "une personne", ex: [["Recojo a Léo.", "Je vais chercher Léo."]] },
+          { nom: "une chose", ex: [["Recojo la mochila.", "Je prends le sac."]] },
+        ],
+        apres: "Avec *el*, les deux se collent : **veo al tutor**." },
+      { titre: "2. recoger", texte: "Seul *yo* change : le g devient j, pour garder le même son.",
+        verbe: { v: "recoger", sens: "aller chercher", fr: ["je vais chercher", "tu vas chercher", "il, elle va chercher", "nous allons chercher", "vous allez chercher", "ils, elles vont chercher"] },
+        apres: "**coger** change comme *recoger*. En Espagne, c'est « prendre » : *coger el autobús*.",
+        exemples: [
+          ["¿Quién recoge a los niños hoy?", "Qui va chercher les enfants aujourd'hui ?"],
+          ["Veo a la tutora en la entrada.", "Je vois la maîtresse à l'entrée."],
+          ["Recojo a Dorian a las cinco.", "Je vais chercher Dorian à cinq heures."],
+          ["Cojo el autobús a las ocho.", "Je prends le bus à huit heures.", "cojo = je prends"],
+        ] },
+    ],
+    piege: "N'oublie pas le **a** : **veo a Léo**, pas ~~veo Léo~~.",
+  },
+  "U10-L2": {
+    sert: "Pour ne pas répéter le nom : je l'ai, je les vois.",
+    points: [
+      { titre: "lo, la, los, las", texte: "Ils remplacent une chose ou une personne, et se mettent **avant** le verbe conjugué.",
+        lignes: [["el libro → **lo** tengo", "je l'ai"], ["la mochila → **la** tengo", "je l'ai"], ["los zapatos → **los** tengo", "je les ai"], ["las llaves → **las** tengo", "je les ai"]],
+        exemples: [
+          ["¿La mochila? La tiene Dorian.", "Le cartable ? C'est Dorian qui l'a."],
+          ["¿Los deberes? No los veo.", "Les devoirs ? Je ne les vois pas."],
+          ["¿Y Léo? Lo recojo yo.", "Et Léo ? C'est moi qui vais le chercher."],
+        ] },
+    ],
+    piege: "« Je l'ai » : en espagnol, il faut choisir **lo** ou **la**. Pour *la mochila*, c'est **la tengo**, pas ~~lo tengo~~.",
+  },
+  "U10-L3": {
+    sert: "Pour dire « je l'ai oublié », « je dois l'acheter ».",
+    points: [
+      { titre: "1. Au passé composé : avant haber", texte: "Comme *me* et *te* : jamais entre *he* et le participe.",
+        lignes: [["**lo** he olvidado", "je l'ai oublié"], ["**la** he puesto aquí", "je l'ai mise ici"]],
+        apres: "Le participe ne change pas : **la he puesto**, même pour *la merienda*." },
+      { titre: "2. Avec un infinitif : collé à la fin",
+        lignes: [["tengo que comprar**lo**", "je dois l'acheter"], ["voy a hacer**las**", "je vais les faire"]],
+        exemples: [
+          ["¿El zumo? Lo he comprado esta mañana.", "Le jus ? Je l'ai acheté ce matin."],
+          ["¿Las galletas? Las he olvidado en casa.", "Les biscuits ? Je les ai oubliés à la maison."],
+          ["¿El bocadillo? Tengo que prepararlo.", "Le sandwich ? Je dois le préparer."],
+        ] },
+    ],
+    piege: "**La he olvidado**, pas ~~he la olvidado~~, et pas ~~la he olvidada~~.",
+  },
+  "U10-L4": {
+    sert: "Pour dire « signe-la », « apporte-le ».",
+    points: [
+      { titre: "1. À l'impératif : collé à la fin", texte: "Comme *¡Lávate!* : le petit mot se met derrière le verbe, en un seul mot.",
+        lignes: [["¡Firma! → **¡Fírmala!**", "Signe-la !"], ["¡Trae! → **¡Tráelo!**", "Apporte-le !"], ["¡Pon! → **¡Ponlos!**", "Mets-les !"]],
+        apres: "L'accent garde la voix au même endroit : *firma*, **fírmala**. **Ponlos** n'en a pas besoin." },
+      { titre: "2. Les trois places",
+        lignes: [["**La** firmo.", "Je la signe."], ["Voy a firmar**la**.", "Je vais la signer."], ["¡Fírma**la**!", "Signe-la !"]],
+        exemples: [
+          ["¿La autorización? ¡Fírmala, por favor!", "L'autorisation ? Signe-la, s'il te plaît !"],
+          ["¿La agenda? ¡Tráela, Dorian!", "Le cahier de liaison ? Apporte-le, Dorian !"],
+          ["Ya la he firmado.", "Je l'ai déjà signée."],
+        ] },
+    ],
+    piege: "Quand tu demandes de faire, le petit mot va derrière : **¡Tráelo!**, pas ~~¡Lo trae!~~",
+  },
+  "U10-L5": {
+    sert: "Pour comprendre une date de l'école : quand, où, quoi apporter.",
+    points: [
+      { titre: "1. que viene = prochain", texte: "Il se met après le jour, la semaine ou le mois.",
+        lignes: [["el jueves **que viene**", "jeudi prochain"], ["la semana **que viene**", "la semaine prochaine"], ["el mes **que viene**", "le mois prochain"]] },
+      { titre: "2. Les trois questions à poser",
+        lignes: [["¿**Cuándo** es?", "C'est quand ?"], ["¿**Dónde** es?", "C'est où ?"], ["¿**Qué** tiene que llevar?", "Qu'est-ce qu'il doit apporter ?"]],
+        exemples: [
+          ["La excursión es el jueves que viene.", "La sortie est jeudi prochain."],
+          ["¿A qué hora es la tutoría?", "À quelle heure est le rendez-vous avec la maîtresse ?"],
+          ["¿Léo tiene que llevar un disfraz?", "Léo doit apporter un déguisement ?"],
+        ] },
+    ],
+    piege: "« Jeudi prochain », sans *en* : **el jueves que viene**, pas ~~en el jueves que viene~~.",
+  },
+  "U10-L6": {
+    sert: "Pour parler de Léo avec la maîtresse.",
+    points: [
+      { titre: "1. le cuesta = il a du mal à", texte: "Il marche comme *gustar* : **a Léo le cuesta** + infinitif.",
+        lignes: [["**me cuesta** hablar", "j'ai du mal à parler"], ["**le cuesta** hablar", "il, elle a du mal à parler"]] },
+      { titre: "2. Les questions à poser", texte: "Au passé composé pour aujourd'hui, au présent pour en général.",
+        exemples: [
+          ["¿Cómo ha estado hoy?", "Comment ça s'est passé aujourd'hui ?"],
+          ["¿Lo ves contento en clase?", "Tu le trouves content en classe ?"],
+          ["¿A Léo le cuesta hablar en clase?", "Léo a du mal à parler en classe ?"],
+        ] },
+    ],
+    piege: "« Léo a du mal à parler » : **a Léo le cuesta hablar**, pas ~~Léo cuesta hablar~~.",
+  },
+  "U11-L1": {
+    sert: "Pour prendre rendez-vous chez le médecin.",
+    points: [
+      { titre: "1. pedir cita", texte: "« Prendre rendez-vous », sans article. *quería* est plus poli que *quiero*.",
+        lignes: [["Quería **pedir cita**.", "Je voudrais prendre rendez-vous."], ["**Tengo cita** a las diez.", "J'ai rendez-vous à dix heures."]] },
+      { titre: "2. para : pour qui, pour quand",
+        lignes: [["**para** mi hijo", "pour mon fils"], ["**para** mañana", "pour demain"]],
+        exemples: [
+          ["Quería pedir cita con la pediatra.", "Je voudrais prendre rendez-vous avec la pédiatre."],
+          ["Es para mi hijo Léo.", "C'est pour mon fils Léo."],
+          ["¿Tiene algo para mañana?", "Vous avez quelque chose pour demain ?"],
+        ] },
+    ],
+    piege: "« Prendre » rendez-vous, c'est **pedir cita**, pas ~~tomar cita~~.",
+  },
+  "U11-L2": {
+    sert: "Pour dire où ça fait mal.",
+    points: [
+      { titre: "doler", texte: "Il marche comme *gustar* : le verbe suit la partie du corps, le petit mot dit à qui. Et le o devient **ue**.",
+        lignes: [["Me **duele** la cabeza.", "J'ai mal à la tête."], ["Le **duelen** los oídos.", "Il, elle a mal aux oreilles."]],
+        apres: "Pour demander : **¿Dónde te duele?** à l'enfant, **¿Dónde le duele?** quand le médecin parle de lui.",
+        exemples: [
+          ["¿Te duele la tripa, Dorian?", "Tu as mal au ventre, Dorian ?"],
+          ["A Léo le duele la garganta.", "Léo a mal à la gorge."],
+          ["Me duelen los pies.", "J'ai mal aux pieds."],
+        ] },
+    ],
+    piege: "On dit « la tête », pas « ma tête » : **me duele la cabeza**, pas ~~me duele mi cabeza~~.",
+  },
+  "U11-L3": {
+    sert: "Pour décrire les symptômes.",
+    points: [
+      { titre: "1. tener, sans article",
+        lignes: [["tiene **fiebre**", "il, elle a de la fièvre"], ["tiene **tos**", "il, elle tousse"], ["tiene **mocos**", "il, elle a le nez qui coule"]],
+        apres: "« Beaucoup de » : **mucha fiebre**, **mucha tos**, **muchos mocos**." },
+      { titre: "2. Cette nuit, aujourd'hui : le passé composé",
+        lignes: [["**ha vomitado**", "il, elle a vomi"], ["**ha tenido** fiebre", "il, elle a eu de la fièvre"]],
+        exemples: [
+          ["Léo tiene tos y mocos.", "Léo tousse et a le nez qui coule."],
+          ["Ha vomitado esta noche.", "Il a vomi cette nuit."],
+          ["¿Ha tenido fiebre hoy?", "Il a eu de la fièvre aujourd'hui ?"],
+        ] },
+    ],
+    piege: "Pas de « de la » : **tiene fiebre**, pas ~~tiene la fiebre~~.",
+  },
+  "U11-L4": {
+    sert: "Pour dire depuis quand, et combien de fois.",
+    points: [
+      { titre: "1. desde ou desde hace",
+        deux: [
+          { nom: "desde", texte: "+ un moment : hier, lundi", ex: [["desde ayer", "depuis hier"], ["desde el lunes", "depuis lundi"]] },
+          { nom: "desde hace", texte: "+ une durée : deux jours", ex: [["desde hace dos días", "depuis deux jours"]] },
+        ],
+        apres: "Le verbe reste au présent, comme en français : **tiene fiebre desde ayer**." },
+      { titre: "2. Combien de fois, combien de fièvre",
+        lignes: [["una **vez**, dos **veces**", "une fois, deux fois"], ["treinta y ocho **y medio**", "38,5 (la fièvre)"]],
+        exemples: [
+          ["¿Desde cuándo tiene fiebre?", "Depuis quand il a de la fièvre ?"],
+          ["Tiene tos desde hace tres días.", "Il tousse depuis trois jours."],
+          ["¿Cuántas veces ha vomitado?", "Combien de fois il a vomi ?"],
+        ] },
+    ],
+    piege: "Devant une durée, il faut **hace** : **desde hace dos días**, pas ~~desde dos días~~.",
+  },
+  "U11-L5": {
+    sert: "Pour répondre au médecin : d'habitude, et aujourd'hui.",
+    points: [
+      { titre: "Le présent ou le passé composé",
+        deux: [
+          { nom: "normalmente", texte: "l'habitude : le présent", ex: [["Come bien.", "Il mange bien."], ["Duerme bien.", "Il dort bien."]] },
+          { nom: "hoy, esta noche", texte: "aujourd'hui : le passé composé", ex: [["Ha comido poco.", "Il a peu mangé."], ["Ha dormido mal.", "Il a mal dormi."]] },
+        ],
+        exemples: [
+          ["Normalmente se acuesta a las nueve.", "D'habitude, il se couche à neuf heures."],
+          ["Hoy no ha comido nada.", "Aujourd'hui, il n'a rien mangé."],
+          ["Solo ha bebido un poco de leche.", "Il a seulement bu un peu de lait."],
+        ] },
+    ],
+    piege: "Avec *nada* après le verbe, il faut **no** : **no ha comido nada**, pas ~~ha comido nada~~.",
+  },
+  "U11-L6": {
+    sert: "Pour comprendre le traitement, et le répéter.",
+    points: [
+      { titre: "1. Les mots du traitement",
+        lignes: [["**tiene que tomar**", "il, elle doit prendre"], ["**cada** ocho horas", "toutes les huit heures"], ["**durante** cinco días", "pendant cinq jours"], ["tres veces **al día**", "trois fois par jour"]] },
+      { titre: "2. ser alérgico a", texte: "Avec *ser*, et le mot s'accorde avec la personne.",
+        exemples: [
+          ["Tiene que tomar el jarabe cada ocho horas.", "Il doit prendre le sirop toutes les huit heures."],
+          ["¿Cuántas veces al día?", "Combien de fois par jour ?"],
+          ["¿Antes o después de comer?", "Avant ou après le repas ?"],
+          ["¿Es alérgico a algo?", "Il est allergique à quelque chose ?"],
+        ] },
+    ],
+    piege: "« Toutes les huit heures » : **cada ocho horas**, pas ~~todas las ocho horas~~.",
+  },
+  "U12-L1": {
+    sert: "Pour raconter ce que tu as fait hier.",
+    points: [
+      { titre: "Le passé d'hier : les verbes en ‑ar", texte: "Pour un moment fini : *ayer*, *anoche*, *el sábado pasado*. Le verbe tient en un seul mot, sans *haber*.",
+        verbe: { v: "hablar", t: "ps", sens: "parler", fr: ["j'ai parlé", "tu as parlé", "il, elle a parlé", "nous avons parlé", "vous avez parlé", "ils, elles ont parlé"] },
+        apres: "*hablamos* est pareil au présent et au passé : c'est *ayer* ou *hoy* qui fait la différence.",
+        exemples: [
+          ["Ayer trabajé en casa.", "Hier, j'ai travaillé à la maison."],
+          ["¿A qué hora cenaste anoche?", "À quelle heure tu as dîné hier soir ?"],
+          ["Blanca cocinó para todos.", "Blanca a cuisiné pour tout le monde."],
+        ] },
+    ],
+    piege: "L'accent change tout : **hablo** = je parle, **habló** = il a parlé. Et « j'ai parlé », c'est **hablé**.",
+  },
+  "U12-L2": {
+    sert: "Pour raconter un samedi au parc.",
+    points: [
+      { titre: "Les verbes en ‑er et en ‑ir", texte: "Au passé, ils ont les mêmes terminaisons.",
+        verbe: { v: "comer", t: "ps", sens: "manger", fr: ["j'ai mangé", "tu as mangé", "il, elle a mangé", "nous avons mangé", "vous avez mangé", "ils, elles ont mangé"] },
+        lignes: [["sub**í**", "je suis monté"], ["sub**ió**", "il, elle est monté(e)"], ["sub**ieron**", "ils, elles sont monté(e)s"]],
+        exemples: [
+          ["Los niños corrieron en el parque.", "Les enfants ont couru dans le parc."],
+          ["Léo subió al tobogán.", "Léo est monté sur le toboggan."],
+          ["¿Qué comisteis ayer?", "Qu'est-ce que vous avez mangé hier ?"],
+        ] },
+    ],
+    piege: "Pas de *ser* pour les verbes de mouvement : « il est monté », c'est **subió**, pas ~~es subido~~.",
+  },
+  "U12-L3": {
+    sert: "Pour choisir entre « he comido » et « comí ».",
+    points: [
+      { titre: "Le temps est fini, ou pas ?", texte: "Le français dit « j'ai mangé » dans les deux cas. L'espagnol d'Espagne choisit.",
+        deux: [
+          { nom: "he comido", texte: "pas encore fini : hoy, esta semana, hace un rato", ex: [["Hoy he trabajado.", "Aujourd'hui, j'ai travaillé."]] },
+          { nom: "comí", texte: "fini : ayer, el sábado pasado, hace dos días", ex: [["Ayer trabajé.", "Hier, j'ai travaillé."]] },
+        ],
+        apres: "**hace** + une durée = il y a : *hace dos días*, il y a deux jours.",
+        exemples: [
+          ["Esta semana he entrenado dos veces.", "Cette semaine, je me suis entraîné deux fois."],
+          ["La semana pasada no entrené.", "La semaine dernière, je ne me suis pas entraîné."],
+          ["He comido hace un rato.", "J'ai mangé il y a un moment."],
+        ] },
+    ],
+    piege: "Avec *ayer* : **ayer compré pan**, pas ~~ayer he comprado pan~~.",
+  },
+  "U12-L4": {
+    sert: "Pour raconter une sortie du vendredi soir.",
+    points: [
+      { titre: "L'orthographe change avec yo", texte: "Devant le é, on change une lettre pour garder le même son. Seulement avec *yo*.",
+        lignes: [["llegar → lle**gué**", "je suis arrivé"], ["pagar → pa**gué**", "j'ai payé"], ["jugar → ju**gué**", "j'ai joué"], ["buscar → bus**qué**", "j'ai cherché"], ["empezar → empe**cé**", "j'ai commencé"]],
+        apres: "Les autres personnes ne changent pas : **llegaste**, **llegó**.",
+        exemples: [
+          ["El viernes llegué tarde.", "Vendredi, je suis arrivé en retard."],
+          ["Tomamos algo con unos amigos.", "Nous avons bu un verre avec des amis."],
+          ["¿Quién pagó la cuenta? Pagué yo.", "Qui a payé l'addition ? C'est moi."],
+        ] },
+    ],
+    piege: "**empecé**, **jugué** : au passé, plus de *ie* ni de *ue*. Pas ~~empiecé~~, pas ~~juegué~~.",
+  },
+  "U12-L5": {
+    sert: "Pour raconter un dimanche : qui a dormi, qui a joué.",
+    points: [
+      { titre: "Les verbes en ‑ir qui changent", texte: "Seulement avec *él, ella* et *ellos, ellas*. Les autres personnes sont régulières.",
+        verbe: { v: "dormir", d: "ue", t: "ps", sens: "dormir", fr: ["j'ai dormi", "tu as dormi", "il, elle a dormi", "nous avons dormi", "vous avez dormi", "ils, elles ont dormi"] },
+        lignes: [["pedir → p**i**dió", "il, elle a commandé"], ["pedir → p**i**dieron", "ils, elles ont commandé"]],
+        exemples: [
+          ["Léo durmió mucho el domingo.", "Léo a beaucoup dormi dimanche."],
+          ["Los niños pidieron agua.", "Les enfants ont demandé de l'eau."],
+          ["¿Dormiste bien anoche?", "Tu as bien dormi la nuit dernière ?"],
+        ] },
+    ],
+    piege: "« Il a dormi » : **durmió**, pas ~~dormió~~. Mais « j'ai dormi » : **dormí**.",
+  },
+  "U12-L6": {
+    sert: "Pour raconter ton week-end en 1 minute.",
+    points: [
+      { titre: "1. Répondre à ¿Qué tal el finde?",
+        lignes: [["Muy bien, **lo pasamos** genial.", "Très bien, c'était génial."], ["**Regular**.", "Bof."], ["Un poco **aburrido**.", "Un peu ennuyeux."]] },
+      { titre: "2. Les verbes en ‑se au passé", texte: "Le petit mot reste devant, comme au présent.",
+        lignes: [["**me** levanté", "je me suis levé"], ["**nos** acostamos", "on s'est couchés"]],
+        exemples: [
+          ["Ayer me levanté tarde.", "Hier, je me suis levé tard."],
+          ["El sábado lo pasamos muy bien.", "Samedi, on s'est très bien amusés."],
+          ["El domingo paseamos y comimos en casa.", "Dimanche, nous nous sommes promenés et nous avons mangé à la maison."],
+        ] },
+    ],
+    piege: "« On s'est bien amusés » : **lo pasamos bien**, avec *lo*. Pas ~~pasamos bien~~.",
+  },
+  "U13-L1": {
+    sert: "Pour raconter où tu es allé, et comment c'était.",
+    points: [
+      { titre: "1. ir et ser : les mêmes formes", texte: "*ir* et *ser* sont identiques à ce passé. Aucune forme n'a d'accent.",
+        verbe: { v: "ir", t: "ps", sens: "aller (et ser, être)", fr: ["je suis allé, j'ai été", "tu es allé, tu as été", "il, elle est allé(e), a été", "nous sommes allés, avons été", "vous êtes allés, avez été", "ils, elles sont allés, ont été"] } },
+      { titre: "2. Le sens se devine",
+        deux: [
+          { nom: "ir", texte: "il y a a derrière", ex: [["Fuimos al cine.", "Nous sommes allés au cinéma."]] },
+          { nom: "ser", texte: "il y a un mot qui décrit", ex: [["Fue genial.", "C'était génial."]] },
+        ],
+        exemples: [
+          ["¿Fuiste a la playa?", "Tu es allé à la plage ?"],
+          ["¿Cómo fue el viaje?", "Comment s'est passé le voyage ?"],
+          ["Primero fuimos al parque.", "D'abord, nous sommes allés au parc."],
+        ] },
+    ],
+    piege: "« Je suis allé » : **fui**. « Il est allé » : **fue**. Ne les échange pas, et pas d'accent.",
+  },
+  "U13-L2": {
+    sert: "Pour raconter un trajet, un retard, un embouteillage.",
+    points: [
+      { titre: "tener → tuve, estar → estuve", texte: "Le début du verbe change, et les terminaisons n'ont pas d'accent.",
+        verbe: { v: "tener", t: "ps", sens: "avoir", fr: ["j'ai eu", "tu as eu", "il, elle a eu", "nous avons eu", "vous avez eu", "ils, elles ont eu"] },
+        lignes: [["estar → **estuve**", "j'ai été, je suis resté"], ["estar → **estuvo**", "il, elle a été, est resté(e)"]],
+        exemples: [
+          ["Tuvimos un atasco.", "Nous avons eu un embouteillage."],
+          ["Estuve dos horas en el coche.", "Je suis resté deux heures dans la voiture."],
+          ["Ayer tuve que trabajar.", "Hier, j'ai dû travailler."],
+        ] },
+    ],
+    piege: "« Il a eu » : **tuvo**, sans accent. Pas ~~tuvó~~, pas ~~tenió~~.",
+  },
+  "U13-L3": {
+    sert: "Pour raconter un imprévu.",
+    points: [
+      { titre: "hacer, poder, poner", texte: "Comme *tuve* : le début change, et pas d'accent.",
+        verbe: { v: "hacer", t: "ps", sens: "faire", fr: ["j'ai fait", "tu as fait", "il, elle a fait", "nous avons fait", "vous avez fait", "ils, elles ont fait"] },
+        lignes: [["poder → **pude**", "j'ai pu"], ["poner → **puse**", "j'ai mis"]],
+        apres: "**hizo** prend un z, pour garder le son.",
+        exemples: [
+          ["¿Qué pasó?", "Qu'est-ce qui s'est passé ?"],
+          ["Léo se cayó, pero no fue nada.", "Léo est tombé, mais ce n'était rien."],
+          ["Anoche no pude dormir.", "La nuit dernière, je n'ai pas pu dormir."],
+          ["¿Qué hiciste el sábado?", "Qu'est-ce que tu as fait samedi ?"],
+        ] },
+    ],
+    piege: "« Il a fait » : **hizo**, pas ~~hació~~, pas ~~hico~~.",
+  },
+  "U13-L4": {
+    sert: "Pour raconter ce que quelqu'un t'a dit.",
+    points: [
+      { titre: "venir, decir, querer", texte: "Toujours pareil : le début change, et pas d'accent.",
+        verbe: { v: "decir", t: "ps", sens: "dire", fr: ["j'ai dit", "tu as dit", "il, elle a dit", "nous avons dit", "vous avez dit", "ils, elles ont dit"] },
+        lignes: [["venir → **vine**, **vino**", "je suis venu, il est venu"], ["querer → **quise**, **quiso**", "j'ai voulu, il a voulu"]],
+        apres: "**no quiso** veut dire « il a refusé ».",
+        exemples: [
+          ["El padre de Blanca vino a comer.", "Le père de Blanca est venu déjeuner."],
+          ["¿Qué te dijo la tutora?", "Qu'est-ce que la maîtresse t'a dit ?"],
+          ["Léo no quiso comer.", "Léo a refusé de manger."],
+        ] },
+    ],
+    piege: "Avec *ellos* : **dijeron**, sans i. Pas ~~dijieron~~.",
+  },
+  "U14-L1": {
+    sert: "Pour raconter tes habitudes d'enfant.",
+    points: [
+      { titre: "L'imparfait des verbes en ‑ar", texte: "Il sert pour ce qui se répétait avant, comme l'imparfait français.",
+        verbe: { v: "jugar", t: "imp", sens: "jouer", fr: ["je jouais", "tu jouais", "il, elle jouait", "nous jouions", "vous jouiez", "ils, elles jouaient"] },
+        apres: "*yo* et *él, ella* ont la même forme. Un seul accent, avec *nosotros* : **jugábamos**.",
+        exemples: [
+          ["De pequeño jugaba al fútbol.", "Petit, je jouais au foot."],
+          ["¿Siempre jugabas en la calle?", "Tu jouais toujours dans la rue ?"],
+          ["¿Los sábados cenabais tarde?", "Le samedi, vous dîniez tard ?"],
+        ] },
+    ],
+    piege: "Ça s'écrit avec un b : **jugaba**, pas ~~jugava~~.",
+  },
+  "U14-L2": {
+    sert: "Pour raconter l'école d'avant.",
+    points: [
+      { titre: "Les verbes en ‑er et en ‑ir", texte: "Les mêmes terminaisons pour les deux, avec un accent sur le í à toutes les personnes.",
+        verbe: { v: "comer", t: "imp", sens: "manger", fr: ["je mangeais", "tu mangeais", "il, elle mangeait", "nous mangions", "vous mangiez", "ils, elles mangeaient"] },
+        lignes: [["viv**ía**", "je vivais"], ["ten**ía**", "j'avais"], ["hac**ía**", "je faisais"]],
+        exemples: [
+          ["Vivía en Francia.", "Je vivais en France."],
+          ["¿Comías en la escuela?", "Tu mangeais à l'école ?"],
+          ["¿Tenías muchos juguetes?", "Tu avais beaucoup de jouets ?"],
+        ] },
+    ],
+    piege: "Le *‑aba* est seulement pour les verbes en *‑ar* : **comía**, pas ~~comiba~~.",
+  },
+  "U14-L3": {
+    sert: "Pour dire comment tu étais, petit.",
+    points: [
+      { titre: "1. ser : j'étais", texte: "Seulement trois verbes sont irréguliers à l'imparfait. Voici le premier.",
+        verbe: { v: "ser", t: "imp", sens: "être", fr: ["j'étais", "tu étais", "il, elle était", "nous étions", "vous étiez", "ils, elles étaient"] } },
+      { titre: "2. ir et ver",
+        lignes: [["ir → **iba**, **ibas**, **iba**…", "j'allais"], ["ver → **veía**, **veías**…", "je voyais"]],
+        exemples: [
+          ["¿Cómo eras de pequeño?", "Tu étais comment, petit ?"],
+          ["¿Eras un niño travieso?", "Tu étais un enfant turbulent ?"],
+          ["¿Ibas a la escuela con tus amigos?", "Tu allais à l'école avec tes amis ?"],
+          ["Veíamos los dibujos animados.", "Nous regardions les dessins animés."],
+        ] },
+    ],
+    piege: "« Quand j'étais petit » : **cuando era pequeño**, avec *ser*. Pas ~~cuando estaba pequeño~~.",
+  },
+  "U14-L5": {
+    sert: "Pour raconter un accident : le décor, puis ce qui arrive.",
+    points: [
+      { titre: "Le décor, ou l'action", texte: "Comme en français : « je jouais » et « je suis tombé ».",
+        deux: [
+          { nom: "jugaba", texte: "le décor, ce qui durait : l'imparfait", ex: [["Hacía sol.", "Il faisait soleil."]] },
+          { nom: "me caí", texte: "l'action qui arrive : le passé d'hier", ex: [["Me hice daño.", "Je me suis fait mal."]] },
+        ],
+        apres: "**mientras** = pendant que. Il annonce le décor : *mientras jugaba*.",
+        exemples: [
+          ["Mientras jugaba, me caí.", "Pendant que je jouais, je suis tombé."],
+          ["¿Qué hacías cuando te caíste?", "Qu'est-ce que tu faisais quand tu es tombé ?"],
+          ["Un niño se cayó mientras corría.", "Un enfant est tombé pendant qu'il courait."],
+        ] },
+    ],
+    piege: "Pour le décor, l'imparfait : **mientras jugaba, me caí**, pas ~~mientras jugué, me caí~~.",
+  },
+  "U15-L1": {
+    sert: "Pour raconter une rencontre.",
+    points: [
+      { titre: "1. conocer = rencontrer la première fois", texte: "Avec le passé d'hier. Et **a** devant la personne.",
+        lignes: [["**conocí a** Blanca", "j'ai rencontré Blanca"], ["¿**conociste a** su padre?", "tu as rencontré son père ?"]] },
+      { titre: "2. conocerse = se rencontrer", texte: "Le petit mot veut dire « l'un l'autre ».",
+        lignes: [["**nos conocimos**", "on s'est rencontrés"], ["**os conocisteis**", "vous vous êtes rencontrés"], ["**se conocieron**", "ils se sont rencontrés"]],
+        exemples: [
+          ["¿Dónde os conocisteis?", "Où est-ce que vous vous êtes rencontrés ?"],
+          ["Se conocieron por casualidad.", "Ils se sont rencontrés par hasard."],
+          ["¿Quién os presentó?", "Qui vous a présentés ?"],
+        ] },
+    ],
+    piege: "« J'ai rencontré Blanca » : **conocí a Blanca**, pas ~~encontré a Blanca~~. Le verbe « encontrar », c'est trouver.",
+  },
+  "U15-L2": {
+    sert: "Pour raconter ce que tu ressentais, et ce qui est arrivé.",
+    points: [
+      { titre: "Les deux passés ensemble",
+        deux: [
+          { nom: "estaba", texte: "ce que je ressentais : l'imparfait", ex: [["Estaba nervioso.", "J'étais nerveux."]] },
+          { nom: "la vi", texte: "ce qui est arrivé : le passé d'hier", ex: [["Me enamoré.", "Je suis tombé amoureux."]] },
+        ],
+        apres: "**enamorarse de** : *me enamoré de Blanca*, je suis tombé amoureux de Blanca.",
+        exemples: [
+          ["Cuando la vi, estaba muy nervioso.", "Quand je l'ai vue, j'étais très nerveux."],
+          ["No hablaba español.", "Je ne parlais pas espagnol."],
+          ["¿Fue un flechazo?", "Ça a été un coup de foudre ?"],
+        ] },
+    ],
+    piege: "« Je l'ai vue » : **la vi**, sans accent. Pas ~~la ví~~.",
+  },
+  "U15-L3": {
+    sert: "Pour dire « il y a deux ans » et « ça fait deux ans ».",
+    points: [
+      { titre: "hace, ou hace… que",
+        deux: [
+          { nom: "hace dos años", texte: "il y a : c'est fini, le passé d'hier", ex: [["Hace dos años se mudaron.", "Il y a deux ans, ils ont déménagé."]] },
+          { nom: "hace dos años que", texte: "ça fait : ça continue, le présent", ex: [["Hace dos años que viven aquí.", "Ça fait deux ans qu'ils vivent ici."]] },
+        ],
+        apres: "Pour demander : **¿Cuánto tiempo hace que…?**",
+        exemples: [
+          ["¿Cuánto tiempo hace que vivís aquí?", "Ça fait combien de temps que vous vivez ici ?"],
+          ["¿Cuándo os mudasteis?", "Quand est-ce que vous avez déménagé ?"],
+          ["Alquilaron un piso hace un mes.", "Ils ont loué un appartement il y a un mois."],
+        ] },
+    ],
+    piege: "**hace** se met avant la durée : **hace dos años**, pas ~~dos años hace~~.",
+  },
+  "U15-L4": {
+    sert: "Pour raconter ce que l'autre a dit.",
+    points: [
+      { titre: "1. me dijo que…", texte: "Il faut **que**, même devant *sí* et *no*.",
+        lignes: [["me dijo **que sí**", "elle m'a dit oui"], ["me dijo **que no**", "elle m'a dit non"]],
+        apres: "La suite est à l'imparfait, comme en français : *me dijo que estaba contenta*, elle m'a dit qu'elle était contente." },
+      { titre: "2. me preguntó si…", texte: "Pour une question : **si**, sans accent.",
+        lignes: [["me preguntó **si quería**", "il m'a demandé si je voulais"]],
+        exemples: [
+          ["Le pedí matrimonio y me dijo que sí.", "Je l'ai demandée en mariage et elle m'a dit oui."],
+          ["¿Qué te dijo?", "Qu'est-ce qu'elle t'a dit ?"],
+          ["Me preguntó si hablaba español.", "Il m'a demandé si je parlais espagnol."],
+        ] },
+    ],
+    piege: "« Elle m'a dit oui » : **me dijo que sí**, pas ~~me dijo sí~~. Et *sí* = oui, *si* = si.",
+  },
+  "U15-L5": {
+    sert: "Pour raconter votre histoire en 2 minutes.",
+    points: [
+      { titre: "Les trois passés", texte: "Demande-toi : c'était le décor, c'est arrivé un jour, ou c'est lié à maintenant ?",
+        lignes: [["al principio no **hablaba**", "le décor : je ne parlais pas"], ["un día nos **conocimos**", "un jour : on s'est rencontrés"], ["este año **hemos preparado**", "cette année : on a préparé"]],
+        exemples: [
+          ["Al principio no hablaba español.", "Au début, je ne parlais pas espagnol."],
+          ["Con el tiempo he aprendido mucho.", "Avec le temps, j'ai beaucoup appris."],
+          ["Este año hemos preparado la boda.", "Cette année, nous avons préparé le mariage."],
+          ["¿Estás ilusionado con la boda?", "Tu te réjouis pour le mariage ?"],
+        ] },
+    ],
+    piege: "« On s'est rencontrés », c'est arrivé une fois : **nos conocimos**, pas ~~nos conocíamos~~.",
+  },
+  "U23-L1": {
+    sert: "Pour dire qui est qui au mariage.",
+    points: [
+      { titre: "1. Les rôles en Espagne", texte: "Le *padrino* et la *madrina* accompagnent les mariés. Souvent, c'est le père de la mariée et la mère du marié.",
+        lignes: [["**los novios**", "les mariés, le couple"], ["**el padrino**", "le parrain"], ["**la madrina**", "la marraine"], ["**los testigos**", "les témoins"]] },
+      { titre: "2. ser ou estar",
+        deux: [
+          { nom: "ser", texte: "le rôle", ex: [["Es el padrino.", "C'est le parrain."]] },
+          { nom: "estar", texte: "l'état, ce jour-là", ex: [["Está nervioso.", "Il est nerveux."]] },
+        ],
+        exemples: [
+          ["¿Quién va a ser el padrino?", "Qui va être le parrain ?"],
+          ["¿Quiénes son los testigos?", "Qui sont les témoins ?"],
+          ["Los novios están muy contentos.", "Les mariés sont très contents."],
+        ] },
+    ],
+    piege: "**los novios**, au mariage, ce sont les mariés. Avant, *mi novia*, c'est « ma copine » ou « ma fiancée ».",
+  },
+  "U23-L2": {
+    sert: "Pour expliquer une coutume : en Espagne, on fait comme ça.",
+    points: [
+      { titre: "se + verbe = on", texte: "Pour dire ce que les gens font en général. Le verbe s'accorde avec la chose.",
+        lignes: [["**se tira** arroz", "on lance du riz"], ["**se intercambian** las alianzas", "on échange les alliances"], ["**se hace** así", "on fait comme ça"]],
+        exemples: [
+          ["En España se tira arroz a los novios.", "En Espagne, on lance du riz aux mariés."],
+          ["¿Qué se hace en Francia?", "Qu'est-ce qu'on fait en France ?"],
+          ["Después de la ceremonia se come mucho.", "Après la cérémonie, on mange beaucoup."],
+        ] },
+    ],
+    piege: "Chose au pluriel, verbe au pluriel : **se intercambian las alianzas**, pas ~~se intercambia las alianzas~~.",
+  },
+  "U23-L3": {
+    sert: "Pour parler des habits, et faire un compliment.",
+    points: [
+      { titre: "1. llevar ou ponerse",
+        deux: [
+          { nom: "llevar", texte: "porter, l'avoir sur soi", ex: [["Llevo un traje.", "Je porte un costume."]] },
+          { nom: "ponerse", texte: "mettre, l'enfiler", ex: [["Me pongo la corbata.", "Je mets ma cravate."]] },
+        ] },
+      { titre: "2. Le compliment du jour : estar", texte: "*ser guapo*, c'est en général. *estar guapo*, c'est aujourd'hui, dans cette tenue.",
+        exemples: [
+          ["¡Qué guapa estás!", "Que tu es belle !"],
+          ["Dorian, ¡estás muy guapo con corbata!", "Dorian, tu es très beau avec une cravate !"],
+          ["¿Qué vas a llevar en la boda?", "Qu'est-ce que tu vas porter au mariage ?"],
+        ] },
+    ],
+    piege: "L'adjectif vient juste après *qué* : **¡Qué guapa estás!**, pas ~~¡Qué estás guapa!~~",
+  },
+  "U23-L4": {
+    sert: "Pour crier avec tout le monde et porter un toast.",
+    points: [
+      { titre: "1. Les cris de la fête", texte: "Apprends-les tels quels. Le verbe a une forme spéciale, celle des souhaits.",
+        lignes: [["**¡Vivan los novios!**", "Vive les mariés !"], ["**¡Que se besen!**", "Un bisou !"]],
+        apres: "Au premier cri, tout le monde répond **¡Vivan!**" },
+      { titre: "2. Porter un toast : por",
+        lignes: [["**¡Por** los novios!", "Aux mariés !"], ["**¡Por** nosotros!", "À nous !"]],
+        exemples: [
+          ["¡Un brindis por los novios!", "Un toast pour les mariés !"],
+          ["El detalle es para los invitados.", "Le petit cadeau est pour les invités."],
+          ["¡Vivan los novios!", "Vive les mariés !"],
+        ] },
+    ],
+    piege: "Pour un toast, c'est **por** : **¡Por los novios!**, pas ~~¡Para los novios!~~ *para*, c'est pour un cadeau.",
+  },
+  "U23-L5": {
+    sert: "Pour discuter avec un invité que tu ne connais pas.",
+    points: [
+      { titre: "Une question, un temps", texte: "Tu connais déjà tous ces temps. Écoute le verbe de la question, et réponds au même temps.",
+        lignes: [["¿De qué **conoces** a Blanca?", "en général : présent"], ["¿**Habéis venido** de lejos?", "aujourd'hui : passé composé"], ["¿Qué tal **fue** el viaje?", "fini : passé d'hier"], ["¿A dónde **vais a ir**?", "bientôt : ir a"]],
+        exemples: [
+          ["¿De qué conoces a Blanca?", "D'où tu connais Blanca ?"],
+          ["¿Habéis venido en coche?", "Vous êtes venus en voiture ?"],
+          ["¿A dónde vais de luna de miel?", "Où est-ce que vous partez en lune de miel ?"],
+        ] },
+    ],
+    piege: "N'oublie pas le **a** devant la personne : **¿De qué conoces a Blanca?**, pas ~~¿De qué conoces Blanca?~~",
+  },
+  "U24-L1": {
+    sert: "Pour remercier les invités.",
+    points: [
+      { titre: "1. gracias por", texte: "Suivi d'un nom, ou d'un verbe à l'infinitif.",
+        lignes: [["gracias **por venir**", "merci d'être venus"], ["gracias **por vuestro apoyo**", "merci pour votre soutien"]] },
+      { titre: "2. agradecer", texte: "Plus fort que *gracias*. Comme *conocer* : **agradezco** avec *yo*. Et sans *por* derrière.",
+        exemples: [
+          ["Muchas gracias a todos por venir.", "Merci beaucoup à tous d'être venus."],
+          ["Os agradezco el esfuerzo.", "Je vous remercie de cet effort."],
+          ["Gracias por vuestra paciencia.", "Merci pour votre patience."],
+        ] },
+    ],
+    piege: "« Merci de venir » : **gracias por venir**, pas ~~gracias de venir~~, pas ~~gracias para venir~~.",
+  },
+  "U24-L2": {
+    sert: "Pour parler à toute la salle.",
+    points: [
+      { titre: "vosotros, du début à la fin", texte: "Trois choses changent ensemble : le verbe, le petit mot et le possessif.",
+        lignes: [["**habéis** venido", "vous êtes venus"], ["**os** quiero", "je vous aime"], ["**vuestra** ayuda", "votre aide"]],
+        apres: "Ce qu'ils ont fait pour toi : **me habéis acogido**, vous m'avez accueilli.",
+        exemples: [
+          ["Querida familia, gracias por venir.", "Chère famille, merci d'être venus."],
+          ["Me habéis ayudado mucho.", "Vous m'avez beaucoup aidé."],
+          ["Con vosotros me siento en casa.", "Avec vous, je me sens chez moi."],
+        ] },
+    ],
+    piege: "« Je vous aime » : **os quiero**, pas ~~vos quiero~~, pas ~~vosotros quiero~~.",
+  },
+  "U24-L3": {
+    sert: "Pour dire une chose importante à tous.",
+    points: [
+      { titre: "1. quiero que sepáis que…", texte: "« Je veux que vous sachiez que… ». Comme en français, *saber* prend une forme spéciale après *quiero que*.",
+        lignes: [["quiero que **sepas**", "je veux que tu saches"], ["quiero que **sepáis**", "je veux que vous sachiez"], ["quiero que **haya** música", "je veux qu'il y ait de la musique"]] },
+      { titre: "2. Après, le présent normal", texte: "Ce que tu annonces est vrai : pas de forme spéciale.",
+        exemples: [
+          ["Quiero que sepáis que soy muy feliz.", "Je veux que vous sachiez que je suis très heureux."],
+          ["Me siento muy afortunado.", "Je me sens très chanceux."],
+          ["La familia es lo más importante.", "La famille, c'est le plus important."],
+        ] },
+    ],
+    piege: "**quiero que sepáis**, pas ~~quiero que sabéis~~.",
+  },
+  "U24-L4": {
+    sert: "Pour faire une promesse à Blanca.",
+    points: [
+      { titre: "1. prometer + infinitif", texte: "Sans *de*, contrairement au français.",
+        lignes: [["te prometo **cuidarte**", "je te promets de prendre soin de toi"]] },
+      { titre: "2. prometer que + futur", texte: "Le futur : l'infinitif entier, plus **‑é** avec *yo*.",
+        lignes: [["estar → **estaré**", "je serai"]],
+        apres: "**te** pour Blanca seule, **os** pour elle et les enfants : *os prometo*.",
+        exemples: [
+          ["Te prometo acompañarte siempre.", "Je te promets de t'accompagner toujours."],
+          ["Te prometo que siempre estaré a tu lado.", "Je te promets que je serai toujours à tes côtés."],
+          ["En lo bueno y en lo malo.", "Dans les bons et les mauvais moments."],
+        ] },
+    ],
+    piege: "« Je te promets de t'accompagner » : **te prometo acompañarte**, pas ~~te prometo de acompañarte~~.",
+  },
+  "U24-L5": {
+    sert: "Pour dire ton discours devant tout le monde.",
+    points: [
+      { titre: "1. La voix",
+        lignes: [["fa**mi**lia, cora**zón**", "appuie sur la bonne partie"], ["gracias a todos", "d'un seul souffle"], ["¿Estáis bien?", "la voix monte"], ["Estoy muy feliz.", "la voix descend"]],
+        apres: "Fais une pause après chaque idée, et respire." },
+      { titre: "2. Finir : levantad", texte: "Pour demander à tous : l'infinitif, avec un d à la place du r.",
+        lignes: [["levantar → **levantad**", "levez"]],
+        exemples: [
+          ["Y ahora, ¡levantad las copas!", "Et maintenant, levez vos verres !"],
+          ["¡Por Blanca y por todos vosotros!", "À Blanca et à vous tous !"],
+          ["Hay que ensayar en voz alta.", "Il faut répéter à voix haute."],
+        ] },
+    ],
+    piege: "À la fin, on entend un d : **¡Levantad las copas!**, pas ~~¡Levantar las copas!~~",
+  },
 };

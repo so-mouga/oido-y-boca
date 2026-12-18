@@ -131,7 +131,9 @@ for (const [idL, c] of Object.entries(COURS)) {
   if (!l) continue;
   ok(c.sert && c.points?.length, `${idL} : il manque sert ou points`);
   const rang = rangLecon(idL), vus = vusJusqua(rang);
-  const connu = w => vus.has(w) || vus.has(sansAccent(w)) || PROPRES.has(w);
+  const simple = w => vus.has(w) || vus.has(sansAccent(w)) || PROPRES.has(w);
+  // « comprarlo », « tráela » : dès U10, un infinitif ou un impératif vu, avec lo, la, los, las collé (comme test-exemples).
+  const connu = w => { if (simple(w)) return true; const b = w.match(/^(.{2,})(lo|la|los|las)$/)?.[1]; return !!b && des(10, rang) && simple(b); };
   const controler = (es, aide) => {
     nbEs++;
     const nouveau = aide ? min(aide.split("=")[0].trim()) : null;
