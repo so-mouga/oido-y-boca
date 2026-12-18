@@ -133,7 +133,11 @@ for (const [idL, c] of Object.entries(COURS)) {
   const rang = rangLecon(idL), vus = vusJusqua(rang);
   const simple = w => vus.has(w) || vus.has(sansAccent(w)) || PROPRES.has(w);
   // « comprarlo », « tráela » : dès U10, un infinitif ou un impératif vu, avec lo, la, los, las collé (comme test-exemples).
-  const connu = w => { if (simple(w)) return true; const b = w.match(/^(.{2,})(lo|la|los|las)$/)?.[1]; return !!b && des(10, rang) && simple(b); };
+  const connu = w => { if (simple(w)) return true; const b = w.match(/^(.{2,})(lo|la|los|las)$/)?.[1]; if (b && des(10, rang) && simple(b)) return true;
+    // « explicármelo » : deux petits mots collés, vus en U18.
+    const d = w.match(/^(.{2,}r)(me|te|se|nos|os)(lo|la|los|las)$/)?.[1]; if (d && des(18, rang) && simple(sansAccent(d))) return true;
+    // Le subjonctif en -a (U22) : le livre donne « coma », le cours montre aussi comas, comamos, comáis, coman.
+    const j = w.match(/^(.{2,})(as|amos|áis|an)$/)?.[1]; return !!j && des(22, rang) && l.id.startsWith("U22") && vus.has(j + "a"); };
   const controler = (es, aide) => {
     nbEs++;
     const nouveau = aide ? min(aide.split("=")[0].trim()) : null;
@@ -155,6 +159,8 @@ for (const [idL, c] of Object.entries(COURS)) {
     for (const [es, fr, aide] of p.exemples || []) { ok(fr, `${idL} : « ${es} » sans traduction`); controler(es, aide); nbExemples++; }
     for (const t of [p.texte, p.apres]) espagnolDuTexte(t).forEach(es => controler(es));
   }
+  // Une traduction ne passe pas par le surligneur : des « ** » s'y verraient à l'écran.
+  for (const p of c.points) for (const [, fr] of [...(p.lignes || []), ...(p.deux || []).flatMap(d => d.ex), ...(p.exemples || [])]) ok(!/\*/.test(fr), `${idL} : étoiles visibles dans « ${fr} »`);
   ok(nbExemples >= 3 && nbExemples <= 4, `${idL} : ${nbExemples} exemples (3 ou 4)`);
   espagnolDuTexte(c.piege).forEach(es => controler(es));
 
@@ -163,7 +169,9 @@ for (const [idL, c] of Object.entries(COURS)) {
     const f = m[1].split(",").map(x => x.trim());
     if (f.length !== 6 || f.some(x => /\s/.test(x))) continue;
     const verbes = c.points.flatMap(p => p.verbe ? [p.verbe] : []);
-    ok(verbes.some(v => sixFormes(v.v, v.d).join() === f.join()), `${idL} : le livre donne ${f.join(", ")}, aucun tableau du cours ne les a`);
+    // Le livre donne parfois les terminaisons seules : « -é, -ás, -á… » (U16-L4).
+    const colleA = f.every(x => x.startsWith("-")) ? v => sixFormes(v.v, v.d, v.t).every((x, i) => x.endsWith(f[i].slice(1))) : v => sixFormes(v.v, v.d).join() === f.join();
+    ok(verbes.some(colleA), `${idL} : le livre donne ${f.join(", ")}, aucun tableau du cours ne les a`);
   }
 }
 // Une unité commencée est écrite en entier. Une unité coupée en deux par le plan (U16-L1 avant le mariage, la suite après) compte pour deux.

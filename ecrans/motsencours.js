@@ -3,17 +3,17 @@
 // Le but : retrouver le mot soi-même (du français à l'espagnol, à l'oreille, dans ses phrases), plus un peu de conjugaison
 // pour un verbe. Sans chrono. La séance ne touche pas « Tes mots à revoir » (Q77).
 
-import { esc, md, ICONES } from "../ui.js?v=120";
-import { PERSONNES, formesSurlignees, TEMPS } from "../controles.js?v=120";
-import { tempsVu } from "../verbes.js?v=120";
-import { motsEnCours, motsDeLaSeance, resoudre, tirerSeance, corrigerMot, bilanParMot, sensJuste, mettreMotEnCours, sortirDesCours } from "../motsencours.js?v=120";
-import { verbesEnCours, seriesJustes, noterSerieVerbes, difficile, garderAstuce, cocher } from "../progression.js?v=120";
-import { motsAMoi } from "../dico.js?v=120";
-import { ligneDe } from "../astuces.js?v=120";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=120";
-import { vibrer, son } from "../retours.js?v=120";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=120";
-import { pastilleAide } from "./pratique.js?v=120";
+import { esc, md, ICONES } from "../ui.js?v=121";
+import { PERSONNES, formesSurlignees, TEMPS } from "../controles.js?v=121";
+import { tempsVu } from "../verbes.js?v=121";
+import { motsEnCours, motsDeLaSeance, resoudre, tirerSeance, corrigerMot, bilanParMot, sensJuste, mettreMotEnCours, sortirDesCours } from "../motsencours.js?v=121";
+import { verbesEnCours, seriesJustes, noterSerieVerbes, difficile, garderAstuce, cocher } from "../progression.js?v=121";
+import { motsAMoi } from "../dico.js?v=121";
+import { ligneDe } from "../astuces.js?v=121";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=121";
+import { vibrer, son } from "../retours.js?v=121";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=121";
+import { pastilleAide } from "./pratique.js?v=121";
 
 let s = null; // la séance en cours
 

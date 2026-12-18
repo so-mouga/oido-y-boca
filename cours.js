@@ -1423,4 +1423,734 @@ export const COURS = {
     ],
     piege: "À la fin, on entend un d : **¡Levantad las copas!**, pas ~~¡Levantar las copas!~~",
   },
+  "U7-L2": {
+    sert: "Pour dire où sont les choses.",
+    points: [
+      { titre: "1. estar + un mot de lieu", texte: "Pour dire où est une chose précise, c'est toujours *estar*.",
+        lignes: [["**encima de** la mesa", "sur la table"], ["**debajo de** la mesa", "sous la table"], ["**delante de** la puerta", "devant la porte"], ["**detrás de** la puerta", "derrière la porte"], ["**al lado de** la cocina", "à côté de la cuisine"]] },
+      { titre: "2. de + el = del",
+        lignes: [["al lado **del** sofá", "à côté du canapé"]],
+        exemples: [
+          ["Las llaves están encima de la mesa.", "Les clés sont sur la table."],
+          ["La mochila está detrás de la puerta.", "Le sac est derrière la porte."],
+          ["¿Qué hay debajo del sofá?", "Qu'est-ce qu'il y a sous le canapé ?"],
+        ] },
+    ],
+    piege: "N'oublie pas **de** : **encima de la mesa**, pas ~~encima la mesa~~.",
+  },
+  "U7-L3": {
+    sert: "Pour situer une chose, et dire que tu ne la trouves pas.",
+    points: [
+      { titre: "1. Près de moi, près de toi, loin", texte: "L'espagnol a trois distances.",
+        lignes: [["**aquí**, **este** libro", "près de moi"], ["**ahí**, **ese** libro", "près de toi"], ["**allí**, **aquel** libro", "loin de nous deux"]] },
+      { titre: "2. encontrar", texte: "Comme *poder* : le o devient **ue**, sauf avec *nosotros* et *vosotros*.",
+        verbe: { v: "encontrar", d: "ue", sens: "trouver", fr: ["je trouve", "tu trouves", "il, elle trouve", "nous trouvons", "vous trouvez", "ils, elles trouvent"] },
+        exemples: [
+          ["No encuentro las llaves.", "Je ne trouve pas les clés."],
+          ["Están dentro de la mochila.", "Elles sont dans le sac."],
+          ["El supermercado está cerca de casa.", "Le supermarché est près de la maison."],
+        ] },
+    ],
+    piege: "« Je ne trouve pas » : **no encuentro**, pas ~~no encontro~~.",
+  },
+  "U13-L5": {
+    sert: "Pour raconter qui a donné quoi, et finir l'histoire.",
+    points: [
+      { titre: "1. dar", texte: "Un verbe en *‑ar*, mais avec les terminaisons de *comer*. Et sans accent.",
+        verbe: { v: "dar", t: "ps", sens: "donner", fr: ["j'ai donné", "tu as donné", "il, elle a donné", "nous avons donné", "vous avez donné", "ils, elles ont donné"] } },
+      { titre: "2. Mettre l'histoire dans l'ordre",
+        lignes: [["**primero**", "d'abord"], ["**luego**, **después**", "ensuite"], ["**por eso**", "c'est pour ça"], ["**al final**", "à la fin"]],
+        exemples: [
+          ["El vecino me devolvió las llaves.", "Le voisin m'a rendu les clés."],
+          ["Le di las gracias.", "Je l'ai remercié."],
+          ["Tuve un atasco; por eso llegué tarde.", "J'ai eu un embouteillage, c'est pour ça que je suis arrivé en retard."],
+        ] },
+    ],
+    piege: "« Il a donné » : **dio**, sans accent. Pas ~~dó~~, pas ~~dió~~.",
+  },
+  "U13-L6": {
+    sert: "Pour raconter une petite histoire du quotidien.",
+    points: [
+      { titre: "1. Les irréguliers, d'un coup d'œil", texte: "Avec *yo*. Aucun n'a d'accent.",
+        lignes: [["ir → **fui**", "je suis allé"], ["ser → **fui**", "j'ai été"], ["tener → **tuve**", "j'ai eu"], ["estar → **estuve**", "j'ai été, je suis resté"], ["hacer → **hice**", "j'ai fait"], ["poder → **pude**", "j'ai pu"], ["poner → **puse**", "j'ai mis"], ["venir → **vine**", "je suis venu"], ["decir → **dije**", "j'ai dit"], ["querer → **quise**", "j'ai voulu"], ["dar → **di**", "j'ai donné"]] },
+      { titre: "2. reírse", texte: "Il change comme *pedir* : **se rió** (il a ri), **se rieron** (ils ont ri).",
+        exemples: [
+          ["Primero Dorian se escondió.", "D'abord, Dorian s'est caché."],
+          ["Al final lo encontramos.", "À la fin, on l'a trouvé."],
+          ["¡Qué gracioso! Nos reímos mucho.", "C'était drôle ! On a beaucoup ri."],
+        ] },
+    ],
+    piege: "« Je me suis caché » : **me escondí**, avec *me*. Sans *me*, ça veut dire « j'ai caché » quelque chose.",
+  },
+  "U14-L4": {
+    sert: "Pour décrire un lieu d'avant.",
+    points: [
+      { titre: "L'imparfait du décor",
+        lignes: [["**había** un jardín", "il y avait un jardin"], ["**hacía** buen tiempo", "il faisait beau"], ["**estaba** cerca del río", "c'était près de la rivière"]],
+        apres: "**había** ne change jamais, comme *hay* : *había un árbol*, *había muchos árboles*.",
+        exemples: [
+          ["Había un jardín con un árbol.", "Il y avait un jardin avec un arbre."],
+          ["¿Teníais perro?", "Vous aviez un chien ?"],
+          ["La casa estaba en el campo.", "La maison était à la campagne."],
+        ] },
+      { titre: "Un r ou deux",
+        deux: [
+          { nom: "perro", texte: "rr roulé : le chien", ex: [["Tenía un perro.", "J'avais un chien."]] },
+          { nom: "pero", texte: "r court : mais", ex: [["Pero era pequeño.", "Mais il était petit."]] },
+        ] },
+    ],
+    piege: "« Il y avait des arbres » : **había árboles**, pas ~~habían árboles~~.",
+  },
+  "U14-L6": {
+    sert: "Pour comparer avant et maintenant.",
+    points: [
+      { titre: "1. antes, ahora",
+        deux: [
+          { nom: "antes", texte: "l'imparfait", ex: [["Antes vivía en Francia.", "Avant, je vivais en France."]] },
+          { nom: "ahora", texte: "le présent", ex: [["Ahora vivo en Huesca.", "Maintenant, je vis à Huesca."]] },
+        ] },
+      { titre: "2. soler + infinitif = avoir l'habitude de", texte: "Le o devient **ue** au présent.",
+        lignes: [["**suelo** cenar tarde", "d'habitude, je dîne tard"], ["**solía** cenar pronto", "avant, je dînais tôt"]],
+        exemples: [
+          ["Suelo ir al gimnasio a mediodía.", "D'habitude, je vais à la salle à midi."],
+          ["¿Echas de menos Francia?", "La France te manque ?"],
+          ["Ya me he acostumbrado.", "Je me suis habitué maintenant."],
+        ] },
+    ],
+    piege: "« Tu me manques » : **te echo de menos**. C'est moi qui fais l'action, à l'inverse du français.",
+  },
+  "U16-L2": {
+    sert: "Pour dire ce que tu comptes faire, et ce dont tu as envie.",
+    points: [
+      { titre: "1. pensar + infinitif = compter faire", texte: "Sans petit mot entre les deux. Le e devient **ie**.",
+        verbe: { v: "pensar", d: "ie", sens: "penser, compter faire", fr: ["je pense", "tu penses", "il, elle pense", "nous pensons", "vous pensez", "ils, elles pensent"] } },
+      { titre: "2. querer, tener ganas de + infinitif",
+        lignes: [["**quiero** salir", "je veux sortir"], ["**tengo ganas de** salir", "j'ai envie de sortir"], ["tengo **muchas ganas**", "j'en ai très envie"]],
+        exemples: [
+          ["¿Qué piensas hacer este finde?", "Qu'est-ce que tu comptes faire ce week-end ?"],
+          ["Pienso ir a Francia.", "Je compte aller en France."],
+          ["Tengo ganas de ver a mi familia.", "J'ai envie de voir ma famille."],
+        ] },
+    ],
+    piege: "« Je compte aller » : **pienso ir**, pas ~~pienso de ir~~, pas ~~pienso a ir~~.",
+  },
+  "U16-L3": {
+    sert: "Pour situer un projet : dans un mois, l'année prochaine.",
+    points: [
+      { titre: "1. dentro de + durée = dans",
+        lignes: [["**dentro de** dos semanas", "dans deux semaines"], ["**dentro de** un mes", "dans un mois"]],
+        apres: "Avec un lieu, c'est « à l'intérieur de » : *dentro de la mochila*." },
+      { titre: "2. Les autres repères",
+        lignes: [["**pasado mañana**", "après-demain"], ["el año **que viene**", "l'année prochaine"], ["el **próximo** lunes", "lundi prochain"], ["**a principios de** mayo", "début mai"], ["**a finales de** junio", "fin juin"]],
+        exemples: [
+          ["Vamos a Francia dentro de un mes.", "Nous allons en France dans un mois."],
+          ["¿Qué vas a hacer el mes que viene?", "Qu'est-ce que tu vas faire le mois prochain ?"],
+          ["El cole termina a finales de junio.", "L'école finit fin juin."],
+        ] },
+    ],
+    piege: "« Dans deux semaines » : **dentro de dos semanas**, pas ~~en dos semanas~~. *en dos semanas*, c'est le temps qu'il faut.",
+  },
+  "U16-L4": {
+    sert: "Pour parler de plus tard : un jour, je ferai…",
+    points: [
+      { titre: "1. Le futur", texte: "L'infinitif entier, plus la terminaison. Les mêmes pour les trois groupes.",
+        verbe: { v: "vivir", t: "fut", sens: "vivre", fr: ["je vivrai", "tu vivras", "il, elle vivra", "nous vivrons", "vous vivrez", "ils, elles vivront"] },
+        apres: "Un accent partout, sauf avec *nosotros*." },
+      { titre: "2. ir a, ou le futur",
+        deux: [
+          { nom: "voy a hablar", texte: "décidé, proche", ex: [["Mañana voy a hablar con ella.", "Demain, je vais lui parler."]] },
+          { nom: "hablaré", texte: "plus loin, ou moins sûr", ex: [["Algún día hablaré con ella.", "Un jour, je lui parlerai."]] },
+        ],
+        exemples: [
+          ["Algún día hablaré muy bien español.", "Un jour, je parlerai très bien espagnol."],
+          ["¿Dónde viviremos?", "Où est-ce que nous vivrons ?"],
+          ["Seguramente cenaremos tarde.", "Nous dînerons sûrement tard."],
+        ] },
+    ],
+    piege: "On garde tout l'infinitif : **comeré**, **viviré**. Pas ~~comré~~, pas ~~vivré~~.",
+  },
+  "U16-L5": {
+    sert: "Pour parler de tes projets avec les verbes les plus courants.",
+    points: [
+      { titre: "Les irréguliers du futur", texte: "Les terminaisons ne changent pas, seulement le début.",
+        verbe: { v: "tener", t: "fut", sens: "avoir", fr: ["j'aurai", "tu auras", "il, elle aura", "nous aurons", "vous aurez", "ils, elles auront"] },
+        lignes: [["hacer → **haré**", "je ferai"], ["poder → **podré**", "je pourrai"], ["salir → **saldré**", "je sortirai"], ["venir → **vendré**", "je viendrai"], ["decir → **diré**", "je dirai"], ["hay → **habrá**", "il y aura"]],
+        exemples: [
+          ["El año que viene tendré más tiempo.", "L'année prochaine, j'aurai plus de temps."],
+          ["¿Cuándo harás el examen?", "Quand est-ce que tu passeras l'examen ?"],
+          ["Si estudias, aprobarás.", "Si tu travailles, tu réussiras."],
+        ] },
+    ],
+    piege: "Après *si*, le présent, comme en français : **si tengo tiempo, iré**. Pas ~~si tendré tiempo~~.",
+  },
+  "U17-L1": {
+    sert: "Pour demander très poliment.",
+    points: [
+      { titre: "Le conditionnel", texte: "L'infinitif, plus **‑ía**. *poder* perd son e.",
+        verbe: { v: "poder", t: "cond", sens: "pouvoir", fr: ["je pourrais", "tu pourrais", "il, elle pourrait", "nous pourrions", "vous pourriez", "ils, elles pourraient"] },
+        lignes: [["**me gustaría** pedir…", "j'aimerais demander…"]],
+        apres: "Avec *usted* : **¿podría ayudarme?**",
+        exemples: [
+          ["Disculpe, ¿podría ayudarme?", "Excusez-moi, pourriez-vous m'aider ?"],
+          ["Me gustaría pedir información.", "J'aimerais demander des renseignements."],
+          ["Tengo una duda.", "J'ai une question."],
+        ] },
+    ],
+    piege: "« J'ai une question » : **tengo una duda**, ou **una pregunta**. Pas ~~tengo una cuestión~~.",
+  },
+  "U17-L2": {
+    sert: "Pour savoir s'il faut un rendez-vous.",
+    points: [
+      { titre: "1. hace falta = il faut", texte: "Suivi d'un nom ou d'un infinitif.",
+        lignes: [["**hace falta** cita", "il faut un rendez-vous"], ["**no hace falta** venir", "pas besoin de venir"]] },
+      { titre: "2. se puede = on peut",
+        lignes: [["**se puede** pagar aquí", "on peut payer ici"]],
+        exemples: [
+          ["¿Hace falta cita previa?", "Il faut un rendez-vous ?"],
+          ["¿Se puede reservar por internet?", "On peut réserver par internet ?"],
+          ["No hace falta traer nada.", "Il n'y a rien besoin d'apporter."],
+        ] },
+    ],
+    piege: "« Il faut un rendez-vous » : **hace falta cita**, pas ~~hay que cita~~. *hay que* veut toujours un verbe.",
+  },
+  "U17-L3": {
+    sert: "Pour demander ce que tu devrais apporter.",
+    points: [
+      { titre: "debería, ou tengo que",
+        deux: [
+          { nom: "debería", texte: "je devrais : un conseil", ex: [["Debería pedir cita.", "Je devrais prendre rendez-vous."]] },
+          { nom: "tengo que", texte: "je dois : c'est obligé", ex: [["Tengo que traer el NIE.", "Je dois apporter le NIE."]] },
+        ],
+        apres: "*debería* est le conditionnel de *deber*. *yo* et *usted* ont la même forme.",
+        exemples: [
+          ["¿Qué documentos debería traer?", "Quels documents je devrais apporter ?"],
+          ["Me gustaría pedir un certificado.", "J'aimerais demander un certificat."],
+          ["Deberías ir al ayuntamiento.", "Tu devrais aller à la mairie."],
+        ] },
+    ],
+    piege: "Directement l'infinitif : **debería traer**, pas ~~debería de traer~~ ni ~~debería que traer~~.",
+  },
+  "U17-L4": {
+    sert: "Pour faire la demande la plus polie.",
+    points: [
+      { titre: "¿Le importaría + infinitif?", texte: "« Est-ce que ça vous dérangerait de… ? » Il marche comme *gustar*.",
+        lignes: [["¿**Le importaría** repetir?", "ça vous gênerait de répéter ?"], ["¿**Te importaría** venir?", "ça te gênerait de venir ?"]],
+        apres: "Attention à la réponse : **No, claro** veut dire « pas du tout », donc c'est d'accord.",
+        exemples: [
+          ["¿Le importaría darme un justificante?", "Ça vous dérangerait de me donner un justificatif ?"],
+          ["Ya he rellenado el formulario.", "J'ai déjà rempli le formulaire."],
+          ["¿Lo escribo en mayúsculas?", "Je l'écris en majuscules ?"],
+        ] },
+    ],
+    piege: "Sans *de* : **¿le importaría darme…?**, pas ~~¿le importaría de darme…?~~",
+  },
+  "U17-L5": {
+    sert: "Pour faire la queue et parler au guichet.",
+    points: [
+      { titre: "1. usted, du début à la fin", texte: "Le verbe comme avec *él* ou *ella*, et **su** pour « votre ».",
+        lignes: [["¿**Tiene su** NIE?", "vous avez votre NIE ?"], ["¿**Me dice su** nombre?", "vous me dites votre nom ?"]] },
+      { titre: "2. Les ordres polis, à reconnaître",
+        lignes: [["**Pase**.", "Entrez, avancez."], ["**Siéntese**.", "Asseyez-vous."], ["**Espere** un momento.", "Attendez un instant."]],
+        exemples: [
+          ["Perdone, ¿quién es el último?", "Excusez-moi, qui est le dernier ?"],
+          ["Espere su turno, por favor.", "Attendez votre tour, s'il vous plaît."],
+          ["¿Esta es la cola para pagar?", "C'est la queue pour payer ?"],
+        ] },
+    ],
+    piege: "Ne mélange pas : **¿tiene su NIE?**, pas ~~¿tiene tu NIE?~~",
+  },
+  "U17-L6": {
+    sert: "Pour la banque et la poste, sans bloquer.",
+    points: [
+      { titre: "Tes formules polies", texte: "Apprends le début de phrase, et change seulement la fin.",
+        lignes: [["**¿Podría** darme…?", "pourriez-vous me donner… ?"], ["**Me gustaría**…", "j'aimerais…"], ["**¿Le importaría**…?", "ça vous gênerait de… ?"], ["**¿Hace falta**…?", "il faut… ?"], ["**¿Debería**…?", "je devrais… ?"]],
+        exemples: [
+          ["Me gustaría recoger un paquete.", "J'aimerais récupérer un colis."],
+          ["¿Podría darme el recibo?", "Pourriez-vous me donner le reçu ?"],
+          ["¿A qué hora cierra el banco?", "À quelle heure ferme la banque ?"],
+        ] },
+    ],
+    piege: "**el banco**, au masculin : c'est la banque, et aussi le banc. Et **Correos** se dit sans article.",
+  },
+  "U18-L1": {
+    sert: "Pour décrocher, et demander quelqu'un au téléphone.",
+    points: [
+      { titre: "Les phrases du téléphone",
+        lignes: [["**¿Diga?** · **¿Sí?**", "allô ?"], ["**Soy** Kevin.", "c'est Kevin"], ["**¿Está** Blanca?", "Blanca est là ?"], ["**¿De parte de quién?**", "de la part de qui ?"], ["**Un momento.**", "un instant"]],
+        apres: "Pour un mauvais numéro : **se ha equivocado**, vous vous êtes trompé.",
+        exemples: [
+          ["Hola, soy Kevin. ¿Está Blanca?", "Bonjour, c'est Kevin. Blanca est là ?"],
+          ["Sí, un momento, por favor.", "Oui, un instant, s'il vous plaît."],
+          ["Lo siento, se ha equivocado de número.", "Désolé, vous vous êtes trompé de numéro."],
+        ] },
+    ],
+    piege: "« C'est Kevin » : **soy Kevin**, pas ~~es Kevin~~. En espagnol, on dit « je suis ».",
+  },
+  "U18-L2": {
+    sert: "Pour réagir quand ça coupe.",
+    points: [
+      { titre: "1. volver a + infinitif = refaire", texte: "C'est notre « re‑ » : rappeler, redire, refaire.",
+        lignes: [["te **vuelvo a llamar**", "je te rappelle"], ["¿puedes **volver a decirlo**?", "tu peux le redire ?"]] },
+      { titre: "2. colgar", texte: "Le o devient **ue**, comme *poder*.",
+        verbe: { v: "colgar", d: "ue", sens: "raccrocher", fr: ["je raccroche", "tu raccroches", "il, elle raccroche", "nous raccrochons", "vous raccrochez", "ils, elles raccrochent"] },
+        exemples: [
+          ["No se oye bien.", "On n'entend pas bien."],
+          ["Cuelgo y te vuelvo a llamar.", "Je raccroche et je te rappelle."],
+          ["No tengo cobertura.", "Je n'ai pas de réseau."],
+        ] },
+    ],
+    piege: "N'oublie pas le **a** : **vuelvo a llamar**, pas ~~vuelvo llamar~~.",
+  },
+  "U18-L3": {
+    sert: "Pour dire à qui tu écris ou tu réponds.",
+    points: [
+      { titre: "le, les = lui, leur",
+        lignes: [["**le** mando un audio", "je lui envoie un vocal"], ["**les** contesto", "je leur réponds"]],
+        apres: "**le** pour un homme ou pour une femme." },
+      { titre: "On dit aussi la personne", texte: "Comme avec *gustar* : on garde *le* ou *les*, même si la personne est nommée.",
+        exemples: [
+          ["Le mando un mensaje a Blanca.", "J'envoie un message à Blanca."],
+          ["Les contesto a los padres del cole.", "Je réponds aux parents de l'école."],
+          ["¿Le has escrito a la tutora?", "Tu as écrit à la maîtresse ?"],
+        ] },
+    ],
+    piege: "« À eux » : **les**, pas ~~leur~~ ni ~~los~~. **Les contesto** = je leur réponds.",
+  },
+  "U18-L4": {
+    sert: "Pour dire « je la lui envoie ».",
+    points: [
+      { titre: "le + lo = se lo", texte: "Deux petits mots ensemble : d'abord la personne, puis la chose. Devant *lo, la, los, las*, *le* et *les* deviennent **se**.",
+        lignes: [["el enlace → **se lo** mando", "je le lui envoie"], ["la foto → **se la** mando", "je la lui envoie"], ["los audios → **se los** mando", "je les lui envoie"], ["las fotos → **se las** mando", "je les lui envoie"]],
+        apres: "Avec *me* et *te*, rien ne change : **te lo mando**, je te l'envoie.",
+        exemples: [
+          ["¿La foto? Se la mando al abuelo.", "La photo ? Je l'envoie au grand-père."],
+          ["¿El aviso? Se lo reenvío a Blanca.", "L'avis ? Je le transfère à Blanca."],
+          ["¿Me lo mandas, por favor?", "Tu me l'envoies, s'il te plaît ?"],
+        ] },
+    ],
+    piege: "**se lo mando**, pas ~~le lo mando~~. Et la personne vient en premier, à l'inverse de « je le lui envoie ».",
+  },
+  "U18-L5": {
+    sert: "Pour transmettre ce que quelqu'un a dit.",
+    points: [
+      { titre: "dice que, pregunta si",
+        lignes: [["**dice que** llega tarde", "il dit qu'il arrive en retard"], ["**pregunta si** cenamos", "il demande si on dîne"]],
+        apres: "La personne change, comme en français : « *llego* tarde » devient **dice que llega tarde**.",
+        exemples: [
+          ["Ha llamado tu padre.", "Ton père a appelé."],
+          ["Dice que llega a las ocho.", "Il dit qu'il arrive à huit heures."],
+          ["Pregunta si confirmamos la cita.", "Elle demande si on confirme le rendez-vous."],
+        ] },
+    ],
+    piege: "« Demander si », c'est **preguntar si**. *pedir*, c'est demander une chose : *pedir agua*.",
+  },
+  "U19-L1": {
+    sert: "Pour dire depuis combien de temps tu fais quelque chose.",
+    points: [
+      { titre: "llevar + durée + gérondif", texte: "« Ça fait deux ans que je… » : en espagnol, on « porte » la durée.",
+        lignes: [["**llevo** dos años **entrenando**", "je m'entraîne depuis deux ans"], ["**llevo** una hora **esperando**", "j'attends depuis une heure"]],
+        apres: "Même sens que *hace dos años que entreno*.",
+        exemples: [
+          ["¿Cuánto tiempo llevas esperando?", "Ça fait combien de temps que tu attends ?"],
+          ["Llevo una hora haciendo pesas.", "Ça fait une heure que je fais de la muscu."],
+          ["Hoy tengo agujetas.", "Aujourd'hui, j'ai des courbatures."],
+        ] },
+    ],
+    piege: "Pas de *desde* ni de *por* : **llevo dos años entrenando**, pas ~~llevo desde dos años entrenando~~.",
+  },
+  "U19-L2": {
+    sert: "Pour donner un conseil valable pour tous.",
+    points: [
+      { titre: "hay que, ou tengo que",
+        deux: [
+          { nom: "hay que", texte: "il faut : pour tout le monde", ex: [["Hay que estirar.", "Il faut s'étirer."]] },
+          { nom: "tengo que", texte: "je dois : pour moi", ex: [["Tengo que estirar.", "Je dois m'étirer."]] },
+        ],
+        apres: "**hay que** ne change jamais.",
+        exemples: [
+          ["Hay que comer sano.", "Il faut manger sain."],
+          ["No hay que hacerse daño.", "Il ne faut pas se faire mal."],
+          ["Me duele la espalda, tengo que descansar.", "J'ai mal au dos, je dois me reposer."],
+        ] },
+    ],
+    piege: "**hay que** + infinitif : **hay que estirar**, pas ~~hay que estiro~~, pas ~~hay de estirar~~.",
+  },
+  "U19-L3": {
+    sert: "Pour dire assez, trop, pas du tout.",
+    points: [
+      { titre: "1. Trop : demasiado s'accorde",
+        lignes: [["**demasiado** pan", "trop de pain"], ["**demasiada** sal", "trop de sel"], ["**demasiados** huevos", "trop d'œufs"], ["**demasiadas** galletas", "trop de biscuits"]] },
+      { titre: "2. Assez : bastante, suficiente", texte: "Ils prennent seulement un s au pluriel.",
+        lignes: [["**bastante** pan", "pas mal de pain"], ["**bastantes** huevos", "pas mal d'œufs"], ["**suficiente** agua", "assez d'eau"], ["**nada de** azúcar", "pas du tout de sucre"]],
+        exemples: [
+          ["Como demasiado pan.", "Je mange trop de pain."],
+          ["¿Comes bastantes legumbres?", "Tu manges assez de légumes secs ?"],
+          ["No como nada de azúcar.", "Je ne mange pas du tout de sucre."],
+        ] },
+    ],
+    piege: "Sans *de* après *demasiado* : **demasiado pan**, pas ~~demasiado de pan~~.",
+  },
+  "U19-L4": {
+    sert: "Pour expliquer comment on prépare un plat.",
+    points: [
+      { titre: "1. La recette : se + verbe", texte: "« On coupe, on épluche ». Au pluriel si la chose est au pluriel.",
+        lignes: [["**se corta** el pan", "on coupe le pain"], ["**se cortan** los huevos", "on coupe les œufs"]] },
+      { titre: "2. Deux verbes qui changent",
+        lignes: [["freír → **se fríe**, **se fríen**", "on fait frire"], ["hervir → el agua **hierve**", "l'eau bout"]],
+        exemples: [
+          ["Primero se pelan las patatas.", "D'abord, on épluche les pommes de terre."],
+          ["Se mezclan los huevos.", "On mélange les œufs."],
+          ["Se fríen en aceite de oliva.", "On les fait frire dans l'huile d'olive."],
+        ] },
+    ],
+    piege: "Pluriel avec pluriel : **se pelan las patatas**, pas ~~se pela las patatas~~.",
+  },
+  "U19-L5": {
+    sert: "Pour suivre une recette avec les quantités.",
+    points: [
+      { titre: "1. Les nombres de 100 à 1000",
+        reperes: [["100", "**cien**"], ["120", "**ciento** veinte"], ["200", "**doscientos**"], ["500", "**quinientos**"], ["700", "**setecientos**"], ["900", "**novecientos**"], ["1000", "**mil**"]],
+        apres: "De 200 à 900, ils s'accordent : *doscientos gramos*, **doscientas personas**." },
+      { titre: "2. Les quantités",
+        lignes: [["**medio** kilo", "un demi-kilo"], ["**un cuarto de** litro", "un quart de litre"], ["**una cucharada de** aceite", "une cuillerée d'huile"]],
+        exemples: [
+          ["Se añaden quinientos gramos de patatas.", "On ajoute cinq cents grammes de pommes de terre."],
+          ["Se pone todo en la sartén.", "On met tout dans la poêle."],
+          ["Al final se añade la sal.", "À la fin, on ajoute le sel."],
+        ] },
+    ],
+    piege: "500, 700 et 900 sont irréguliers : **quinientos**, pas ~~cincocientos~~. Et « mille », c'est **mil**, pas ~~un mil~~.",
+  },
+  "U20-L1": {
+    sert: "Pour donner ton avis, et demander celui de l'autre.",
+    points: [
+      { titre: "1. Donner son avis",
+        lignes: [["**creo que** es caro", "je crois que c'est cher"], ["**me parece** caro", "je trouve ça cher"], ["**me parece que** sí", "il me semble que oui"]] },
+      { titre: "2. ¿Qué te parece?", texte: "*parecer* marche comme *gustar* : il suit la chose.",
+        lignes: [["¿Qué te **parece** el hotel?", "tu trouves l'hôtel comment ?"], ["¿Qué te **parecen** los zapatos?", "et les chaussures ?"]],
+        exemples: [
+          ["¿Qué te parece el restaurante?", "Tu trouves le restaurant comment ?"],
+          ["Sinceramente, me parece muy bueno.", "Franchement, je le trouve très bon."],
+          ["Creo que vamos a volver.", "Je crois que nous allons revenir."],
+        ] },
+    ],
+    piege: "« Je trouve ça cher » : **me parece caro**, pas ~~encuentro caro~~.",
+  },
+  "U20-L2": {
+    sert: "Pour dire que tu es d'accord, ou pas.",
+    points: [
+      { titre: "1. Les formules",
+        lignes: [["**estoy de acuerdo**", "je suis d'accord"], ["**tienes razón**", "tu as raison"], ["**depende**", "ça dépend"]] },
+      { titre: "2. Après para, con, de…",
+        lignes: [["para **mí**, para **ti**", "pour moi, pour toi"], ["**conmigo**, **contigo**", "avec moi, avec toi"], ["con **él**, con **ella**", "avec lui, avec elle"], ["para **nosotros**", "pour nous"]],
+        exemples: [
+          ["Tienes razón, Blanca.", "Tu as raison, Blanca."],
+          ["No estoy de acuerdo contigo.", "Je ne suis pas d'accord avec toi."],
+          ["Para mí no es tan fácil.", "Pour moi, ce n'est pas si facile."],
+        ] },
+    ],
+    piege: "« D'accord » va avec *estar* : **estoy de acuerdo**, pas ~~soy de acuerdo~~. Et **contigo**, pas ~~con ti~~.",
+  },
+  "U20-L3": {
+    sert: "Pour comparer deux villes, deux pays, deux choses.",
+    points: [
+      { titre: "1. Plus, moins, aussi",
+        lignes: [["**más** grande **que**", "plus grand que"], ["**menos** caro **que**", "moins cher que"], ["**tan** grande **como**", "aussi grand que"]] },
+      { titre: "2. Autant de : il s'accorde",
+        lignes: [["**tanto** trabajo **como** tú", "autant de travail que toi"], ["**tanta** gente **como** aquí", "autant de monde qu'ici"]],
+        exemples: [
+          ["En España se cena más tarde que en Francia.", "En Espagne, on dîne plus tard qu'en France."],
+          ["Huesca es más pequeña que Zaragoza.", "Huesca est plus petite que Saragosse."],
+          ["No es tan caro como allí.", "Ce n'est pas aussi cher que là-bas."],
+        ] },
+    ],
+    piege: "« Aussi… que » : **tan grande como**, pas ~~tan grande que~~.",
+  },
+  "U20-L4": {
+    sert: "Pour dire mieux, pire, plus grand, plus jeune.",
+    points: [
+      { titre: "Les quatre irréguliers", texte: "Comme « meilleur » et « pire » : sans *más*.",
+        lignes: [["**mejor que**", "meilleur que, mieux que"], ["**peor que**", "pire que, moins bien que"], ["**mayor que**", "plus âgé que"], ["**menor que**", "plus jeune que"]],
+        apres: "Au pluriel : *mejores*, *peores*, *mayores*, *menores*.",
+        exemples: [
+          ["Dorian es mayor que Léo.", "Dorian est plus âgé que Léo."],
+          ["Este hotel es mejor que el otro.", "Cet hôtel est meilleur que l'autre."],
+          ["Merece la pena.", "Ça vaut la peine."],
+        ] },
+    ],
+    piege: "« Meilleur » : **mejor**, pas ~~más bueno~~, et jamais ~~más mejor~~.",
+  },
+  "U20-L5": {
+    sert: "Pour dire le plus… et très très…",
+    points: [
+      { titre: "1. el más… de", texte: "L'article se met une seule fois, devant le nom.",
+        lignes: [["**el** bar **más** famoso **de** Huesca", "le bar le plus connu de Huesca"], ["**la mejor** película **del** mundo", "le meilleur film du monde"]] },
+      { titre: "2. ‑ísimo = très très", texte: "On enlève la dernière voyelle, on ajoute **‑ísimo**, et on accorde.",
+        lignes: [["caro → **carísimo**", "très très cher"], ["rico → **riquísimo**", "délicieux"]],
+        apres: "Dans **riquísimo**, le c devient qu, pour garder le même son.",
+        exemples: [
+          ["Es el bar más famoso de Huesca.", "C'est le bar le plus célèbre de Huesca."],
+          ["¡Las tapas están buenísimas!", "Les tapas sont super bonnes !"],
+          ["Es la película más horrible del año.", "C'est le film le plus horrible de l'année."],
+        ] },
+    ],
+    piege: "Un seul article : **el bar más famoso**, pas ~~el bar el más famoso~~.",
+  },
+  "U20-L6": {
+    sert: "Pour construire un avis avec plusieurs idées.",
+    points: [
+      { titre: "Les mots qui relient",
+        lignes: [["**por un lado**…", "d'un côté…"], ["**por otro lado**…", "d'un autre côté…"], ["**además**", "en plus"], ["**en cambio**", "par contre"], ["**sin embargo**", "pourtant"], ["**por ejemplo**", "par exemple"]],
+        exemples: [
+          ["Huesca es pequeña; sin embargo, tiene de todo.", "Huesca est petite, pourtant il y a tout."],
+          ["Además, la montaña está muy cerca.", "En plus, la montagne est tout près."],
+          ["En Francia se cena pronto; en cambio, aquí se cena tarde.", "En France, on dîne tôt ; par contre, ici, on dîne tard."],
+        ] },
+    ],
+    piege: "**en cambio** compare deux choses. **sin embargo** annonce une surprise. Pour un simple « mais », garde **pero**.",
+  },
+  "U21-L1": {
+    sert: "Pour ne plus te perdre dans les petits mots qui remplissent.",
+    points: [
+      { titre: "1. Ils donnent du temps, pas du sens", texte: "Quand tu les entends, laisse-les passer. Écoute le verbe et les noms.",
+        lignes: [["**bueno**…", "bon…"], ["**pues**…", "eh bien…"], ["**o sea**…", "c'est-à-dire, donc…"], ["¿**sabes**?", "tu vois ?"]] },
+      { titre: "2. es que = c'est que", texte: "Lui, il est utile : il annonce une excuse ou une explication.",
+        exemples: [
+          ["Es que hoy no puedo.", "C'est que je ne peux pas aujourd'hui."],
+          ["Pues no sé, ¿qué quieres hacer?", "Ben, je ne sais pas, tu veux faire quoi ?"],
+          ["Bueno, nos vemos mañana.", "Bon, on se voit demain."],
+        ] },
+    ],
+    piege: "**pues** n'est pas « puis ». Pour « puis », c'est **luego** ou **después**.",
+  },
+  "U21-L2": {
+    sert: "Pour comprendre l'argot des amis.",
+    points: [
+      { titre: "1. molar = kiffer", texte: "Il marche comme *gustar* : la chose plaît à quelqu'un.",
+        lignes: [["me **mola** este bar", "j'adore ce bar"], ["¿te **molan**?", "ils te plaisent ?"]] },
+      { titre: "2. Les autres",
+        lignes: [["**flipo** con esto", "j'hallucine"], ["**currar**", "bosser"], ["¡qué **guay**!", "trop bien !"], ["¡**tío**!, ¡**tía**!", "mec !, meuf !"]],
+        exemples: [
+          ["¿Te mola este sitio?", "Il te plaît, cet endroit ?"],
+          ["Mañana hay que currar.", "Demain, il faut bosser."],
+          ["¡Qué rollo!", "Quelle barbe !"],
+        ] },
+    ],
+    piege: "**me mola**, comme **me gusta** : pas ~~yo molo~~. Et garde ces mots pour les amis, jamais à la mairie.",
+  },
+  "U21-L3": {
+    sert: "Pour reconnaître les mots avalés à l'oral.",
+    points: [
+      { titre: "1. Ce que tu entends", texte: "À l'oral, le d disparaît souvent entre deux voyelles. Reconnais-le, mais continue à dire le mot en entier.",
+        lignes: [["**cansado**", "tu entends : cansao"], ["he **terminado**", "tu entends : he terminao"], ["**para** casa", "tu entends : pa' casa"], ["**nada**, **todo**", "tu entends : na', to'"]] },
+      { titre: "2. Les réactions",
+        lignes: [["¡**anda**!", "ça alors !"], ["¡**hombre**!", "mais oui !, bien sûr !"], ["¡**madre mía**!", "oh là là !"], ["¡**qué va**!", "pas du tout !"]],
+        exemples: [
+          ["Vale, nos vemos luego.", "D'accord, on se voit plus tard."],
+          ["¡Hombre, claro que sí!", "Mais oui, bien sûr !"],
+          ["¿Estás cansado? ¡Qué va!", "Tu es fatigué ? Pas du tout !"],
+        ] },
+    ],
+    piege: "**¡qué va!** veut dire non. Rien à voir avec « ça va ».",
+  },
+  "U21-L4": {
+    sert: "Pour comprendre les gens d'ici, en Aragon.",
+    points: [
+      { titre: "1. Les petits mots affectueux", texte: "La terminaison veut dire « petit », mais surtout « gentiment ».",
+        deux: [
+          { nom: "‑ito, ‑ita", texte: "dans toute l'Espagne", ex: [["un momentito", "un petit instant"]] },
+          { nom: "‑ico, ‑ica", texte: "en Aragon", ex: [["un poquico", "un tout petit peu"]] },
+        ] },
+      { titre: "2. Les mots d'ici",
+        lignes: [["**majo**, **maja**", "sympa, gentil"], ["**maño**, **maña**", "Aragonais, et « mon gars »"], ["**el cierzo**", "le vent froid du nord-ouest"]],
+        exemples: [
+          ["¡Qué maja es tu vecina!", "Elle est sympa, ta voisine !"],
+          ["¿Me pones un poquico más?", "Tu m'en mets un tout petit peu plus ?"],
+          ["Hoy hace mucho cierzo.", "Aujourd'hui, il y a beaucoup de cierzo."],
+        ] },
+    ],
+    piege: "**majo** parle du caractère, pas du physique. Pour « beau », c'est **guapo**.",
+  },
+  "U21-L5": {
+    sert: "Pour ne pas paniquer quand tu décroches.",
+    points: [
+      { titre: "1. Trois réflexes, dans l'ordre", texte: "Garde le sujet en tête et devine. Demande un seul mot. Et si tu es perdu, dis-le.",
+        lignes: [["**¿Qué es** el cierzo?", "demander un seul mot"], ["**No me he enterado.**", "je n'ai pas compris"], ["**No lo he pillado.**", "j'ai pas pigé"]] },
+      { titre: "2. enterarse de = comprendre, être au courant",
+        exemples: [
+          ["Perdona, no me he enterado.", "Pardon, je n'ai pas compris."],
+          ["¿Te has enterado de la noticia?", "Tu es au courant de la nouvelle ?"],
+          ["No he pillado el chiste.", "Je n'ai pas compris la blague."],
+        ] },
+    ],
+    piege: "**enterarse** n'a rien à voir avec « enterrer ». Et n'oublie pas le petit mot : **me he enterado**.",
+  },
+  "U22-L1": {
+    sert: "Pour dire « pourvu que… ».",
+    points: [
+      { titre: "1. Le subjonctif : on échange les voyelles", texte: "Pars de *yo* au présent, enlève le o, et change de voyelle.",
+        deux: [
+          { nom: "hablar", texte: "‑ar : un e", ex: [["hable", "que je parle"], ["hables", "que tu parles"], ["hable", "qu'il, elle parle"], ["hablemos", "que nous parlions"], ["habléis", "que vous parliez"], ["hablen", "qu'ils, elles parlent"]] },
+          { nom: "comer", texte: "‑er, ‑ir : un a", ex: [["coma", "que je mange"], ["comas", "que tu manges"], ["coma", "qu'il, elle mange"], ["comamos", "que nous mangions"], ["comáis", "que vous mangiez"], ["coman", "qu'ils, elles mangent"]] },
+        ],
+        apres: "*vivir* fait comme *comer* : **viva**. Ce qui est irrégulier avec *yo* le reste : *tengo* donne **tenga**, *hago* donne **haga**." },
+      { titre: "2. Trois à part, et ojalá",
+        lignes: [["ser → **sea**", "qu'il soit"], ["ir → **vaya**", "qu'il aille"], ["estar → **esté**", "qu'il soit (état, lieu)"]],
+        exemples: [
+          ["Ojalá haga buen tiempo.", "Pourvu qu'il fasse beau."],
+          ["¡Ojalá tengas suerte!", "J'espère que tu auras de la chance !"],
+          ["Ojalá sea verdad.", "Pourvu que ce soit vrai."],
+        ] },
+    ],
+    piege: "Après *ojalá*, jamais le présent normal : **ojalá tengas suerte**, pas ~~ojalá tienes suerte~~.",
+  },
+  "U22-L2": {
+    sert: "Pour dire ce que tu espères, et ce qui te fait peur.",
+    points: [
+      { titre: "Une personne, ou deux ?",
+        deux: [
+          { nom: "espero + infinitif", texte: "la même personne", ex: [["Espero llegar pronto.", "J'espère arriver tôt."]] },
+          { nom: "espero que + subjonctif", texte: "une autre personne", ex: [["Espero que llegues pronto.", "J'espère que tu arriveras tôt."]] },
+        ],
+        apres: "Même règle avec la peur : **tengo miedo de** llegar tarde, **tengo miedo de que** llegues tarde.",
+        exemples: [
+          ["Espero que todo salga bien.", "J'espère que tout se passera bien.", "salga = sorte, se passe"],
+          ["Tengo miedo de que llueva.", "J'ai peur qu'il pleuve."],
+          ["Tranquila, puedes confiar en mí.", "Ne t'inquiète pas, tu peux me faire confiance."],
+        ] },
+    ],
+    piege: "Le français dit « j'espère que tu vas bien », sans subjonctif. L'espagnol le met : **espero que estés bien**, pas ~~espero que estás bien~~.",
+  },
+  "U22-L3": {
+    sert: "Pour dire aux enfants ce que tu veux, et ce que tu ne veux pas.",
+    points: [
+      { titre: "1. quiero que + subjonctif", texte: "Quand c'est quelqu'un d'autre qui fait l'action.",
+        lignes: [["quiero **ayudar**", "je veux aider"], ["quiero que **ayudes**", "je veux que tu aides"]] },
+      { titre: "2. « Ne fais pas » : no + subjonctif", texte: "Tu disais déjà *¡No toques eso!* : voilà d'où ça vient.",
+        lignes: [["¡Toca! → **¡No toques!**", "ne touche pas !"], ["¡Grita! → **¡No grites!**", "ne crie pas !"], ["¡Haz! → **¡No hagas eso!**", "ne fais pas ça !"], ["¡Ve! → **¡No vayas!**", "n'y va pas !"]],
+        exemples: [
+          ["Dorian, quiero que me hagas caso.", "Dorian, je veux que tu m'écoutes."],
+          ["No molestes a Léo.", "N'embête pas Léo."],
+          ["¡No lo toques!", "Ne le touche pas !"],
+        ] },
+    ],
+    piege: "Avec *no*, le petit mot passe devant : **¡no lo toques!**, pas ~~¡no tócalo!~~",
+  },
+  "U22-L4": {
+    sert: "Pour dire ce que tu ressens pour quelqu'un.",
+    points: [
+      { titre: "Un sentiment + que + subjonctif",
+        lignes: [["**me alegro de que** vengas", "je suis content que tu viennes"], ["**siento que** no puedas", "dommage que tu ne puisses pas"], ["**me da rabia que** llueva", "ça m'énerve qu'il pleuve"]],
+        apres: "Si c'est la même personne, l'infinitif : **me alegro de verte**, je suis content de te voir.",
+        exemples: [
+          ["Me alegro de que vengas a la boda.", "Je suis content que tu viennes au mariage."],
+          ["Siento que no puedas venir.", "Je suis désolé que tu ne puisses pas venir."],
+          ["Estoy muy orgulloso de los niños.", "Je suis très fier des enfants."],
+        ] },
+    ],
+    piege: "Garde le **de** : **me alegro de que vengas**, pas ~~me alegro de que vienes~~.",
+  },
+  "U22-L5": {
+    sert: "Pour souhaiter quelque chose à quelqu'un.",
+    points: [
+      { titre: "¡Que + subjonctif!", texte: "« Je te souhaite » est sous-entendu. Comme *¡Que aproveche!*",
+        lignes: [["**¡Que te mejores!**", "remets-toi vite !"], ["**¡Que descanses!**", "repose-toi bien !"], ["¡Que **cumplas** muchos más!", "et plein d'autres anniversaires !"]] },
+      { titre: "À une personne, ou à plusieurs",
+        deux: [
+          { nom: "tú", texte: "à une personne", ex: [["¡Que descanses!", "Dors bien !"]] },
+          { nom: "vosotros", texte: "à plusieurs", ex: [["¡Que descanséis!", "Dormez bien !"]] },
+        ],
+        exemples: [
+          ["Buenas noches, Léo, ¡que descanses!", "Bonne nuit, Léo, dors bien !"],
+          ["¡Que lo paséis bien!", "Amusez-vous bien !"],
+          ["¿Has aprobado? ¡Enhorabuena!", "Tu as réussi ? Félicitations !"],
+        ] },
+    ],
+    piege: "N'oublie pas **que** : **¡Que te mejores!**, pas ~~¡Te mejores!~~",
+  },
+  "U25-L1": {
+    sert: "Pour te corriger et préciser, sans t'arrêter.",
+    points: [
+      { titre: "Les quatre outils",
+        lignes: [["**es decir**, **o sea**", "c'est-à-dire"], ["**mejor dicho**", "ou plutôt : je me corrige"], ["**quiero decir que**…", "je veux dire que…"], ["**me refiero a**…", "je parle de…"]],
+        exemples: [
+          ["Te llamo el lunes, mejor dicho, el martes.", "Je t'appelle lundi, ou plutôt mardi."],
+          ["Me refiero a la reunión de ayer.", "Je parle de la réunion d'hier."],
+          ["Nos vemos el finde, es decir, el sábado.", "On se voit ce week-end, c'est-à-dire samedi."],
+        ] },
+    ],
+    piege: "« Je parle de » : **me refiero a**, avec **a**. Pas ~~me refiero de~~.",
+  },
+  "U25-L2": {
+    sert: "Pour continuer à parler quand un mot te manque.",
+    points: [
+      { titre: "Décris-le au lieu de t'arrêter",
+        lignes: [["es **una cosa que**…", "c'est une chose qui…"], ["es **un sitio donde**…", "c'est un endroit où…"], ["es **una persona que**…", "c'est une personne qui…"], ["es **una especie de**…", "c'est une sorte de…"], ["**sirve para** abrir", "ça sert à ouvrir"]],
+        apres: "**el chisme**, c'est « le truc » : très utile en famille.",
+        exemples: [
+          ["¿Cómo se llama esto?", "Comment ça s'appelle ?"],
+          ["Es una cosa que sirve para abrir botellas.", "C'est une chose qui sert à ouvrir les bouteilles."],
+          ["Ahora no me sale la palabra.", "Le mot ne me vient pas."],
+        ] },
+    ],
+    piege: "« Servir à » : **servir para**, pas ~~servir a~~.",
+  },
+  "U25-L3": {
+    sert: "Pour vérifier que tu as bien compris.",
+    points: [
+      { titre: "1. Demander",
+        lignes: [["**no te sigo**", "je ne te suis pas"], ["**¿qué quieres decir?**", "qu'est-ce que tu veux dire ?"], ["**¿me lo explicas?**", "tu me l'expliques ?"]] },
+      { titre: "2. Redire avec tes mots : o sea que…", texte: "Le meilleur réflexe : si tu t'es trompé, l'autre te corrige.",
+        exemples: [
+          ["Perdona, ¿me lo explicas otra vez?", "Pardon, tu me l'expliques encore une fois ?"],
+          ["O sea que no vienes.", "Donc tu ne viens pas."],
+          ["¿Lo he entendido bien?", "J'ai bien compris ?"],
+        ] },
+    ],
+    piege: "**¿me lo explicas?**, pas ~~¿me explicas lo?~~ Ils vont devant le verbe conjugué, ou collés à l'infinitif : **¿puedes explicármelo?**",
+  },
+  "U25-L4": {
+    sert: "Pour prendre la parole poliment, et changer de sujet.",
+    points: [
+      { titre: "1. Interrompre", texte: "Deux phrases avec le subjonctif : apprends-les en entier.",
+        lignes: [["perdona que te **interrumpa**", "pardon de t'interrompre"], ["antes de que se me **olvide**", "avant que j'oublie"]] },
+      { titre: "2. Changer de sujet, et revenir",
+        lignes: [["**por cierto**, **a propósito**", "au fait, à propos"], ["**cambiando de tema**", "pour changer de sujet"], ["**volviendo a** lo de antes", "pour revenir à avant"]],
+        exemples: [
+          ["Perdona que te interrumpa, tengo una duda.", "Pardon de t'interrompre, j'ai une question."],
+          ["Por cierto, ¿el sábado venís a comer?", "Au fait, vous venez déjeuner samedi ?"],
+          ["Cambiando de tema, ¿qué cenamos hoy?", "Pour changer de sujet, on dîne quoi ce soir ?"],
+        ] },
+    ],
+    piege: "**por cierto** veut dire « au fait », pas « c'est certain ».",
+  },
+  "U25-L5": {
+    sert: "Pour raconter une histoire que les gens écoutent.",
+    points: [
+      { titre: "1. Les mots du conteur",
+        lignes: [["**resulta que**…", "le début : figure-toi que…"], ["**de repente**…", "la surprise : soudain…"], ["**y encima**…", "et en plus…"], ["**menos mal que**…", "heureusement que…"], ["**total, que**…", "la fin : bref…"]] },
+      { titre: "2. Les temps", texte: "Le décor à l'imparfait, l'action au passé d'hier. Et le présent, pour rendre le moment vivant : *y entonces llega…*",
+        exemples: [
+          ["Resulta que el supermercado estaba cerrado.", "Figure-toi que le supermarché était fermé."],
+          ["Y encima empezó a llover.", "Et en plus, il a commencé à pleuvoir."],
+          ["Total, que llegamos tarde.", "Bref, on est arrivés en retard."],
+        ] },
+    ],
+    piege: "**encima** tout seul, c'est « en plus ». **encima de**, c'est « sur ».",
+  },
+  "U25-L6": {
+    sert: "Pour donner ton avis dans un débat, pendant 10 minutes.",
+    points: [
+      { titre: "1. Pour, contre",
+        lignes: [["**desde mi punto** de vista", "de mon point de vue"], ["**estoy a favor de**…", "je suis pour…"], ["**estoy en contra de**…", "je suis contre…"], ["**no es para tanto**", "ce n'est pas si grave"]] },
+      { titre: "2. creo que, no creo que", texte: "Avec *no*, le verbe passe au subjonctif, comme en français.",
+        lignes: [["creo que **es** difícil", "je crois que c'est difficile"], ["no creo que **sea** difícil", "je ne crois pas que ce soit difficile"]],
+        exemples: [
+          ["¿Estás a favor de los deberes?", "Tu es pour les devoirs ?"],
+          ["No creo que sea tan difícil.", "Je ne crois pas que ce soit si difficile."],
+          ["Tranquila, no es para tanto.", "Ne t'inquiète pas, ce n'est pas si grave."],
+        ] },
+    ],
+    piege: "**estoy a favor**, **estoy en contra** : avec *estar*, pas ~~soy a favor~~.",
+  },
 };

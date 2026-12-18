@@ -5,13 +5,13 @@
 // jamais l'état (prof, 18 déc.). « Pas de son maintenant » enlève les 2 phrases d'écoute. « Encore » : une nouvelle série.
 // La logique est dans grammaire.js, les phrases dans grammaire-reserves.js. Rien ne touche à la révision des mots.
 
-import { esc, md, dateCourte, ICONES } from "../ui.js?v=120";
-import { RESERVES } from "../grammaire-reserves.js?v=120";
-import { tirer, jugerLigne, pourquoi, reponses, phraseEntiere, etatGrammaire, nonValidees, aSuivre, ilYA, ETATS, NB_ECRIT } from "../grammaire.js?v=120";
-import { fichesGrammaire, noterGrammaire, dateAlerte } from "../progression.js?v=120";
-import { carnetActuel } from "../carnet.js?v=120";
-import { dire } from "../voix.js?v=120";
-import { vibrer, son } from "../retours.js?v=120";
+import { esc, md, dateCourte, ICONES } from "../ui.js?v=121";
+import { RESERVES } from "../grammaire-reserves.js?v=121";
+import { tirer, jugerLigne, accentCompte, pourquoi, reponses, phraseEntiere, etatGrammaire, nonValidees, aSuivre, ilYA, ETATS, NB_ECRIT } from "../grammaire.js?v=121";
+import { fichesGrammaire, noterGrammaire, dateAlerte } from "../progression.js?v=121";
+import { carnetActuel } from "../carnet.js?v=121";
+import { dire } from "../voix.js?v=121";
+import { vibrer, son } from "../retours.js?v=121";
 
 let s = null; // la série en cours
 
@@ -79,7 +79,7 @@ function ligne(l) {
   return `<li class="pg-ligne${r ? (r.ok ? " ok" : " ko") : ""}">
       <span class="num">${i + 1}</span>
       <span class="phrase" lang="es">${ecouter}${contexte(avant)}${trou(l)}${contexte(apres)}${indice ? ` <span class="pg-indice" lang="fr">(${esc(indice)})</span>` : ""}</span>
-      ${r && !r.ok ? `<p class="pg-pourquoi">${md(pourquoi(ph, r.saisie))}</p>` : ""}
+      ${r && !r.ok ? `<p class="pg-pourquoi">${md(pourquoi(ph, r.saisie, accentCompte(s.lecon)))}</p>` : ""}
     </li>`;
 }
 
@@ -149,7 +149,7 @@ export function verifierGrammaire(ctx) {
   const res = { lignes: {}, phrases: {}, formes: {} };
   for (const { ph, i } of lignes()) {
     const saisie = (s.saisies[i] || "").trim();
-    const j = jugerLigne(ph, saisie);
+    const j = jugerLigne(ph, saisie, accentCompte(s.lecon));
     res.lignes[i] = { saisie, ...j };
     if (!ph.ecouteSeule) res.phrases[ph.cle] = (res.phrases[ph.cle] ?? true) && j.ok;
     if (ph.f && i < NB_ECRIT) res.formes[ph.f] = (res.formes[ph.f] ?? true) && j.ok;

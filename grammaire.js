@@ -13,8 +13,9 @@
 //   dans le carnet) tant qu'aucune série à 80 % ou plus n'a été faite depuis. Le prof peut faire descendre, jamais monter ;
 // - le tirage : les phrases ratées d'abord, puis celles vues il y a le plus longtemps.
 
-import { conjuguer, explicationConjugaison, PERSONNES } from "./controles.js?v=120";
-import { enLettres, MOIS } from "./nombres.js?v=120";
+import { conjuguer, explicationConjugaison, PERSONNES } from "./controles.js?v=121";
+import { enLettres, MOIS } from "./nombres.js?v=121";
+import { rangPlan, debutUnite } from "./position.js?v=121";
 
 export const SEUIL = 0.8;
 export const ECART_ACQUISE = 3;   // jours entre deux séries réussies pour « Acquise »
@@ -162,32 +163,84 @@ export function tirer(reserve, fiches = {}, h = Math.random) {
 }
 
 // ——— la correction d'une ligne ———
-// Juste (l'accent oublié compte juste, comme partout : « accents »), avec la règle à afficher quand c'est faux.
+// Juste (l'accent oublié compte juste : « accents »), avec la règle à afficher quand c'est faux.
 const sansAccents = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const nu = t => String(t || "").toLowerCase().replace(/[¿?¡!.,;:«»"()…]/g, " ").replace(/\s+/g, " ").trim();
-export function jugerLigne(ph, saisie) {
-  const t = nu(saisie);
+// À partir de U12 (dans l'ordre du plan), un accent qui donne une autre forme qui existe compte faux (Kevin, 18 déc.) :
+// « hablo » (je parle) pour « habló » (il a parlé). Seulement ici, jamais dans les cartes. Les autres accents oubliés
+// (« comi », « empezo ») restent justes, avec le rappel « (accent) ».
+export const accentCompte = id => rangPlan(id) >= debutUnite(12);
+// Les formes qui ne diffèrent que par l'accent, avec leur sens. Une nouvelle phrase à partir de U12 : test-grammaire dit s'il en manque.
+const VERBES_ACCENT = { // radical : le sens de [hablo, habló, hablé, hable]
+  habl: ["je parle", "a parlé", "ai parlé", "qu'il parle"],
+  cocin: ["je cuisine", "a cuisiné", "ai cuisiné", "qu'il cuisine"],
+  compr: ["j'achète", "a acheté", "ai acheté", "qu'il achète"],
+  entren: ["je m'entraîne", "s'est entraîné(e)", "me suis entraîné", "qu'il s'entraîne"],
+  llam: ["j'appelle", "a appelé", "ai appelé", "qu'il appelle"],
+  pag: ["je paie", "a payé"],
+  prepar: ["je prépare", "a préparé", "ai préparé", "qu'il prépare"],
+  pregunt: ["je demande", "a demandé", "ai demandé", "qu'il demande"],
+  duch: ["je me douche", "s'est douché(e)", "me suis douché", "qu'il se douche"],
+  enamor: ["je tombe amoureux", "est tombé(e) amoureux(se)", "suis tombé amoureux", "qu'il tombe amoureux"],
+  mud: ["je déménage", "a déménagé", "ai déménagé", "qu'il déménage"],
+  cen: ["je dîne", "a dîné", "ai dîné", "qu'il dîne"],
+  trabaj: ["je travaille", "a travaillé", "ai travaillé", "qu'il travaille"],
+  llev: ["je porte, j'emporte", "a porté, a emporté", "ai porté, ai emporté", "qu'il porte"],
+  levant: ["je me lève", "s'est levé(e)", "me suis levé", "qu'il se lève"],
+};
+export const SENS_ACCENT = {
+  está: "il, elle est", esta: "cette", estás: "tu es", estas: "ces", si: "si", sí: "oui",
+  paso: "je passe", pasó: "ça s'est passé",
+  // L'orthographe change devant le e : pagué, busqué…
+  pagué: "j'ai payé", pague: "qu'il paie", apagué: "j'ai éteint", apague: "qu'il éteigne",
+  busqué: "j'ai cherché", busque: "qu'il cherche", llegué: "je suis arrivé", llegue: "qu'il arrive",
+};
+for (const [r, [je, il, moi, que]] of Object.entries(VERBES_ACCENT)) {
+  SENS_ACCENT[`${r}o`] = je;
+  SENS_ACCENT[`${r}ó`] = `il, elle ${il}`;
+  if (moi) { SENS_ACCENT[`${r}é`] = /^[aeiouh]/.test(moi) ? `j'${moi}` : `je ${moi}`; SENS_ACCENT[`${r}e`] = que; }
+}
+// Le premier mot dont l'accent change le sens : ["hablo", "habló"], sinon null.
+function accentFaux(saisie, bonne) {
+  const a = saisie.split(" "), b = bonne.split(" ");
+  const i = b.findIndex((m, k) => a[k] !== m && SENS_ACCENT[m] && SENS_ACCENT[a[k]] && sansAccents(a[k]) === sansAccents(m));
+  return i < 0 ? null : [a[i], b[i]];
+}
+// strict : accentCompte(leçon). Renvoie { ok, accents (oubli signalé, compté juste), sens (l'accent change le sens : faux) }.
+export function jugerLigne(ph, saisie, strict = false) {
+  const t = nu(saisie).normalize("NFC");
   if (!t) return { ok: false, accents: false };
   if (ph.chiffres) {
     const d = String(saisie).replace(/\D/g, "");
     return { ok: ph.chiffres.includes(d), accents: false };
   }
+  let sens = null;
   for (const r of reponses(ph)) {
     if (nu(r) === t) return { ok: true, accents: false };
-    if (sansAccents(nu(r)) === sansAccents(t)) return { ok: true, accents: true };
+    if (sansAccents(nu(r)) === sansAccents(t)) {
+      const faux = strict && accentFaux(t, nu(r));
+      if (!faux) return { ok: true, accents: true };
+      sens ||= faux;
+    }
   }
-  return { ok: false, accents: false };
+  return sens ? { ok: false, accents: false, sens } : { ok: false, accents: false };
 }
 // La règle sous une ligne ratée : celle de la phrase, sinon l'explication de la conjugaison ; et si la forme tapée
-// est celle d'une autre personne (« vamos » pour ellos) : « *vamos*, c'est *nosotros* ».
-export function pourquoi(ph, saisie) {
+// est celle d'une autre personne (« vamos » pour ellos) : « *vamos*, c'est *nosotros* ». Si seul l'accent est faux : les deux sens.
+export function pourquoi(ph, saisie, strict = false) {
+  const { sens } = jugerLigne(ph, saisie, strict);
+  if (sens) return `L'accent change le sens : **${sens[0]}** = ${SENS_ACCENT[sens[0]]} ; **${sens[1]}** = ${SENS_ACCENT[sens[1]]}.`;
   const plus = ph.aussi ? ` ${ph.aussi}` : "";
   if (ph.expl) return ph.expl + plus;
   if (!ph.v) return plus.trim();
   let texte = explicationConjugaison(ph.v, ph.p, ph.d, ph.t);
-  const t = nu(saisie);
+  const t = nu(saisie).normalize("NFC");
   const autre = t ? PERSONNES.findIndex((_, p) => p !== ph.p && sansAccents(nu(conjuguer(ph.v, p, ph.d, ph.t))) === sansAccents(t)) : -1;
-  if (autre >= 0) texte += ` *${saisie.trim()}*, c'est *${PERSONNES[autre]}*.`;
+  // « hablo » tapé pour « hablé » : c'est « je parle », pas *él* (habló).
+  if (strict && autre >= 0 && accentFaux(t, nu(conjuguer(ph.v, autre, ph.d, ph.t)))) {
+    const mot = t.split(" ").at(-1);
+    texte += ` *${mot}* = ${SENS_ACCENT[mot]}.`;
+  } else if (autre >= 0) texte += ` *${saisie.trim()}*, c'est *${PERSONNES[autre]}*.`;
   return texte + plus;
 }
 

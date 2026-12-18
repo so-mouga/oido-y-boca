@@ -137,6 +137,34 @@ egal(G.jugerLigne({ fr: "___", v: "ir", p: 4 }, "vais").ok, true, "ir, vosotros"
 egal(G.jugerLigne({ fr: "___", es: ["está"] }, "esta"), { ok: true, accents: true }, "l'accent oublié compte juste, signalé");
 egal(G.jugerLigne({ fr: "___", chiffres: ["1045", "2245"] }, "10:45").ok, true, "l'heure en chiffres");
 egal(G.jugerLigne({ fr: "___", chiffres: ["1045", "2245"] }, "10 h 45").ok, true, "l'heure en chiffres, avec h");
+// L'accent qui change le sens : faux à partir de U12, dans l'ordre du plan (Kevin, 18 déc.) ; les autres restent justes.
+{
+  const ps = (v, p, x) => ({ fr: "___", v, p, t: "ps", ...x });
+  for (const id of ["U1-L4", "U9-L1", "U11-L6", "U16-L1"]) egal(G.accentCompte(id), false, `${id} : avant U12 dans le plan, l'accent oublié reste juste`);
+  for (const id of ["U12-L1", "U15-L5", "U24-L5"]) egal(G.accentCompte(id), true, `${id} : l'accent compte`);
+  egal(G.jugerLigne(ps("hablar", 2), "hablo"), { ok: true, accents: true }, "hablo pour habló, avant U12 : juste, avec le rappel");
+  egal(G.jugerLigne(ps("hablar", 2), "hablo", true), { ok: false, accents: false, sens: ["hablo", "habló"] }, "hablo pour habló : faux");
+  egal(G.jugerLigne(ps("hablar", 0), "Hable", true).ok, false, "hable pour hablé : faux");
+  egal(G.jugerLigne({ fr: "___", v: "trabajar", p: 0 }, "trabajó", true).ok, false, "trabajó pour trabajo : faux");
+  egal(G.jugerLigne(ps("hablar", 2), "habló", true), { ok: true, accents: false }, "habló : juste");
+  egal(G.jugerLigne({ fr: "___", es: ["me preguntó si"] }, "me pregunto si", true).ok, false, "dans un morceau : me pregunto si");
+  egal(G.jugerLigne({ fr: "___", es: ["está"] }, "esta", true).ok, false, "esta pour está : faux");
+  for (const [q, t] of [[ps("comer", 0), "comi"], [ps("empezar", 2), "empezo"], [ps("jugar", 0), "jugue"], [{ fr: "___", v: "tener", p: 0, t: "imp" }, "tenia"]])
+    egal(G.jugerLigne(q, t, true), { ok: true, accents: true }, `${t} : juste, avec le rappel`);
+  const dit = (q, t, ...mots) => { const x = G.pourquoi(q, t, true); for (const m of mots) if (!x.includes(m)) ko(`« ${t} » : l'explication devrait dire « ${m} » (${x})`); };
+  dit(ps("hablar", 2), "hablo", "**hablo** = je parle", "**habló** = il, elle a parlé");
+  dit(ps("hablar", 0), "hablo", "*hablo* = je parle");
+  // Chaque réponse accentuée à partir de U12 : si, sans accent, c'est une autre forme du verbe, son sens doit être écrit.
+  const sans = w => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const PAS_UNE_FORME = new Set(["empecé", "jugué", "acosté"]); // au présent : empiece, juegue, acueste
+  for (const [id, r] of Object.entries(RESERVES)) if (G.accentCompte(id)) for (const q of r.phrases || []) for (const rep of G.reponses(q)) for (const w of rep.toLowerCase().split(" ")) {
+    const inf = (q.v || "").replace(/se$/, ""), nuW = sans(w);
+    if (nuW === w || PAS_UNE_FORME.has(w)) continue;
+    const autre = /é$/.test(w) && /ar$/.test(inf) && q.t === "ps"
+      || q.v && Object.keys(TEMPS).some(t => [0, 1, 2, 3, 4, 5].some(p => conjuguer(inf, p, q.d, t) === nuW));
+    if (autre && !(G.SENS_ACCENT[w] && G.SENS_ACCENT[nuW])) ko(`${id} : « ${nuW} » existe aussi : écrire le sens de ${w} et ${nuW} dans SENS_ACCENT`);
+  }
+}
 if (!G.pourquoi({ fr: "___", v: "ir", p: 5 }, "vamos").includes("*vamos*, c'est *nosotros*")) ko("« vamos » pour ellos : la règle dit que c'est nosotros");
 const h1 = G.GENERATEURS.heure;
 const heure = (f, x) => { let q; for (let k = 1; k < 3000 && !q; k++) { const c = h1.faire(f, "ecrire", graine(k * 104729 + 12345)); if (x(c)) q = c; } return q; };
