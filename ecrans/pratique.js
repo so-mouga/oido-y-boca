@@ -7,32 +7,32 @@
 // Sert aussi à la partie écrite d'un contrôle blanc (#/controle/U1/ecrit) : sans indice,
 // avec l'explication de la règle après chaque réponse, et un bilan par thème à la fin.
 
-import { esc, md, id, ICONES } from "../ui.js?v=117";
-import { lecon as trouver } from "../position.js?v=117";
-import { EXERCICES } from "../exercices.js?v=117";
-import { corriger } from "../corriger.js?v=117";
-import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon, difficile, garderAstuce } from "../progression.js?v=117";
-import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=117";
-import { jugerMot, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=117";
-import { dire } from "../voix.js?v=117";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=117";
-import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=117";
+import { esc, md, id, ICONES } from "../ui.js?v=118";
+import { lecon as trouver } from "../position.js?v=118";
+import { EXERCICES } from "../exercices.js?v=118";
+import { corriger } from "../corriger.js?v=118";
+import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon, difficile, garderAstuce } from "../progression.js?v=118";
+import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=118";
+import { jugerMot, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=118";
+import { dire } from "../voix.js?v=118";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=118";
+import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=118";
 // Le micro « On me comprend ? » répond plus tard : l'écran se redessine par cet événement (écouté dans app.js).
 const redessiner = () => window.dispatchEvent(new Event("oyb-redessiner"));
-import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=117";
-import { RESERVE } from "../erreurs-phrases.js?v=117";
-import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=117";
-import { BONUS } from "../bonus.js?v=117";
-import { RESERVES } from "../grammaire-reserves.js?v=117";
-import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=117";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=117";
-import { entrerSiBloque, cleDe } from "../motsencours.js?v=117";
-import { phraseTouchable, marquesDe } from "../toucher.js?v=117";
-import { vibrer, son } from "../retours.js?v=117";
+import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=118";
+import { RESERVE } from "../erreurs-phrases.js?v=118";
+import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=118";
+import { BONUS } from "../bonus.js?v=118";
+import { RESERVES } from "../grammaire-reserves.js?v=118";
+import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=118";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=118";
+import { entrerSiBloque, cleDe } from "../motsencours.js?v=118";
+import { phraseTouchable, marquesDe } from "../toucher.js?v=118";
+import { vibrer, son } from "../retours.js?v=118";
 import {
   enregistrementPossible, demarrerEnregistrement, arreterEnregistrement,
   effacerEnregistrement, aUnEnregistrement,
-} from "../enregistrement.js?v=117";
+} from "../enregistrement.js?v=118";
 
 const mouvementReduit = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pause = ms => new Promise(r => setTimeout(r, ms));

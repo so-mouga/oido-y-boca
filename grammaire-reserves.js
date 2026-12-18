@@ -58,6 +58,37 @@ const GER = (p, inf) => `Ce qu'on fait en ce moment : **estar** + le gérondif (
 const PART_OU_GER = (aux, f) => aux === "haber"
   ? `Après *haber* (he, has, ha…) : le participe, en **-ado / -ido** : **${f}** (j'ai fait). Le gérondif (-ando, -iendo) va avec *estar*.`
   : `Après *estar* : le gérondif, en **-ando / -iendo** : **${f}** (en train de). Le participe (-ado, -ido) va avec *haber*.`;
+// U4-L1 : les possessifs.
+const POSS = f => `Mon, ma : **mi** ; ton, ta : **tu**, sans accent ; au pluriel, **mis**, **tus** : **${f}**.`;
+const NUESTRO = f => `« Notre, nos » s'accorde avec le nom qui suit : nuestr**o**, nuestr**a**, nuestr**os**, nuestr**as** : **${f}**.`;
+const SU = f => `**Su** = son, sa, leur, et votre avec *usted* ; **sus** si le nom est au pluriel : **${f}**.`;
+// U4-L2, U4-L3 : l'accord des adjectifs.
+const ACC = { f: "Féminin : -o devient **-a**", mp: "Masculin pluriel : **-os**", fp: "Féminin pluriel : **-as**", ms: "Masculin singulier : **-o**", e: "En -e (*fuerte, triste*) : pas de changement au féminin, **-s** au pluriel", mixte: "Un homme et une femme ensemble : masculin pluriel, **-os**" };
+const ACCORD = (c, f) => `${ACC[c]} : **${f}**.`;
+const SER_COMMENT = "*Ser* pour décrire comment est quelqu'un.";
+const SER_EST = "**Ser** : comment il est, en général (*es alto, es tímido*).";
+const ESTAR_VA = "**Estar** : comment il va en ce moment (*está cansado, está triste*).";
+// U4-L4
+const TENER_QUE = f => `« Devoir » : **tener que** + un infinitif, sans oublier *que* : **${f}**.`;
+// U4-L5
+const DEL = "*de* + *el* = **del** (*el ordenador del abuelo*).";
+const DE = f => `Seul *de* + *el* se colle (*del*). Ici, rien ne change : **${f}**.`;
+const DE_QUI = f => `« De qui » : la personne, puis **de** (*el padre de Blanca*) ; *de* + *el* = *del* : **${f}**.`;
+// U6-L1, L5, L6 : gustar, encantar, apetecer.
+const GUSTA = (f, quoi) => `Le verbe s'accorde avec ce qui plaît. ${quoi} : **${f}**.`;
+const SING = "Ici, un singulier", PLUR = "Ici, un pluriel", VERBE = "Ici, un verbe, donc toujours le singulier, même avec deux verbes";
+const A_QUI = f => `À qui ça plaît : me, te, le, nos, os, les. Ici : **${f}**. Avec un prénom aussi, il faut *le* ou *les* (*a Rosa le gusta*).`;
+const APETECE = f => `*Apetecer* se construit comme *gustar* : me, te, le, nos, os, les + **apetece** (un singulier, un verbe) ou **apetecen** (un pluriel) : **${f}**.`;
+const TAMBIEN = f => `Après une phrase sans *no* : **también** (aussi). Avec *gustar* et *apetecer*, on garde **a** devant la personne : **${f}**.`;
+const TAMPOCO = f => `Après une phrase avec *no* : **tampoco** (non plus). Avec *gustar* et *apetecer*, on garde **a** devant la personne : **${f}**.`;
+const GUSTA_INF = f => `« Aimer » + un verbe : **gusta** ou **encanta**, au singulier, puis l'infinitif : **${f}**.`;
+// U6-L2, L3, L4
+const COMMANDER = "Pour commander poliment : **¿Me pones…?** (*¿Me pone…?* avec *usted*), **quería…**, **la cuenta, por favor**.";
+const PARTITIF = f => `Pas de « du, de la, des » en espagnol, donc pas de *de* : **${f}**.`;
+const MUCHO_POCO = f => `*Mucho* et *poco* s'accordent avec le nom qui suit (*mucho pan, mucha fruta*) : **${f}**.`;
+const ES_RICO = "**Ser** : le plat ou le prix en général (*el turrón es rico, es caro*).";
+const ESTA_RICO = "**Estar** : ce plat-là, maintenant, quand on le goûte (*¡está muy rico!*).";
+const DEMASIADO = f => `« Trop » + un adjectif : **demasiado**, qui ne change pas ; l'adjectif, lui, s'accorde : **${f}**.`;
 
 export const RESERVES = {
   "U1-L1": {
@@ -581,6 +612,262 @@ export const RESERVES = {
       { fr: "Blanca está ___ con su jefe.", indice: "hablar", es: ["hablando"], g: 1, choix: "gérondif", expl: PART_OU_GER("estar", "hablando") },
       { fr: "Los niños han ___ a las dos.", indice: "comer", es: ["comido"], g: 1, choix: "participe", expl: PART_OU_GER("haber", "comido") },
       { fr: "Los niños están ___.", indice: "comer", es: ["comiendo"], g: 1, choix: "gérondif", expl: PART_OU_GER("estar", "comiendo") },
+    ],
+  },
+  // ── Unité 4 : la famille et les enfants (écrit le 18 déc. 2026, d'après PROGRAMME.md). U4-L6 est une révision : pas de bouton. ──
+  "U4-L1": {
+    titre: "*Mi, tu, su, nuestro*", consigne: "Écris le possessif : le français entre parenthèses dit lequel.",
+    desc: "Les possessifs : mi, tu, su, nuestro", sorte: "groupes", groupes: [2, 2, 2],
+    phrases: [
+      { fr: "___ jefe habla inglés.", indice: "mon", es: ["Mi"], choix: "singulier", expl: POSS("mi") },
+      { fr: "Hoy no funciona ___ ordenador.", indice: "mon", es: ["mi"], choix: "singulier", expl: POSS("mi") },
+      { fr: "¿Dónde está ___ teléfono?", indice: "ton", es: ["tu"], choix: "singulier", expl: POSS("tu") },
+      { fr: "___ amigos viven en el barrio.", indice: "mes", es: ["Mis"], choix: "pluriel", expl: POSS("mis") },
+      { fr: "¿Cuántos años tienen ___ hijos?", indice: "tes", es: ["tus"], choix: "pluriel", expl: POSS("tus") },
+      { fr: "¿Has terminado ___ deberes?", indice: "tes", es: ["tus"], choix: "pluriel", expl: POSS("tus") },
+      { fr: "Marta y yo tenemos una reunión con ___ jefe.", indice: "notre", es: ["nuestro"], g: 1, choix: "o", expl: NUESTRO("nuestro") },
+      { fr: "¿Cuándo terminamos ___ proyecto?", indice: "notre", es: ["nuestro"], g: 1, choix: "o", expl: NUESTRO("nuestro") },
+      { fr: "Blanca y yo organizamos ___ boda.", indice: "notre", es: ["nuestra"], g: 1, choix: "a", expl: NUESTRO("nuestra") },
+      { fr: "___ casa está en Huesca.", indice: "notre", es: ["Nuestra"], g: 1, choix: "a", expl: NUESTRO("nuestra") },
+      { fr: "___ amigos llegan a las nueve.", indice: "nos", es: ["Nuestros"], g: 1, choix: "os", expl: NUESTRO("nuestros") },
+      { fr: "Blanca y yo preparamos ___ vacaciones.", indice: "nos", es: ["nuestras"], g: 1, choix: "as", expl: NUESTRO("nuestras") },
+      { fr: "Marta vive con ___ hermano.", indice: "son", es: ["su"], g: 2, choix: "singulier", expl: SU("su") },
+      { fr: "Isabel y Pablo buscan a ___ hija.", indice: "leur", es: ["su"], g: 2, choix: "singulier", expl: SU("su") },
+      { fr: "Señora, ¿es ___ libro?", indice: "votre", es: ["su"], g: 2, choix: "singulier", expl: SU("su") },
+      { fr: "Dorian hace ___ deberes.", indice: "ses", es: ["sus"], g: 2, choix: "pluriel", expl: SU("sus") },
+      { fr: "Los niños van al cole con ___ amigos.", indice: "leurs", es: ["sus"], g: 2, choix: "pluriel", expl: SU("sus") },
+      { fr: "Señor, ¿cómo se llaman ___ nietos?", indice: "vos", es: ["sus"], g: 2, choix: "pluriel", expl: SU("sus") },
+    ],
+  },
+  "U4-L2": {
+    titre: "L'accord des adjectifs, et *ser*", consigne: "Accorde l'adjectif entre parenthèses, ou écris la bonne forme de *ser*.",
+    desc: "L'accord des adjectifs, et ser pour décrire", sorte: "groupes", groupes: [4, 2],
+    phrases: [
+      { fr: "Blanca es muy ___.", indice: "guapo", es: ["guapa"], choix: "f", expl: ACCORD("f", "guapa") },
+      { fr: "Mi jefa es un poco ___.", indice: "tímido", es: ["tímida"], choix: "f", expl: ACCORD("f", "tímida") },
+      { fr: "La profesora es una mujer muy ___.", indice: "alto", es: ["alta"], choix: "f", expl: ACCORD("f", "alta") },
+      { fr: "Rosa es baja, pero muy ___.", indice: "fuerte", es: ["fuerte"], choix: "f", expl: ACCORD("e", "fuerte") },
+      { fr: "Carlos es un hombre ___ y simpático.", indice: "bajo", es: ["bajo"], choix: "ms", expl: ACCORD("ms", "bajo") },
+      { fr: "Los amigos de Dorian son muy ___.", indice: "simpático", es: ["simpáticos"], choix: "mp", expl: ACCORD("mp", "simpáticos") },
+      { fr: "Los ordenadores de la empresa son ___.", indice: "viejo", es: ["viejos"], choix: "mp", expl: ACCORD("mp", "viejos") },
+      { fr: "Léo y Dorian son pequeños, pero muy ___.", indice: "fuerte", es: ["fuertes"], choix: "mp", expl: ACCORD("e", "fuertes") },
+      { fr: "Marta y Pablo son un poco ___.", indice: "tímido", es: ["tímidos"], choix: "mp", expl: ACCORD("mixte", "tímidos") },
+      { fr: "Isabel y Rosa son ___.", indice: "bajo", es: ["bajas"], choix: "fp", expl: ACCORD("fp", "bajas") },
+      { fr: "Las clientas son muy ___.", indice: "simpático", es: ["simpáticas"], choix: "fp", expl: ACCORD("fp", "simpáticas") },
+      { fr: "Las ventanas del piso son muy ___.", indice: "viejo", es: ["viejas"], choix: "fp", expl: ACCORD("fp", "viejas") },
+      { fr: "Yo ___ un poco tímido.", v: "ser", p: 0, g: 1, aussi: SER_COMMENT },
+      { fr: "¿Tú ___ alto o bajo?", v: "ser", p: 1, g: 1, aussi: SER_COMMENT },
+      { fr: "El profesor ___ un hombre simpático.", v: "ser", p: 2, g: 1, aussi: SER_COMMENT },
+      { fr: "Blanca y yo no ___ viejos.", v: "ser", p: 3, g: 1, aussi: SER_COMMENT },
+      { fr: "¿Vosotros ___ tímidos con la gente?", v: "ser", p: 4, g: 1, aussi: SER_COMMENT },
+      { fr: "Los niños ___ muy guapos.", v: "ser", p: 5, g: 1, aussi: SER_COMMENT },
+    ],
+  },
+  "U4-L3": {
+    titre: "*Estar* + l'accord, et *ser* ou *estar*", consigne: "Accorde l'adjectif entre parenthèses, ou choisis entre *ser* (comment il est) et *estar* (comment il va).",
+    desc: "Comment ils vont : estar + l'accord, et ser ou estar", sorte: "groupes", groupes: [3, 3],
+    phrases: [
+      { fr: "Hoy Blanca está muy ___.", indice: "cansado", es: ["cansada"], choix: "f", expl: ACCORD("f", "cansada") },
+      { fr: "Mi jefa está ___ con un cliente.", indice: "enfadado", es: ["enfadada"], choix: "f", expl: ACCORD("f", "enfadada") },
+      { fr: "Isabel está ___ antes de la reunión.", indice: "nervioso", es: ["nerviosa"], choix: "f", expl: ACCORD("f", "nerviosa") },
+      { fr: "Los niños están ___: mañana no tienen cole.", indice: "contento", es: ["contentos"], choix: "mp", expl: ACCORD("mp", "contentos") },
+      { fr: "Léo y Dorian están ___ y no van al cole.", indice: "enfermo", es: ["enfermos"], choix: "mp", expl: ACCORD("mp", "enfermos") },
+      { fr: "Carlos y Marta están ___ después del trabajo.", indice: "cansado", es: ["cansados"], choix: "mp", expl: ACCORD("mixte", "cansados") },
+      { fr: "Las profesoras están ___ con la clase.", indice: "contento", es: ["contentas"], choix: "fp", expl: ACCORD("fp", "contentas") },
+      { fr: "Las niñas están ___ porque llueve.", indice: "triste", es: ["tristes"], choix: "fp", expl: ACCORD("e", "tristes") },
+      { fr: "Mis amigas están ___ antes de la boda.", indice: "nervioso", es: ["nerviosas"], choix: "fp", expl: ACCORD("fp", "nerviosas") },
+      { fr: "Yo ___ tímido con la gente.", indice: "ser ou estar", v: "ser", p: 0, g: 1, choix: "ser", aussi: SER_EST },
+      { fr: "¿Tú ___ alto o bajo?", indice: "ser ou estar", v: "ser", p: 1, g: 1, choix: "ser", aussi: SER_EST },
+      { fr: "Mi jefe ___ un hombre muy alto.", indice: "ser ou estar", v: "ser", p: 2, g: 1, choix: "ser", aussi: SER_EST },
+      { fr: "Blanca y yo ___ simpáticos.", indice: "ser ou estar", v: "ser", p: 3, g: 1, choix: "ser", aussi: SER_EST },
+      { fr: "¿Vosotros ___ altos?", indice: "ser ou estar", v: "ser", p: 4, g: 1, choix: "ser", aussi: SER_EST },
+      { fr: "Los amigos de Dorian ___ muy simpáticos.", indice: "ser ou estar", v: "ser", p: 5, g: 1, choix: "ser", aussi: SER_EST },
+      { fr: "Hoy yo ___ nervioso.", indice: "ser ou estar", v: "estar", p: 0, g: 1, choix: "estar", aussi: ESTAR_VA },
+      { fr: "¿Por qué ___ tú triste?", indice: "ser ou estar", v: "estar", p: 1, g: 1, choix: "estar", aussi: ESTAR_VA },
+      { fr: "Esta tarde Léo ___ enfermo.", indice: "ser ou estar", v: "estar", p: 2, g: 1, choix: "estar", aussi: ESTAR_VA },
+      { fr: "Blanca y yo ___ muy contentos hoy.", indice: "ser ou estar", v: "estar", p: 3, g: 1, choix: "estar", aussi: ESTAR_VA },
+      { fr: "¿Vosotros ___ enfadados con Pablo?", indice: "ser ou estar", v: "estar", p: 4, g: 1, choix: "estar", aussi: ESTAR_VA },
+      { fr: "Esta semana los profesores ___ cansados.", indice: "ser ou estar", v: "estar", p: 5, g: 1, choix: "estar", aussi: ESTAR_VA },
+    ],
+  },
+  "U4-L4": {
+    titre: "*Tener que* + infinitif", consigne: "Écris en espagnol le morceau entre parenthèses, avec *tener que*.",
+    desc: "Tener que + infinitif : devoir", sorte: "personnes",
+    phrases: [
+      { fr: "Yo ___ terminar un proyecto.", indice: "dois", es: ["tengo que"], p: 0, expl: TENER_QUE("tengo que") },
+      { fr: "Yo ___ poner la lavadora.", indice: "dois", es: ["tengo que"], p: 0, expl: TENER_QUE("tengo que") },
+      { fr: "Esta tarde yo ___ español.", indice: "dois étudier", es: ["tengo que estudiar"], p: 0, expl: TENER_QUE("tengo que estudiar") },
+      { fr: "¿Tú ___ escribir a tu jefe?", indice: "dois", es: ["tienes que"], p: 1, expl: TENER_QUE("tienes que") },
+      { fr: "¿Tú ___ el sábado?", indice: "dois travailler", es: ["tienes que trabajar"], p: 1, expl: TENER_QUE("tienes que trabajar") },
+      { fr: "Dorian ___ hacer los deberes.", indice: "doit", es: ["tiene que"], p: 2, expl: TENER_QUE("tiene que") },
+      { fr: "Isabel ___ ir a Zaragoza.", indice: "doit", es: ["tiene que"], p: 2, expl: TENER_QUE("tiene que") },
+      { fr: "La profesora ___ la ventana.", indice: "doit fermer", es: ["tiene que cerrar"], p: 2, expl: TENER_QUE("tiene que cerrar") },
+      { fr: "Blanca y yo ___ preparar la cena.", indice: "devons", es: ["tenemos que"], p: 3, expl: TENER_QUE("tenemos que") },
+      { fr: "Nosotros ___ a casa.", indice: "devons rentrer", es: ["tenemos que volver"], p: 3, expl: TENER_QUE("tenemos que volver") },
+      { fr: "¿Vosotros ___ visitar a un cliente?", indice: "devez", es: ["tenéis que"], p: 4, expl: TENER_QUE("tenéis que") },
+      { fr: "¿Marta y tú ___ la comida?", indice: "devez payer", es: ["tenéis que pagar"], p: 4, expl: TENER_QUE("tenéis que pagar") },
+      { fr: "Los niños ___ acostarse temprano.", indice: "doivent", es: ["tienen que"], p: 5, expl: TENER_QUE("tienen que") },
+      { fr: "Carlos y Rosa ___ fregar hoy.", indice: "doivent", es: ["tienen que"], p: 5, expl: TENER_QUE("tienen que") },
+      { fr: "Mis amigos ___ un piso.", indice: "doivent chercher", es: ["tienen que buscar"], p: 5, expl: TENER_QUE("tienen que buscar") },
+    ],
+  },
+  "U4-L5": {
+    titre: "*De* et *del*", consigne: "Écris en espagnol le morceau entre parenthèses.",
+    desc: "De qui : de, del, de la", sorte: "groupes", groupes: [4, 2],
+    phrases: [
+      { fr: "El ordenador ___ jefe no funciona.", indice: "du", es: ["del"], choix: "del", expl: DEL },
+      { fr: "El libro ___ niño está en la mesa.", indice: "du", es: ["del"], choix: "del", expl: DEL },
+      { fr: "Los nietos ___ señor viven en Zaragoza.", indice: "du", es: ["del"], choix: "del", expl: DEL },
+      { fr: "Es el despacho ___ profesor.", indice: "du", es: ["del"], choix: "del", expl: DEL },
+      { fr: "¿Cuál es el nombre ___ cliente?", indice: "du", es: ["del"], choix: "del", expl: DEL },
+      { fr: "Las preguntas ___ profesora son fáciles.", indice: "de la", es: ["de la"], choix: "autre", expl: DE("de la") },
+      { fr: "La casa ___ tía de Carlos es muy vieja.", indice: "de la", es: ["de la"], choix: "autre", expl: DE("de la") },
+      { fr: "Los deberes ___ niños son fáciles.", indice: "des", es: ["de los"], choix: "autre", expl: DE("de los") },
+      { fr: "La madre ___ niñas se llama Rosa.", indice: "des", es: ["de las"], choix: "autre", expl: DE("de las") },
+      { fr: "El teléfono ___ Isabel está en el despacho.", indice: "de", es: ["de"], choix: "autre", expl: DE("de") },
+      { fr: "La hija ___ Marta estudia mucho.", indice: "de", es: ["de"], choix: "autre", expl: DE("de") },
+      { fr: "Dorian es ___ Blanca.", indice: "le fils de", es: ["el hijo de"], g: 1, expl: DE_QUI("el hijo de") },
+      { fr: "El padre de Blanca es ___ Dorian.", indice: "le grand-père de", es: ["el abuelo de"], g: 1, expl: DE_QUI("el abuelo de") },
+      { fr: "La hermana de Blanca es ___ Léo.", indice: "la tante de", es: ["la tía de"], g: 1, expl: DE_QUI("la tía de") },
+      { fr: "Léo es ___ mi hermana.", indice: "le neveu de", es: ["el sobrino de"], g: 1, expl: DE_QUI("el sobrino de") },
+      { fr: "Carlos es ___ Isabel.", indice: "le mari de", es: ["el marido de"], g: 1, expl: DE_QUI("el marido de") },
+      { fr: "Marta es ___ profesor.", indice: "la nièce du", es: ["la sobrina del"], g: 1, expl: DE_QUI("la sobrina del") },
+      { fr: "Pablo es ___ jefe.", indice: "le gendre du", es: ["el yerno del"], g: 1, expl: DE_QUI("el yerno del") },
+    ],
+  },
+  // ── Unité 6 : aimer, manger et sortir (écrit le 18 déc. 2026). U6-L6 a sa règle (gustar + infinitif) : elle a un bouton. ──
+  "U6-L1": {
+    titre: "*Gustar* et *encantar*", consigne: "Écris le verbe entre parenthèses (singulier ou pluriel ?), ou le petit mot : me, te, le, nos, os, les.",
+    desc: "Gustar et encantar", sorte: "groupes", groupes: [3, 3],
+    phrases: [
+      { fr: "Me ___ el café.", indice: "gustar", es: ["gusta"], choix: "singulier", expl: GUSTA("gusta", SING) },
+      { fr: "A Isabel le ___ el turrón.", indice: "encantar", es: ["encanta"], choix: "singulier", expl: GUSTA("encanta", SING) },
+      { fr: "¿Os ___ la verdura?", indice: "gustar", es: ["gusta"], choix: "singulier", expl: GUSTA("gusta", SING) },
+      { fr: "Me ___ Zaragoza.", indice: "encantar", es: ["encanta"], choix: "singulier", expl: GUSTA("encanta", SING) },
+      { fr: "¿Te ___ los perros?", indice: "gustar", es: ["gustan"], choix: "pluriel", expl: GUSTA("gustan", PLUR) },
+      { fr: "Nos ___ las vacaciones.", indice: "encantar", es: ["encantan"], choix: "pluriel", expl: GUSTA("encantan", PLUR) },
+      { fr: "A mi jefa no le ___ las reuniones.", indice: "gustar", es: ["gustan"], choix: "pluriel", expl: GUSTA("gustan", PLUR) },
+      { fr: "A Marta y a Pablo les ___ los niños.", indice: "encantar", es: ["encantan"], choix: "pluriel", expl: GUSTA("encantan", PLUR) },
+      { fr: "A mí ___ gusta el sol.", es: ["me"], p: 0, g: 1, expl: A_QUI("me") },
+      { fr: "A mí no ___ gustan los lunes.", es: ["me"], p: 0, g: 1, expl: A_QUI("me") },
+      { fr: "¿A ti ___ gusta el vino?", es: ["te"], p: 1, g: 1, expl: A_QUI("te") },
+      { fr: "¿A ti ___ gustan las bodas?", es: ["te"], p: 1, g: 1, expl: A_QUI("te") },
+      { fr: "A Rosa ___ encanta su trabajo.", es: ["le"], p: 2, g: 1, expl: A_QUI("le") },
+      { fr: "A mi jefe no ___ gusta el frío.", es: ["le"], p: 2, g: 1, expl: A_QUI("le") },
+      { fr: "A Blanca y a mí ___ gusta Huesca.", es: ["nos"], p: 3, g: 1, expl: A_QUI("nos") },
+      { fr: "A nosotros ___ encantan las tapas.", es: ["nos"], p: 3, g: 1, expl: A_QUI("nos") },
+      { fr: "¿A vosotros ___ gusta el pescado?", es: ["os"], p: 4, g: 1, expl: A_QUI("os") },
+      { fr: "¿A Isabel y a ti ___ gusta la carne?", es: ["os"], p: 4, g: 1, expl: A_QUI("os") },
+      { fr: "A los clientes ___ gusta el proyecto.", es: ["les"], p: 5, g: 1, expl: A_QUI("les") },
+      { fr: "A Carlos y a Rosa ___ gustan los libros.", es: ["les"], p: 5, g: 1, expl: A_QUI("les") },
+    ],
+  },
+  "U6-L2": {
+    titre: "*Pedir*, et commander au bar", consigne: "Écris *pedir* au présent (le e devient i, sauf avec nosotros et vosotros), ou la formule pour commander.",
+    desc: "Pedir (e → i), et commander au bar", sorte: "groupes", groupes: [4, 2],
+    phrases: [
+      { fr: "Yo ___ un café.", v: "pedir", d: "i", p: 0 },
+      { fr: "Hoy yo ___ la cuenta.", v: "pedir", d: "i", p: 0 },
+      { fr: "¿Tú ___ una caña?", v: "pedir", d: "i", p: 1 },
+      { fr: "¿Qué ___ tú para cenar?", v: "pedir", d: "i", p: 1 },
+      { fr: "Carlos ___ la cuenta.", v: "pedir", d: "i", p: 2 },
+      { fr: "Isabel ___ pescado.", v: "pedir", d: "i", p: 2 },
+      { fr: "Blanca y yo ___ una tortilla.", v: "pedir", d: "i", p: 3 },
+      { fr: "Nosotros ___ carne.", v: "pedir", d: "i", p: 3 },
+      { fr: "¿Vosotros ___ pan?", v: "pedir", d: "i", p: 4 },
+      { fr: "¿Marta y tú ___ la fruta?", v: "pedir", d: "i", p: 4 },
+      { fr: "Los niños ___ agua.", v: "pedir", d: "i", p: 5 },
+      { fr: "Mis amigos ___ unas tapas.", v: "pedir", d: "i", p: 5 },
+      { fr: "¿___ una caña, por favor?", indice: "tu me mets", es: ["Me pones"], g: 1, choix: "poner", expl: COMMANDER },
+      { fr: "Señor, ¿___ un café, por favor?", indice: "vous me mettez", es: ["Me pone"], g: 1, choix: "poner", expl: COMMANDER },
+      { fr: "___ un agua, por favor.", indice: "je voudrais", es: ["Quería", "Quisiera"], g: 1, choix: "quería", expl: COMMANDER },
+      { fr: "___ una tapa y un vino, por favor.", indice: "je voudrais", es: ["Quería", "Quisiera"], g: 1, choix: "quería", expl: COMMANDER },
+      { fr: "Hemos terminado. ___, por favor.", indice: "l'addition", es: ["La cuenta"], g: 1, choix: "cuenta", expl: COMMANDER },
+    ],
+  },
+  "U6-L3": {
+    titre: "Pas de « du, de la », et *mucho / poco*", consigne: "Écris en espagnol le morceau entre parenthèses.",
+    desc: "Pas de « du, de la », et mucho / poco", sorte: "groupes", groupes: [3, 3],
+    phrases: [
+      { fr: "Yo ___ cada día.", indice: "mange du pain", es: ["como pan"], p: 0, expl: PARTITIF("como pan") },
+      { fr: "¿Tú ___?", indice: "veux de l'eau", es: ["quieres agua"], p: 1, expl: PARTITIF("quieres agua") },
+      { fr: "Isabel ___ en la terraza.", indice: "commande du vin", es: ["pide vino"], p: 2, expl: PARTITIF("pide vino") },
+      { fr: "Marta ___ a las tres.", indice: "mange du poisson", es: ["come pescado"], p: 2, expl: PARTITIF("come pescado") },
+      { fr: "Nosotros ___ los viernes.", indice: "mangeons de la viande", es: ["comemos carne"], p: 3, expl: PARTITIF("comemos carne") },
+      { fr: "¿Vosotros ___?", indice: "avez de l'argent", es: ["tenéis dinero"], p: 4, expl: PARTITIF("tenéis dinero") },
+      { fr: "Los niños ___ en el cole.", indice: "mangent des légumes", es: ["comen verdura", "comen verduras"], p: 5, expl: PARTITIF("comen verdura") },
+      { fr: "Carlos come ___ pan.", indice: "beaucoup de", es: ["mucho"], g: 1, choix: "masculin", expl: MUCHO_POCO("mucho") },
+      { fr: "En España la gente come ___ pescado.", indice: "beaucoup de", es: ["mucho"], g: 1, choix: "masculin", expl: MUCHO_POCO("mucho") },
+      { fr: "Isabel pide ___ vino.", indice: "peu de", es: ["poco"], g: 1, choix: "masculin", expl: MUCHO_POCO("poco") },
+      { fr: "Marta tiene ___ clientes en Francia.", indice: "peu de", es: ["pocos"], g: 1, choix: "masculin", expl: MUCHO_POCO("pocos") },
+      { fr: "Yo como ___ fruta.", indice: "beaucoup de", es: ["mucha"], g: 1, choix: "féminin", expl: MUCHO_POCO("mucha") },
+      { fr: "Los niños comen ___ verdura.", indice: "peu de", es: ["poca"], g: 1, choix: "féminin", expl: MUCHO_POCO("poca") },
+      { fr: "Rosa come ___ carne.", indice: "peu de", es: ["poca"], g: 1, choix: "féminin", expl: MUCHO_POCO("poca") },
+      { fr: "Pablo tiene ___ reuniones esta semana.", indice: "beaucoup de", es: ["muchas"], g: 1, choix: "féminin", expl: MUCHO_POCO("muchas") },
+    ],
+  },
+  "U6-L4": {
+    titre: "*Es rico* ou *está rico*, et *demasiado*", consigne: "Choisis entre *ser* (en général) et *estar* (ce plat-là, maintenant), ou écris « trop… » en espagnol.",
+    desc: "Es rico ou está rico, et demasiado", sorte: "groupes", groupes: [4, 2],
+    phrases: [
+      { fr: "¡Qué rica ___ hoy la carne!", indice: "ser ou estar, ce plat-là", v: "estar", p: 2, choix: "estar", aussi: ESTA_RICO },
+      { fr: "He probado la verdura: ¡___ muy rica!", indice: "ser ou estar, ce plat-là", v: "estar", p: 2, choix: "estar", aussi: ESTA_RICO },
+      { fr: "¿Te gusta tu pescado? Sí, ___ muy rico.", indice: "ser ou estar, ce plat-là", v: "estar", p: 2, choix: "estar", aussi: ESTA_RICO },
+      { fr: "Hoy las tapas ___ malas.", indice: "ser ou estar, ce plat-là", v: "estar", p: 5, choix: "estar", aussi: ESTA_RICO },
+      { fr: "El pescado de Galicia ___ muy rico.", indice: "ser ou estar, en général", v: "ser", p: 2, choix: "ser", aussi: ES_RICO },
+      { fr: "En España el pan ___ barato.", indice: "ser ou estar, en général", v: "ser", p: 2, choix: "ser", aussi: ES_RICO },
+      { fr: "El restaurante del barrio ___ caro.", indice: "ser ou estar, en général", v: "ser", p: 2, choix: "ser", aussi: ES_RICO },
+      { fr: "Las tapas de Zaragoza ___ ricas y baratas.", indice: "ser ou estar, en général", v: "ser", p: 5, choix: "ser", aussi: ES_RICO },
+      { fr: "El vino es ___.", indice: "trop cher", es: ["demasiado caro"], g: 1, expl: DEMASIADO("demasiado caro") },
+      { fr: "La casa es ___.", indice: "trop chère", es: ["demasiado cara"], g: 1, expl: DEMASIADO("demasiado cara") },
+      { fr: "La tortilla está ___.", indice: "trop épicée", es: ["demasiado picante"], g: 1, expl: DEMASIADO("demasiado picante") },
+      { fr: "El piso es ___.", indice: "trop petit", es: ["demasiado pequeño"], g: 1, expl: DEMASIADO("demasiado pequeño") },
+      { fr: "Los deberes son ___.", indice: "trop faciles", es: ["demasiado fáciles"], g: 1, expl: DEMASIADO("demasiado fáciles") },
+      { fr: "Las cañas son ___.", indice: "trop chères", es: ["demasiado caras"], g: 1, expl: DEMASIADO("demasiado caras") },
+    ],
+  },
+  "U6-L5": {
+    titre: "*¿Te apetece…?*, *también* et *tampoco*", consigne: "Écris en espagnol le morceau entre parenthèses, avec *apetecer*, *también* ou *tampoco*.",
+    desc: "Apetecer, también et tampoco", sorte: "groupes", groupes: [3, 3],
+    phrases: [
+      { fr: "Hoy no ___ cocinar.", indice: "j'ai envie de", es: ["me apetece"], p: 0, expl: APETECE("me apetece") },
+      { fr: "___ unas tapas.", indice: "j'ai envie de", es: ["Me apetecen"], p: 0, expl: APETECE("me apetecen") },
+      { fr: "¿___ una caña?", indice: "tu as envie d'", es: ["Te apetece"], p: 1, expl: APETECE("te apetece") },
+      { fr: "¿___ unas vacaciones en Galicia?", indice: "tu as envie de", es: ["Te apetecen"], p: 1, expl: APETECE("te apetecen") },
+      { fr: "A Carlos no ___ ir al gimnasio.", indice: "a envie d'", es: ["le apetece"], p: 2, expl: APETECE("le apetece") },
+      { fr: "A Blanca y a mí ___ quedar con amigos.", indice: "avons envie de", es: ["nos apetece"], p: 3, expl: APETECE("nos apetece") },
+      { fr: "¿A vosotros ___ salir esta noche?", indice: "avez envie de", es: ["os apetece"], p: 4, expl: APETECE("os apetece") },
+      { fr: "A los niños ___ pasear.", indice: "ont envie de", es: ["les apetece"], p: 5, expl: APETECE("les apetece") },
+      { fr: "Me gusta el vino. ___.", indice: "moi aussi", es: ["A mí también"], g: 1, choix: "también", expl: TAMBIEN("a mí también") },
+      { fr: "Me apetece cenar en la terraza. ___.", indice: "moi aussi", es: ["A mí también"], g: 1, choix: "también", expl: TAMBIEN("a mí también") },
+      { fr: "Nos encanta Huesca. ___.", indice: "nous aussi", es: ["A nosotros también"], g: 1, choix: "también", expl: TAMBIEN("a nosotros también") },
+      { fr: "A Léo le gusta la fruta. ___.", indice: "Dorian aussi", es: ["A Dorian también"], g: 1, choix: "también", expl: TAMBIEN("a Dorian también") },
+      { fr: "No me gusta el viento. ___.", indice: "moi non plus", es: ["A mí tampoco"], g: 1, choix: "tampoco", expl: TAMPOCO("a mí tampoco") },
+      { fr: "No me apetece salir. ___.", indice: "moi non plus", es: ["A mí tampoco"], g: 1, choix: "tampoco", expl: TAMPOCO("a mí tampoco") },
+      { fr: "A Rosa no le gusta el pescado. ___.", indice: "Pablo non plus", es: ["A Pablo tampoco"], g: 1, choix: "tampoco", expl: TAMPOCO("a Pablo tampoco") },
+      { fr: "No nos gustan los lunes. ___.", indice: "nous non plus", es: ["A nosotros tampoco"], g: 1, choix: "tampoco", expl: TAMPOCO("a nosotros tampoco") },
+    ],
+  },
+  "U6-L6": {
+    titre: "*Gustar* + infinitif", consigne: "Écris en espagnol le morceau entre parenthèses, ou le verbe (singulier ou pluriel ?).",
+    desc: "Gustar + infinitif, et gusta ou gustan", sorte: "groupes", groupes: [4, 2],
+    phrases: [
+      { fr: "___ en español.", indice: "j'aime lire", es: ["Me gusta leer"], p: 0, expl: GUSTA_INF("me gusta leer") },
+      { fr: "___ por la ciudad.", indice: "j'adore me promener", es: ["Me encanta pasear"], p: 0, expl: GUSTA_INF("me encanta pasear") },
+      { fr: "¿___ con amigos?", indice: "tu aimes voyager", es: ["Te gusta viajar"], p: 1, expl: GUSTA_INF("te gusta viajar") },
+      { fr: "A Rosa ___ música.", indice: "aime écouter", es: ["le gusta escuchar"], p: 2, expl: GUSTA_INF("le gusta escuchar") },
+      { fr: "A Carlos no ___ tarde.", indice: "aime dîner", es: ["le gusta cenar"], p: 2, expl: GUSTA_INF("le gusta cenar") },
+      { fr: "A Blanca y a mí ___ juntos.", indice: "aimons cuisiner", es: ["nos gusta cocinar"], p: 3, expl: GUSTA_INF("nos gusta cocinar") },
+      { fr: "¿A vosotros ___ los viernes?", indice: "aimez sortir", es: ["os gusta salir"], p: 4, expl: GUSTA_INF("os gusta salir") },
+      { fr: "A los niños ___ películas.", indice: "adorent regarder", es: ["les encanta ver"], p: 5, expl: GUSTA_INF("les encanta ver") },
+      { fr: "Me ___ el deporte.", indice: "gustar", es: ["gusta"], g: 1, choix: "singulier", expl: GUSTA("gusta", SING) },
+      { fr: "Nos ___ leer y viajar.", indice: "encantar", es: ["encanta"], g: 1, choix: "singulier", expl: GUSTA("encanta", VERBE) },
+      { fr: "¿Os ___ ver una película?", indice: "apetecer", es: ["apetece"], g: 1, choix: "singulier", expl: GUSTA("apetece", VERBE) },
+      { fr: "A Pablo le ___ salir y quedar con amigos.", indice: "gustar", es: ["gusta"], g: 1, choix: "singulier", expl: GUSTA("gusta", VERBE) },
+      { fr: "A Isabel le ___ las series.", indice: "gustar", es: ["gustan"], g: 1, choix: "pluriel", expl: GUSTA("gustan", PLUR) },
+      { fr: "¿Te ___ las películas en francés?", indice: "gustar", es: ["gustan"], g: 1, choix: "pluriel", expl: GUSTA("gustan", PLUR) },
+      { fr: "A Marta le ___ los libros viejos.", indice: "encantar", es: ["encantan"], g: 1, choix: "pluriel", expl: GUSTA("encantan", PLUR) },
+      { fr: "¿Te ___ unas tapas?", indice: "apetecer", es: ["apetecen"], g: 1, choix: "pluriel", expl: GUSTA("apetecen", PLUR) },
     ],
   },
 };

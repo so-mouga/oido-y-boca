@@ -236,7 +236,8 @@ for (const [id, r] of Object.entries(RESERVES)) {
     if (q.v) { if (vus.has(q.v) || vus.has(q.v.replace(/se$/, ""))) for (const w of formes(q.v, q.d, Infinity, /se$/.test(q.v))) donnes.add(w); }
     const connu = w => vus.has(w) || donnes.has(w) || vus.has(sansAccent(w)) || PROPRES.has(w)
       || CLITIQUES.some(c => w.endsWith(c) && vus.has(w.slice(0, -c.length)) && /[aeií]r$/.test(w.slice(0, -c.length)) && rang >= debutUnite(3));
-    const espagnol = [q.fr, ...G.reponses(q), q.v && !r.verbe ? q.v : ""].join(" ");
+    // Seulement la première réponse, celle que Kevin voit : les autres sont acceptées même avec un mot pas encore vu (*quisiera*).
+    const espagnol = [q.fr, G.reponses(q)[0], q.v && !r.verbe ? q.v : ""].join(" ");
     const inconnus = [...new Set(motsDe(espagnol))].filter(w => !connu(w));
     if (inconnus.length) ko(`${id} : « ${q.fr} → ${G.reponses(q)[0]} » : pas encore vu : ${inconnus.join(", ")}`);
   }

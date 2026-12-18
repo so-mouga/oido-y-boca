@@ -23,7 +23,7 @@ globalThis.localStorage = { getItem: k => memoire[k] ?? null, setItem: (k, v) =>
 const { lireCsv, versMots } = await import(path.join(tmp, "donnees.js"));
 const { conjuguer, sixFormes, TEMPS } = await import(path.join(tmp, "controles.js"));
 const { verbeDe } = await import(path.join(tmp, "dico.js"));
-const { LECONS, rangPlan } = await import(path.join(tmp, "position.js"));
+const { LECONS, rangPlan, debutUnite, PLAN_JUIN } = await import(path.join(tmp, "position.js"));
 // « Déjà vu » suit l'ordre où Kevin fait les leçons (PLAN_JUIN), comme test-exemples et test-grammaire.
 const rangLecon = rangPlan;
 const { NOMS } = await import(path.join(tmp, "lectures.js"));
@@ -40,7 +40,8 @@ const ok = (cond, msg) => { if (!cond) { fautes++; console.log("✗", msg); } };
 // ——— les mots déjà vus à une leçon (sans les exemples) ———
 const min = s => s.toLocaleLowerCase("es");
 const motsDe = s => (min(s || "").match(/\p{L}+/gu) || []);
-const uniteDe = lecon => { const m = lecon.match(/^U(\d+)/); return m ? Number(m[1]) : 8.5; }; // Noël : entre U8 et U9
+// « À partir de l'unité N » : dès la première leçon de U(N) dans l'ordre du plan (Noël et U9 viennent avant U4-U8).
+const des = (n, rang) => debutUnite(n) <= rang;
 
 // Les petits mots de grammaire, par unité : la même liste que test-mots-vus.mjs (à garder pareilles).
 const OUTILS = {
@@ -69,18 +70,18 @@ const PROPRES = new Set([...NOMS, "navidad", "nochebuena", "galicia", "valencia"
   "internet", "metro", "zaragoza", "huesca"]);
 
 const GERONDIFS = { dormir: "durmiendo", pedir: "pidiendo", servir: "sirviendo", vestir: "vistiendo", decir: "diciendo", venir: "viniendo", poder: "pudiendo", preferir: "prefiriendo", ir: "yendo" };
-function formes(v, d, rang, u, se) {
+function formes(v, d, rang, se) {
   const out = new Set();
   const inf = v.replace(/se$/, "");
   for (const [t, def] of Object.entries(TEMPS)) {
     if (rangLecon(def.lecon) > rang) continue;
     for (let p = 0; p < 6; p++) { try { for (const w of motsDe(conjuguer(v, p, d, t))) out.add(w); } catch { /* inconnu du moteur */ } }
   }
-  if (u >= 5) {
+  if (des(5, rang)) {
     const r = inf.slice(0, -2);
     out.add(GERONDIFS[inf] || (inf.endsWith("ar") ? r + "ando" : /[aeo]$/.test(r) ? r + "yendo" : r + "iendo"));
   }
-  if (se && u >= 3) for (const pr of ["me", "te", "se", "nos", "os"]) out.add(inf + pr);
+  if (se && des(3, rang)) for (const pr of ["me", "te", "se", "nos", "os"]) out.add(inf + pr);
   out.add(inf); out.add(v);
   return out;
 }
@@ -88,7 +89,6 @@ function formes(v, d, rang, u, se) {
 const cache = new Map();
 function vusJusqua(rang) {
   if (cache.has(rang)) return cache.get(rang);
-  const u = uniteDe(LECONS.find(l => rangLecon(l.id) === rang)?.id || "U25");
   const vus = new Set();
   const avecNombres = w => { vus.add(w); for (const f of nombres(w)) vus.add(f); };
   for (const m of mots.filter(m => rangLecon(m.lecon) <= rang)) {
@@ -102,17 +102,17 @@ function vusJusqua(rang) {
     if (vb.regles.some(r => r.lecon && !r.texte.startsWith("Un verbe en -se") && rangLecon(r.lecon) > rang)) {
       if (/\s/.test(es.trim())) for (let p = 0; p < 6; p++) { try { for (const w of motsDe(conjuguer(vb.v, p, vb.d))) vus.add(w); } catch { /* */ } }
       // Un verbe en -se à l'infinitif, avec le petit mot de chaque personne (« vestirnos ») : vu dès U3, même si sa règle vient plus tard.
-      if (vb.se && u >= 3) for (const pr of ["me", "te", "se", "nos", "os"]) vus.add(vb.v.replace(/se$/, "") + pr);
+      if (vb.se && des(3, rang)) for (const pr of ["me", "te", "se", "nos", "os"]) vus.add(vb.v.replace(/se$/, "") + pr);
       continue;
     }
-    for (const w of formes(vb.v, vb.d, rang, u, vb.se)) vus.add(w);
+    for (const w of formes(vb.v, vb.d, rang, vb.se)) vus.add(w);
   }
   // La grammaire et la phrase clé des leçons vues (« Los jueves no voy al gimnasio. » en U2-L4).
   for (const l of LECONS.filter(l => rangLecon(l.id) <= rang)) {
     for (const m of (l.grammaire || "").matchAll(/\*+([^*]+)\*+/g)) for (const w of motsDe(m[1])) avecNombres(w);
     for (const w of motsDe(l.phrase)) avecNombres(w);
   }
-  for (const [k, v] of Object.entries(OUTILS)) if (parseInt(k) <= u) for (const w of v.split(/\s+/).filter(Boolean)) avecNombres(w);
+  for (const [k, v] of Object.entries(OUTILS)) if (des(parseInt(k), rang)) for (const w of v.split(/\s+/).filter(Boolean)) avecNombres(w);
   cache.set(rang, vus);
   return vus;
 }
@@ -164,9 +164,10 @@ for (const [idL, c] of Object.entries(COURS)) {
     ok(verbes.some(v => sixFormes(v.v, v.d).join() === f.join()), `${idL} : le livre donne ${f.join(", ")}, aucun tableau du cours ne les a`);
   }
 }
-// Une unité commencée est écrite en entier.
-for (const u of new Set(Object.keys(COURS).map(i => i.split("-")[0])))
-  for (const l of LECONS.filter(x => x.id.startsWith(`${u}-L`))) ok(COURS[l.id], `${l.id} : pas de cours, alors que ${u} est commencée`);
+// Une unité commencée est écrite en entier. Une unité coupée en deux par le plan (U16-L1 avant le mariage, la suite après) compte pour deux.
+const auPlan = id => PLAN_JUIN.includes(id);
+for (const id of Object.keys(COURS))
+  for (const l of livre.get(id)?.unite.lecons || []) if (auPlan(l.id) === auPlan(id)) ok(COURS[l.id], `${l.id} : pas de cours, alors que ${id} est écrite`);
 
 console.log(fautes ? `${fautes} faute(s)` : `✓ ${Object.keys(COURS).length} cours, ${nbEs} morceaux d'espagnol vérifiés`);
 process.exit(fautes ? 1 : 0);

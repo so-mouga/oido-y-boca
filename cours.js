@@ -179,9 +179,9 @@ export const COURS = {
     sert: "Pour parler des repas, et de leurs heures en Espagne.",
     points: [
       { titre: "1. Les heures des repas", texte: "En Espagne, on déjeune vers 14 h et on dîne vers 21 h.",
-        reperes: [["le matin", "desayunar"], ["14 h", "comer"], ["l'après-midi", "merendar"], ["21 h", "cenar"]] },
+        reperes: [["matin", "desayunar"], ["14 h", "comer"], ["18 h", "merendar"], ["21 h", "cenar"]] },
       { titre: "2. comer", texte: "*comer* veut dire manger, et aussi déjeuner.",
-        lignes: [["Como con Blanca a las dos.", "Je déjeune avec Blanca à deux heures."], ["Los domingos comemos en casa.", "Le dimanche, nous déjeunons à la maison."]] },
+        exemples: [["Como con Blanca a las dos.", "Je déjeune avec Blanca à deux heures."]] },
       { titre: "3. Sans « prendre »", texte: "Un seul verbe pour chaque repas : *desayunar*, *comer*, *merendar*, *cenar*.",
         exemples: [["¿A qué hora cenáis?", "Vous dînez à quelle heure ?"], ["Desayuno en casa.", "Je prends le petit-déjeuner à la maison."], ["La comida es a las dos.", "Le déjeuner est à deux heures."]] },
     ],
@@ -235,6 +235,72 @@ export const COURS = {
         exemples: [["Hoy no vamos al gimnasio.", "Aujourd'hui, nous n'allons pas à la salle."], ["Léo y Dorian van al cole por la mañana.", "Léo et Dorian vont à l'école le matin."], ["¿Vas al pueblo el fin de semana?", "Tu vas au village le week-end ?"]] },
     ],
     piege: "**a** pour où tu vas, **en** pour où tu es : *voy a Huesca*, *estoy en Huesca*. Pas ~~voy en Huesca~~.",
+  },
+  "Noël-L1": {
+    sert: "Pour souhaiter les fêtes et parler de ce que vous faites à Noël.",
+    points: [
+      { titre: "1. Les fêtes en Espagne", texte: "Les enfants reçoivent surtout leurs cadeaux le 6 janvier, avec les Rois mages.",
+        lignes: [["la Nochebuena", "le soir du 24 décembre"], ["la Navidad", "Noël, le 25 décembre"], ["los Reyes", "les Rois, le 6 janvier"]] },
+      { titre: "2. Le présent, rappel avec hacer", texte: "Seul *yo* est irrégulier : **hago**.",
+        verbe: { v: "hacer", sens: "faire", fr: ["je fais", "tu fais", "il, elle fait", "nous faisons", "vous faites", "ils, elles font"] },
+        exemples: [
+          ["¿Qué hacéis en Navidad?", "Qu'est-ce que vous faites à Noël ?"],
+          ["¿Cenáis en casa en Nochebuena?", "Vous dînez à la maison le soir du réveillon ?"],
+          ["Tengo un regalo para Dorian.", "J'ai un cadeau pour Dorian."],
+        ] },
+    ],
+    piege: "« À Noël », c'est **en Navidad**, pas ~~a Navidad~~.",
+  },
+  "Noël-L2": {
+    sert: "Pour dire que c'est bon, que tu adores, et trinquer.",
+    points: [
+      { titre: "1. C'est bon : está rico", texte: "Pour un plat que tu goûtes, on prend *estar*. **rico** s'accorde avec le plat.",
+        lignes: [["El turrón **está** muy **rico**.", "Le touron est très bon."]],
+        exemples: [["La cena está muy rica.", "Le dîner est très bon.", "rica = bonne, au féminin"]] },
+      { titre: "2. J'adore : me encanta", texte: "Apprends-le comme un bloc pour l'instant : la règle vient en U6.",
+        lignes: [["**Me encanta** el turrón.", "J'adore le touron."]],
+        exemples: [
+          ["¡Está todo muy rico!", "Tout est très bon !"],
+          ["Me encanta la cena de Nochebuena.", "J'adore le repas du réveillon."],
+          ["¿Brindamos con cava?", "On trinque au cava ?"],
+        ] },
+    ],
+    piege: "« C'est bon », à table : **está rico**, pas ~~es rico~~. Avec *ser*, en parlant d'une personne, *rico* veut dire riche.",
+  },
+  "Noël-L3": {
+    sert: "Pour être un bon invité : te présenter, trinquer, proposer ton aide.",
+    points: [
+      { titre: "1. Quatre phrases toutes faites",
+        lignes: [["Encantado de conocerte.", "Ravi de te connaître."], ["¡Que aproveche!", "Bon appétit !"], ["¡Salud!", "Santé !"], ["¿Te ayudo?", "Je t'aide ?"]] },
+      { titre: "2. encantado ou encantada", texte: "Le mot s'accorde avec la personne qui parle.",
+        deux: [
+          { nom: "encantado", texte: "un homme parle", ex: [["Soy Kevin, encantado.", "Je suis Kevin, enchanté."]] },
+          { nom: "encantada", texte: "une femme parle", ex: [["Soy Blanca, encantada.", "Je suis Blanca, enchantée."]] },
+        ] },
+      { titre: "3. ¿Te ayudo a…?", texte: "**¿Te ayudo a** + infinitif : je t'aide à…",
+        exemples: [
+          ["¿Te ayudo a poner la mesa?", "Je t'aide à mettre la table ?"],
+          ["¿Te ayudo a cocinar?", "Je t'aide à cuisiner ?"],
+          ["En España la sobremesa es muy larga.", "En Espagne, on reste très longtemps à table après le repas.", "larga = longue"],
+        ] },
+    ],
+    piege: "Toi, tu dis toujours **encantado**, même à une femme.",
+  },
+  "U16-L1": {
+    sert: "Pour dire ce que tu vas faire bientôt.",
+    points: [
+      { titre: "1. ir a + infinitif", texte: "C'est *ir*, que tu connais, puis **a**, puis le verbe à l'infinitif.",
+        verbe: { v: "ir", sens: "aller", fr: ["je vais", "tu vas", "il, elle va", "nous allons", "vous allez", "ils, elles vont"] },
+        lignes: [["voy **a** entrenar", "je vais m'entraîner"], ["vamos **a** cenar", "nous allons dîner"]],
+        exemples: [
+          ["¿Qué vas a hacer esta noche?", "Qu'est-ce que tu vas faire ce soir ?"],
+          ["Mañana no voy a trabajar.", "Demain, je ne vais pas travailler."],
+          ["Blanca va a preparar la cena.", "Blanca va préparer le dîner."],
+        ] },
+      { titre: "2. Avec un verbe en ‑se", texte: "Comme après *antes de* : l'infinitif garde son r, et le petit mot se colle à la fin.",
+        lignes: [["voy a duchar**me**", "je vais me doucher"], ["vamos a vestir**nos**", "nous allons nous habiller"]] },
+    ],
+    piege: "N'oublie pas le **a**, que le français n'a pas : **voy a preparar**, pas ~~voy preparar~~.",
   },
   "U9-L1": {
     sert: "Pour raconter ce que tu as fait aujourd'hui.",
@@ -403,5 +469,197 @@ export const COURS = {
           ["Un beso a Blanca.", "Bisous à Blanca."],
         ] },
     ],
+  },
+  "U4-L1": {
+    sert: "Pour parler de tes enfants, et dire à qui sont les choses.",
+    points: [
+      { titre: "1. mi, tu, su", texte: "Ils ne changent qu'au pluriel : un **‑s**. Pas de féminin.",
+        lignes: [["**mi** hijo, **mi** hija", "mon fils, ma fille"], ["**tu** hijo, **tus** hijos", "ton fils, tes enfants"], ["**su** hijo, **sus** hijos", "son fils, ses enfants"]],
+        apres: "*su* veut dire son, sa, leur, et aussi votre, quand tu parles à quelqu'un avec *usted*." },
+      { titre: "2. nuestro", texte: "Lui, il s'accorde en tout : masculin, féminin, pluriel.",
+        lignes: [["nuestr**o** piso", "notre appartement"], ["nuestr**a** casa", "notre maison"], ["nuestr**os** hijos", "nos enfants"], ["nuestr**as** vacaciones", "nos vacances"]],
+        exemples: [
+          ["Dorian hace sus deberes.", "Dorian fait ses devoirs.", "deberes = devoirs"],
+          ["Nuestra boda es en junio.", "Notre mariage est en juin."],
+          ["Señora, ¿es su teléfono?", "Madame, c'est votre téléphone ?"],
+        ] },
+    ],
+    piege: "« Leurs enfants » et « ses enfants », c'est pareil : **sus hijos**. Le s vient des enfants, pas des parents.",
+  },
+  "U4-L2": {
+    sert: "Pour décrire quelqu'un.",
+    points: [
+      { titre: "1. ser, pour dire comment il est", texte: "La taille, le caractère, la beauté : toujours avec *ser*.",
+        lignes: [["**Soy** un poco tímido.", "Je suis un peu timide."], ["Blanca **es** guapa.", "Blanca est belle."]] },
+      { titre: "2. L'adjectif s'accorde",
+        lignes: [["alt**o**, alt**a**", "grand, grande"], ["alt**os**, alt**as**", "grands, grandes"], ["fuert**e**, fuert**es**", "fort(e), fort(e)s"]],
+        apres: "En **‑e**, l'adjectif est le même au masculin et au féminin. Un homme et une femme ensemble : masculin pluriel, **altos**.",
+        exemples: [
+          ["Dorian es simpático.", "Dorian est gentil."],
+          ["Los niños son muy guapos.", "Les enfants sont très beaux."],
+          ["¿Cómo es tu jefa? Es alta y simpática.", "Elle est comment, ta cheffe ? Elle est grande et sympathique."],
+        ] },
+    ],
+    piege: "Au pluriel, l'adjectif prend un s, et il s'entend : **los niños son altos**, pas ~~los niños son alto~~.",
+  },
+  "U4-L3": {
+    sert: "Pour dire comment quelqu'un va.",
+    points: [
+      { titre: "1. estar, pour l'état du moment", texte: "L'adjectif s'accorde, comme avec *ser*.",
+        lignes: [["Blanca está cansad**a**.", "Blanca est fatiguée."], ["Están content**os**.", "Ils sont contents."], ["Está trist**e**.", "Il, elle est triste."]] },
+      { titre: "2. ser ou estar",
+        deux: [
+          { nom: "ser", texte: "comment il est", ex: [["Es tímido.", "Il est timide."]] },
+          { nom: "estar", texte: "comment il va, maintenant", ex: [["Está nervioso.", "Il est nerveux."]] },
+        ],
+        exemples: [
+          ["¿Estás enfadado?", "Tu es fâché ?"],
+          ["Hoy estoy un poco cansado.", "Aujourd'hui, je suis un peu fatigué."],
+          ["Léo está enfermo y no va al cole.", "Léo est malade et il ne va pas à l'école."],
+        ] },
+    ],
+    piege: "Fatigué, content, malade : **estoy cansado**, pas ~~soy cansado~~.",
+  },
+  "U4-L4": {
+    sert: "Pour dire ce qu'il faut faire : les devoirs, le travail…",
+    points: [
+      { titre: "tener que + infinitif", texte: "C'est « devoir ». *tener* se conjugue, puis **que**, puis l'infinitif.",
+        verbe: { v: "tener", sens: "avoir", fr: ["j'ai", "tu as", "il, elle a", "nous avons", "vous avez", "ils, elles ont"] },
+        lignes: [["**tengo que** trabajar", "je dois travailler"], ["**tiene que** estudiar", "il, elle doit étudier"]],
+        exemples: [
+          ["Dorian tiene que hacer los deberes.", "Dorian doit faire ses devoirs."],
+          ["Mañana tenemos que levantarnos temprano.", "Demain, nous devons nous lever tôt."],
+          ["¿Tienes que trabajar el sábado?", "Tu dois travailler samedi ?"],
+        ] },
+    ],
+    piege: "N'oublie pas **que** : **tengo que trabajar**, pas ~~tengo trabajar~~.",
+  },
+  "U4-L5": {
+    sert: "Pour dire qui est qui dans la famille.",
+    points: [
+      { titre: "1. de, pour dire « de qui »",
+        lignes: [["el padre **de** Blanca", "le père de Blanca"], ["la tía **de** Léo", "la tante de Léo"]] },
+      { titre: "2. de + el = del", texte: "Les deux se collent. Avec *la*, *los*, *las*, rien ne change.",
+        lignes: [["el libro **del** niño", "le livre de l'enfant"], ["el libro **de la** niña", "le livre de la petite fille"], ["la clase **de los** niños", "la classe des enfants"]],
+        exemples: [
+          ["El padre de Blanca es el abuelo de Léo.", "Le père de Blanca est le grand-père de Léo."],
+          ["La hermana de Blanca es la tía de Dorian.", "La sœur de Blanca est la tante de Dorian."],
+          ["Es el despacho del profesor.", "C'est le bureau du professeur."],
+        ] },
+    ],
+    piege: "« Le livre de l'enfant » : **el libro del niño**, pas ~~el libro de el niño~~.",
+  },
+  "U4-L6": {
+    sert: "Pour présenter ta famille en 1 minute.",
+    points: [
+      { titre: "Quel verbe pour quoi ?", texte: "Trois verbes suffisent pour parler des gens.",
+        lignes: [["Blanca **es** mi novia.", "ser : qui il est, comment il est"], ["Hoy **está** cansada.", "estar : comment il va"], ["Dorian **tiene** siete años.", "tener : l'âge, la famille"]],
+        exemples: [
+          ["Vivimos juntos en Huesca.", "Nous vivons ensemble à Huesca."],
+          ["Tengo tres hermanas.", "J'ai trois sœurs."],
+          ["¿Quién cuida de los niños hoy?", "Qui s'occupe des enfants aujourd'hui ?"],
+        ] },
+    ],
+    piege: "L'âge, c'est avec *tener* : **Dorian tiene siete años**, pas ~~Dorian es siete años~~.",
+  },
+  "U6-L1": {
+    sert: "Pour dire ce que tu aimes, ce que tu adores, ou pas.",
+    points: [
+      { titre: "1. gusta ou gustan", texte: "Le verbe suit la chose aimée, pas la personne. C'est comme « ça me plaît ». *encantar* (adorer) marche pareil.",
+        lignes: [["Me gust**a** el café.", "J'aime le café."], ["Me gust**an** los perros.", "J'aime les chiens."], ["Me encant**an** las vacaciones.", "J'adore les vacances."]] },
+      { titre: "2. Le petit mot dit à qui",
+        lignes: [["**me** gusta", "j'aime"], ["**te** gusta", "tu aimes"], ["**le** gusta", "il, elle aime"], ["**nos** gusta", "nous aimons"], ["**os** gusta", "vous aimez"], ["**les** gusta", "ils, elles aiment"]],
+        apres: "Avec un nom, on garde les deux : **A Blanca le gusta**…",
+        exemples: [
+          ["No me gustan los lunes.", "Je n'aime pas les lundis."],
+          ["¿Os gusta el turrón?", "Vous aimez le touron ?"],
+          ["A Blanca le gusta el café.", "Blanca aime le café."],
+        ] },
+    ],
+    piege: "« J'aime le café » : **me gusta el café**, pas ~~gusto el café~~.",
+  },
+  "U6-L2": {
+    sert: "Pour commander au bar.",
+    points: [
+      { titre: "1. Commander poliment",
+        lignes: [["**¿Me pones** una caña?", "Tu me mets une bière ?"], ["**Quería** un agua.", "Je voudrais une eau."], ["**La cuenta**, por favor.", "L'addition, s'il te plaît."]],
+        apres: "Avec *usted*, c'est **¿Me pone…?**" },
+      { titre: "2. pedir : le e devient i", texte: "Sauf avec *nosotros* et *vosotros*.",
+        verbe: { v: "pedir", d: "i", sens: "commander", fr: ["je commande", "tu commandes", "il, elle commande", "nous commandons", "vous commandez", "ils, elles commandent"] },
+        exemples: [
+          ["¿Me pones un café, por favor?", "Tu me mets un café, s'il te plaît ?"],
+          ["¿Qué pides?", "Qu'est-ce que tu commandes ?"],
+          ["Blanca pide un vino.", "Blanca commande un vin."],
+        ] },
+    ],
+    piege: "Avec *nosotros*, le e reste : **pedimos**, pas ~~pidimos~~.",
+  },
+  "U6-L3": {
+    sert: "Pour dire ce que tu manges.",
+    points: [
+      { titre: "1. Pas de « du », « de la »", texte: "Le français dit « du pain » ; l'espagnol dit juste le nom.",
+        lignes: [["Como **pan**.", "Je mange du pain."], ["Quiero **agua**.", "Je veux de l'eau."]] },
+      { titre: "2. mucho, poco + nom", texte: "Pas de *de* non plus, et ils s'accordent avec le nom.",
+        lignes: [["much**o** pescado", "beaucoup de poisson"], ["much**a** fruta", "beaucoup de fruits"], ["poc**a** carne", "peu de viande"], ["poc**os** clientes", "peu de clients"]],
+        exemples: [
+          ["¿Comes pescado?", "Tu manges du poisson ?"],
+          ["Los niños comen mucha fruta.", "Les enfants mangent beaucoup de fruits."],
+          ["No quiero vino, gracias.", "Je ne veux pas de vin, merci."],
+        ] },
+    ],
+    piege: "**Como pan**, **mucha fruta** : pas ~~como del pan~~, pas ~~mucho de fruta~~.",
+  },
+  "U6-L4": {
+    sert: "Pour donner ton avis sur un plat.",
+    points: [
+      { titre: "1. está rico ou es rico",
+        deux: [
+          { nom: "está rico", texte: "ce plat-là, que tu goûtes maintenant", ex: [["La carne está muy rica.", "La viande est très bonne."]] },
+          { nom: "es rico", texte: "ce plat en général", ex: [["El pan de Huesca es rico.", "Le pain de Huesca est bon."]] },
+        ],
+        apres: "Le prix, c'est en général : **es caro**, **es barato**." },
+      { titre: "2. demasiado = trop", texte: "Devant un adjectif, **demasiado** ne change jamais. C'est l'adjectif qui s'accorde.",
+        lignes: [["**demasiado** car**o**", "trop cher"], ["**demasiado** car**a**", "trop chère"]],
+        exemples: [
+          ["¡Está muy rico! Pero estoy lleno.", "C'est très bon ! Mais je n'ai plus faim."],
+          ["La casa es demasiado cara.", "La maison est trop chère."],
+          ["¿Es picante?", "C'est épicé ?"],
+        ] },
+    ],
+    piege: "« Trop chère » : **demasiado cara**, pas ~~demasiada cara~~.",
+  },
+  "U6-L5": {
+    sert: "Pour proposer une sortie, et répondre « moi aussi ».",
+    points: [
+      { titre: "1. ¿Te apetece…?", texte: "« Ça te dit ? » Il marche comme *gustar* : le petit mot dit à qui.",
+        lignes: [["¿**Te apetece** una caña?", "Ça te dit, une bière ?"], ["**Me apetece** salir.", "J'ai envie de sortir."], ["**Me apetecen** unas cañas.", "J'ai envie de bières."]] },
+      { titre: "2. también ou tampoco",
+        deux: [
+          { nom: "también", texte: "la phrase est positive", ex: [["Me gusta el vino. —A mí también.", "J'aime le vin. — Moi aussi."]] },
+          { nom: "tampoco", texte: "la phrase est négative", ex: [["No me gusta el vino. —A mí tampoco.", "Je n'aime pas le vin. — Moi non plus."]] },
+        ],
+        apres: "Avec un prénom : **A Dorian también** = Dorian aussi, **A Dorian tampoco** = Dorian non plus.",
+        exemples: [
+          ["¿Te apetece cenar en la terraza?", "Ça te dit de dîner en terrasse ?"],
+          ["Hoy no me apetece cocinar.", "Aujourd'hui, je n'ai pas envie de cuisiner."],
+          ["A Blanca le apetece quedar con amigos.", "Blanca a envie de voir des amis."],
+        ] },
+    ],
+    piege: "Après *me gusta* ou *me apetece*, « moi aussi » se dit **a mí también**, pas ~~yo también~~.",
+  },
+  "U6-L6": {
+    sert: "Pour parler de tes loisirs.",
+    points: [
+      { titre: "1. gustar + infinitif", texte: "Devant un verbe, toujours **gusta**, même s'il y a deux verbes.",
+        lignes: [["Me **gusta** viajar.", "J'aime voyager."], ["Nos **gusta** leer y cocinar.", "Nous aimons lire et cuisiner."]] },
+      { titre: "2. Devant un nom, regarde le nombre",
+        lignes: [["Me **gusta** la música.", "J'aime la musique."], ["Me **gustan** las series.", "J'aime les séries."]],
+        exemples: [
+          ["¿Te gusta viajar?", "Tu aimes voyager ?"],
+          ["A los niños les encanta ver películas.", "Les enfants adorent regarder des films."],
+          ["A Blanca le gustan las series, y a mí me gusta el deporte.", "Blanca aime les séries, et moi, j'aime le sport."],
+        ] },
+    ],
+    piege: "Deux verbes, mais toujours **gusta** : **me gusta leer y viajar**, pas ~~me gustan leer y viajar~~.",
   },
 };
