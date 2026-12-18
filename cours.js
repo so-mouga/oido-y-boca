@@ -236,4 +236,172 @@ export const COURS = {
     ],
     piege: "**a** pour où tu vas, **en** pour où tu es : *voy a Huesca*, *estoy en Huesca*. Pas ~~voy en Huesca~~.",
   },
+  "U9-L1": {
+    sert: "Pour raconter ce que tu as fait aujourd'hui.",
+    points: [
+      { titre: "Le passé composé", texte: "**haber** au présent + le participe. Les verbes en ‑ar font **‑ado**, ceux en ‑er et ‑ir font **‑ido**.",
+        verbe: { v: "trabajar", t: "pc", sens: "travailler", fr: ["j'ai travaillé", "tu as travaillé", "il, elle a travaillé", "nous avons travaillé", "vous avez travaillé", "ils, elles ont travaillé"] },
+        lignes: [["he com**ido**", "j'ai mangé"], ["he sal**ido**", "je suis sorti"]],
+        exemples: [
+          ["Esta mañana he desayunado en casa.", "Ce matin, j'ai pris le petit-déjeuner à la maison."],
+          ["¿Has comido con Blanca?", "Tu as déjeuné avec Blanca ?"],
+          ["Esta semana hemos ido al gimnasio.", "Cette semaine, nous sommes allés à la salle."],
+        ] },
+    ],
+    piege: "Toujours *haber*, même là où le français dit « je suis » : **he ido**, **he salido**. Pas ~~soy ido~~.",
+  },
+  "U9-L2": {
+    sert: "Pour dire ce que tu n'as pas fait, et poser la question.",
+    points: [
+      { titre: "No et le petit mot avant haber", texte: "*he* et le participe ne se séparent jamais : **no** et **me, te, se…** se mettent devant.",
+        lignes: [["**No** he terminado.", "Je n'ai pas fini."], ["**Me** he levantado a las siete.", "Je me suis levé à sept heures."], ["¿**Te** has duchado?", "Tu t'es douché ?"], ["**No me** he duchado.", "Je ne me suis pas douché."]],
+        apres: "Dans l'ordre : **no**, puis **me, te, se…**, puis *haber*, puis le participe.",
+        exemples: [
+          ["No he enviado el correo.", "Je n'ai pas envoyé le mail."],
+          ["¿Has terminado?", "Tu as fini ?"],
+          ["Esta mañana me he levantado temprano.", "Ce matin, je me suis levé tôt."],
+        ] },
+    ],
+    piege: "Rien entre *he* et le participe : **no he terminado**, **me he levantado**. Pas ~~he no terminado~~, pas ~~he me levantado~~.",
+  },
+  "U9-L3": {
+    sert: "Pour répondre à la question du soir : ¿Qué has hecho hoy?",
+    points: [
+      { titre: "5 participes irréguliers", texte: "Ils ne finissent pas en ‑ado ou ‑ido : ils s'apprennent par cœur.",
+        lignes: [["hacer → **hecho**", "faire → fait"], ["decir → **dicho**", "dire → dit"], ["ver → **visto**", "voir → vu"], ["poner → **puesto**", "mettre → mis"], ["escribir → **escrito**", "écrire → écrit"]],
+        exemples: [
+          ["¿Qué has hecho hoy?", "Qu'est-ce que tu as fait aujourd'hui ?"],
+          ["Hoy no he visto la tele.", "Aujourd'hui, je n'ai pas regardé la télé."],
+          ["He escrito un correo en español.", "J'ai écrit un mail en espagnol."],
+        ] },
+    ],
+    piege: "**he hecho**, **he puesto**, pas ~~he hacido~~, pas ~~he ponido~~.",
+  },
+  "U9-L4": {
+    sert: "Pour raconter les petits accidents de la maison.",
+    points: [
+      { titre: "3 autres participes irréguliers",
+        lignes: [["volver → **vuelto**", "rentrer → rentré"], ["romper → **roto**", "casser → cassé"], ["abrir → **abierto**", "ouvrir → ouvert"]] },
+      { titre: "Le participe ne change pas", texte: "Après *haber*, il reste toujours en ‑o, même pour une femme ou pour plusieurs.",
+        exemples: [
+          ["Blanca ha vuelto del gimnasio.", "Blanca est rentrée de la salle."],
+          ["Léo y Dorian han roto un vaso.", "Léo et Dorian ont cassé un verre."],
+          ["¿Has abierto la ventana?", "Tu as ouvert la fenêtre ?"],
+        ] },
+    ],
+    piege: "**Blanca ha vuelto**, pas ~~Blanca ha vuelta~~.",
+  },
+  "U9-L5": {
+    sert: "Pour dire ce qui est déjà fait, ce qui ne l'est pas encore, et ce que tu viens de faire.",
+    points: [
+      { titre: "1. ya, todavía no, aún no",
+        lignes: [["**Ya** he comido.", "J'ai déjà mangé."], ["**Todavía no** he terminado.", "Je n'ai pas encore fini."], ["**Aún no** he terminado.", "Je n'ai pas encore fini."]] },
+      { titre: "2. acabar de", texte: "**acabar de** + infinitif = venir de.",
+        lignes: [["**Acabo de** llegar.", "Je viens d'arriver."]],
+        exemples: [
+          ["Ya he hecho la compra.", "J'ai déjà fait les courses."],
+          ["Acabo de volver del gimnasio.", "Je viens de rentrer de la salle."],
+          ["¿Ya has cenado?", "Tu as déjà dîné ?"],
+        ] },
+    ],
+    piege: "« Je viens d'arriver » : **acabo de llegar**. Pas ~~vengo de llegar~~.",
+  },
+  "U5-L1": {
+    sert: "Pour saluer quelqu'un dans la rue, en tu ou en vous.",
+    points: [
+      { titre: "tú ou usted", texte: "En Espagne, on dit *tú* presque à tout le monde.",
+        deux: [
+          { nom: "tú", texte: "presque partout", ex: [["¿Cómo estás?", "Comment vas-tu ?"]] },
+          { nom: "usted", texte: "une personne âgée, un cadre très formel ; le verbe se conjugue comme avec él, ella", ex: [["¿Cómo está usted?", "Comment allez-vous ?"]] },
+        ],
+        exemples: [
+          ["¡Hola! ¿Qué tal? ¡Cuánto tiempo!", "Salut ! Ça va ? Ça fait longtemps !"],
+          ["Bien, gracias, ¿y tú?", "Bien, merci, et toi ?"],
+          ["Hola, señora. ¿Cómo está usted?", "Bonjour, madame. Comment allez-vous ?"],
+        ] },
+    ],
+    piege: "Avec *usted*, le verbe est à la 3e personne : **¿Cómo está usted?**, pas ~~¿Cómo estás usted?~~",
+  },
+  "U5-L2": {
+    sert: "Pour parler du temps qu'il fait.",
+    points: [
+      { titre: "1. hacer pour la météo", texte: "Là où le français dit « il fait », l'espagnol dit **hace**.",
+        lignes: [["**Hace** frío.", "Il fait froid."], ["**Hace** calor.", "Il fait chaud."], ["**Hace** sol.", "Il fait soleil."]] },
+      { titre: "2. muy ou mucho",
+        deux: [
+          { nom: "muy", texte: "devant un adjectif ou un adverbe (muy bien, muy temprano)", ex: [["La comida está muy caliente.", "Le plat est très chaud."]] },
+          { nom: "mucho", texte: "devant un nom", ex: [["Hace mucho frío.", "Il fait très froid."]] },
+        ],
+        exemples: [
+          ["Hoy llueve: me quedo en casa.", "Aujourd'hui il pleut : je reste à la maison."],
+          ["En agosto hace mucho calor.", "En août, il fait très chaud."],
+          ["En Huesca hace mucho viento.", "À Huesca, il y a beaucoup de vent."],
+        ] },
+    ],
+    piege: "*frío* est un nom ici : **hace mucho frío**, pas ~~hace muy frío~~.",
+  },
+  "U5-L3": {
+    sert: "Pour réagir à une nouvelle, sans faire de phrase.",
+    points: [
+      { titre: "¡Qué + adjectif ou nom!", texte: "Un seul mot après **qué**, sans article.",
+        lignes: [["¡**Qué** bien!", "Super !"], ["¡**Qué** pena!", "Dommage !"], ["¡**Qué** frío!", "Qu'il fait froid !"]],
+        exemples: [
+          ["¿En serio? ¡Qué bien!", "Sérieux ? Super !"],
+          ["Vaya, hoy llueve.", "Zut, aujourd'hui il pleut."],
+          ["¿No puedes ir? ¡Qué pena!", "Tu ne peux pas y aller ? Dommage !"],
+        ] },
+    ],
+    piege: "Pas d'article après *qué* : **¡Qué pena!**, pas ~~¡Qué una pena!~~",
+  },
+  "U5-L4": {
+    sert: "Pour poser des questions, à une personne ou à un groupe.",
+    points: [
+      { titre: "1. Les mots des questions", texte: "Dans une question, ils prennent un accent.",
+        lignes: [["¿**Dónde**?", "Où ?"], ["¿**Cuándo**?", "Quand ?"], ["¿**Cuánto**?", "Combien ?"], ["¿**Quién**?", "Qui ?"], ["¿**Cuál**?", "Quel, lequel ? (parmi plusieurs)"]],
+        apres: "Devant *es*, c'est **¿Cuál es…?** : *¿Cuál es tu número de teléfono?* Pas ~~¿Qué es tu número?~~" },
+      { titre: "2. ¿por qué? ou porque",
+        deux: [
+          { nom: "¿por qué?", texte: "la question, en deux mots", ex: [["¿Por qué no comes?", "Pourquoi tu ne manges pas ?"]] },
+          { nom: "porque", texte: "la réponse, en un mot", ex: [["Porque no tengo hambre.", "Parce que je n'ai pas faim."]] },
+        ] },
+      { titre: "3. vosotros", texte: "Pour parler à un couple ou à un groupe, en Espagne : **vosotros**.",
+        exemples: [
+          ["¿Dónde vivís?", "Où est-ce que vous habitez ?"],
+          ["¿Cuándo volvéis?", "Quand est-ce que vous rentrez ?"],
+          ["¿Quién cocina hoy?", "Qui cuisine aujourd'hui ?"],
+        ] },
+    ],
+    piege: "La question en deux mots, la réponse en un : **¿Por qué?** — **Porque…** Pas ~~¿Porque no comes?~~",
+  },
+  "U5-L5": {
+    sert: "Pour dire ce que tu es en train de faire en ce moment.",
+    points: [
+      { titre: "estar + gérondif", texte: "Les verbes en ‑ar font **‑ando**, ceux en ‑er et ‑ir font **‑iendo**.",
+        lignes: [["estoy trabaj**ando**", "je suis en train de travailler"], ["estoy com**iendo**", "je suis en train de manger"], ["estoy escrib**iendo**", "je suis en train d'écrire"]],
+        exemples: [
+          ["¿Qué estás haciendo?", "Qu'est-ce que tu es en train de faire ?"],
+          ["Blanca está cocinando.", "Blanca est en train de cuisiner."],
+          ["Estoy buscando a Dorian.", "Je suis en train de chercher Dorian."],
+        ] },
+      { titre: "‑ando ou ‑ado",
+        deux: [
+          { nom: "trabajando", texte: "en train de travailler", ex: [["Estoy trabajando.", "Je suis en train de travailler."]] },
+          { nom: "trabajado", texte: "travaillé (le passé composé)", ex: [["He trabajado.", "J'ai travaillé."]] },
+        ] },
+    ],
+    piege: "Avec *estar*, le gérondif : **estoy trabajando**, pas ~~estoy trabajado~~. Avec *haber*, le participe : **he trabajado**.",
+  },
+  "U5-L6": {
+    sert: "Pour faire toute une conversation de rue, du bonjour à l'au revoir.",
+    points: [
+      { titre: "Une conversation", texte: "Tout ce que tu as vu dans l'unité, dans l'ordre.",
+        lignes: [["¡Hola! ¿Qué tal? ¡Cuánto tiempo!", "Salut ! Ça va ? Ça fait longtemps !"], ["Bien, gracias, ¿y tú?", "Bien, merci, et toi ?"], ["Muy ocupado, estoy trabajando mucho.", "Très occupé, je travaille beaucoup."], ["¿En serio? ¡Qué pena!", "Sérieux ? Dommage !"], ["Me tengo que ir, que tengo prisa.", "Je dois y aller, je suis pressé."], ["¡Nos vemos! ¡Que vaya bien!", "À plus ! Bonne continuation !"]] },
+      { titre: "Partir", texte: "**irse** = s'en aller : *me voy*, *te vas*…",
+        exemples: [
+          ["Me voy, que tengo prisa.", "J'y vais, je suis pressé."],
+          ["Hasta luego, ¡nos vemos el sábado!", "À plus tard, on se voit samedi !"],
+          ["Un beso a Blanca.", "Bisous à Blanca."],
+        ] },
+    ],
+  },
 };
