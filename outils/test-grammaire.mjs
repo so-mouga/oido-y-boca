@@ -27,7 +27,7 @@ const { RESERVES } = await import(path.join(tmp, "grammaire-reserves.js"));
 const { lireCsv, versMots } = await import(path.join(tmp, "donnees.js"));
 const { conjuguer, TEMPS } = await import(path.join(tmp, "controles.js"));
 const { verbeDe } = await import(path.join(tmp, "dico.js"));
-const { LECONS, rangPlan, finUnitePlan, debutUnite, lecon: trouverLecon } = await import(path.join(tmp, "position.js"));
+const { LECONS, PLAN_JUIN, rangPlan, finUnitePlan, debutUnite, lecon: trouverLecon } = await import(path.join(tmp, "position.js"));
 const { NOMS } = await import(path.join(tmp, "lectures.js"));
 const { lireCarnet } = await import(path.join(tmp, "carnet.js"));
 
@@ -191,7 +191,8 @@ for (const [id, r] of Object.entries(RESERVES)) {
     if (!q.v && !q.expl) ko(`${id} : « ${q.fr} » sans explication`);
     if (q.v) { try { conjuguer(q.v, q.p, q.d); } catch { ko(`${id} : ${q.v} ne se conjugue pas`); } }
     if (q.v && q.p == null) ko(`${id} : « ${q.fr} » a un verbe mais pas de personne`);
-    for (const r_ of G.reponses(q)) if (r_.split(/\s+/).length > 4) ko(`${id} : « ${r_} » : pas de phrase entière dans un trou`);
+    // Seulement la réponse montrée : une autre bonne réponse peut être plus longue (« un sitio en el que »).
+    for (const r_ of G.reponses(q).slice(0, 1)) if (r_.split(/\s+/).length > 4) ko(`${id} : « ${r_} » : pas de phrase entière dans un trou`);
   }
   const nb = phs.length + (r.gens ? 6 : 0);
   if (nb < 12) ko(`${id} : seulement ${phs.length} phrases (il en faut au moins 12)`);
@@ -254,10 +255,34 @@ function vusJusqua(rang) {
   return vus;
 }
 const CLITIQUES = ["me", "te", "se", "nos", "os"];
+// Le subjonctif présent des verbes déjà vus : *yo* au présent, sans le o, et la voyelle change (U22-L1). Le moteur ne connaît pas ce temps.
+const SUBJ = { ser: "sea", ir: "vaya", estar: "esté" };
+function subjonctif(inf, d) {
+  const ar = inf.endsWith("ar"), fins = ar ? ["e", "es", "e", "emos", "éis", "en"] : ["a", "as", "a", "amos", "áis", "an"];
+  if (SUBJ[inf]) { const x = SUBJ[inf].slice(0, -1); return inf === "estar" ? ["esté", "estés", "esté", "estemos", "estéis", "estén"] : fins.map(f => x + f); }
+  const yo = conjuguer(inf, 0, d), nous = conjuguer(inf, 3, d), r = yo.slice(0, -1);
+  if (!/o$/.test(yo)) return [];
+  // Avec nosotros et vosotros, une voyelle qui change au présent ne change pas ici (podamos, perdáis), sauf en -ir (durmamos).
+  const rn = d && !inf.endsWith("ir") ? nous.slice(0, -4) : d ? conjuguer(inf, 2, d, "ps").slice(0, -2) : r;
+  const son = x => ar ? x.replace(/c$/, "qu").replace(/g$/, "gu").replace(/z$/, "c") : x;
+  return fins.map((f, p) => son(p === 3 || p === 4 ? rn : r) + f);
+}
+const cacheSubj = new Map();
+function subjonctifs(vus) {
+  if (!cacheSubj.has(vus)) {
+    const s = new Set();
+    for (const inf of vus) if (/[aei]r$/.test(inf)) for (const d of [undefined, "ue", "ie", "i"]) {
+      // Une voyelle qui change seulement si la forme *yo* est vue (puedo, pierdo), pour ne pas accepter une forme fausse.
+      try { if (vus.has(conjuguer(inf, 0, d))) for (const w of subjonctif(inf, d)) s.add(w); } catch { /* */ }
+    }
+    cacheSubj.set(vus, s);
+  }
+  return cacheSubj.get(vus);
+}
 for (const [id, r] of Object.entries(RESERVES)) {
   if (r.gen) continue;
   const rang = Math.max(finUnitePlan(id), rangPlan(DEPUIS));
-  const vus = vusJusqua(rang);
+  const vus = vusJusqua(rang), unite = PLAN_JUIN.includes(id) ? 0 : Number(id.match(/^U(\d+)/)?.[1] || 0);
   for (const q of r.phrases || []) {
     const donnes = new Set();
     // Le verbe donné : ses formes comptent comme vues seulement si l'infinitif est déjà vu.
@@ -268,7 +293,13 @@ for (const [id, r] of Object.entries(RESERVES)) {
       || rang >= debutUnite(10) && ["los", "las", "lo", "la", "les", "le"].some(c => w.endsWith(c) && w.length - c.length >= 2
         && [w.slice(0, -c.length), sansAccent(w.slice(0, -c.length))].some(b => vus.has(b) || donnes.has(b)))
       // L'impératif avec vosotros d'un verbe déjà vu (*levantad, venid*), appris en U24-L5.
-      || rang >= debutUnite(24) && /[aei]d$/.test(w) && vus.has(w.slice(0, -1) + "r");
+      || rang >= debutUnite(24) && /[aei]d$/.test(w) && vus.has(w.slice(0, -1) + "r")
+      // Les unités faites après le plan : le superlatif en -ísimo (U20-L5), les diminutifs (U21-L4), le subjonctif (U22).
+      || unite >= 20 && /ísim[oa]s?$/.test(w) && ["o", "e", ""].some(f => vus.has(w.replace(/ísim[oa]s?$/, "").replace(/qu$/, "c") + f))
+      || unite >= 21 && /i[tc][oa]s?$/.test(w) && ["o", "a"].some(f => vus.has(w.replace(/i[tc][oa]s?$/, "").replace(/qu$/, "c") + f))
+      // Deux petits mots collés à l'infinitif (*explicármelo*, piège de U25-L3), après *se lo* (U18-L4).
+      || unite >= 18 && /[áéí]r(me|te|se|nos|os)l[oa]s?$/.test(w) && vus.has(sansAccent(w.replace(/(me|te|se|nos|os)l[oa]s?$/, "")))
+      || unite >= 22 && subjonctifs(vus).has(w);
     // Seulement la première réponse, celle que Kevin voit : les autres sont acceptées même avec un mot pas encore vu (*quisiera*).
     const espagnol = [q.fr, G.reponses(q)[0], q.v && !r.verbe ? q.v : ""].join(" ");
     const inconnus = [...new Set(motsDe(espagnol))].filter(w => !connu(w));

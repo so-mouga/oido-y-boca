@@ -13,9 +13,9 @@
 //   dans le carnet) tant qu'aucune série à 80 % ou plus n'a été faite depuis. Le prof peut faire descendre, jamais monter ;
 // - le tirage : les phrases ratées d'abord, puis celles vues il y a le plus longtemps.
 
-import { conjuguer, explicationConjugaison, PERSONNES } from "./controles.js?v=121";
-import { enLettres, MOIS } from "./nombres.js?v=121";
-import { rangPlan, debutUnite } from "./position.js?v=121";
+import { conjuguer, explicationConjugaison, PERSONNES } from "./controles.js?v=122";
+import { enLettres, MOIS } from "./nombres.js?v=122";
+import { rangPlan, debutUnite } from "./position.js?v=122";
 
 export const SEUIL = 0.8;
 export const ECART_ACQUISE = 3;   // jours entre deux séries réussies pour « Acquise »
@@ -194,6 +194,9 @@ export const SENS_ACCENT = {
   // L'orthographe change devant le e : pagué, busqué…
   pagué: "j'ai payé", pague: "qu'il paie", apagué: "j'ai éteint", apague: "qu'il éteigne",
   busqué: "j'ai cherché", busque: "qu'il cherche", llegué: "je suis arrivé", llegue: "qu'il arrive",
+  // Les leçons hors du plan : le subjonctif, et les petits mots écrits dans les réponses.
+  esté: "qu'il soit", este: "ce", olvidé: "j'ai oublié", olvide: "qu'il oublie", molesté: "j'ai dérangé", moleste: "qu'il dérange",
+  maño: "aragonais", mano: "main", quién: "qui (question)", quien: "qui", mí: "moi", mi: "mon, ma", él: "lui", el: "le", qué: "quoi", que: "que", cómo: "comment", como: "comme, ou je mange",
 };
 for (const [r, [je, il, moi, que]] of Object.entries(VERBES_ACCENT)) {
   SENS_ACCENT[`${r}o`] = je;
