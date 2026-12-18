@@ -4,12 +4,12 @@
 // Après chaque verbe : chaque ligne juste ou fausse, la règle ; à la fin : le score sur 36 et la grille personnes × groupes.
 // Les verbes ratés reviennent en premier à la série suivante (noterSeis). Rien ne touche à la révision des mots.
 
-import { esc, md, ICONES } from "../ui.js?v=118";
-import { corriger } from "../corriger.js?v=118";
-import { PERSONNES, sixFormes, regleVerbe } from "../controles.js?v=118";
-import { mesVerbes, tirerSeis, groupeDe, sensDe } from "../verbes.js?v=118";
-import { fichesSeis, noterSeis } from "../progression.js?v=118";
-import { vibrer, son } from "../retours.js?v=118";
+import { esc, md, ICONES } from "../ui.js?v=119";
+import { corriger } from "../corriger.js?v=119";
+import { PERSONNES, sixFormes, regleVerbe } from "../controles.js?v=119";
+import { mesVerbes, tirerSeis, groupeDe, sensDe } from "../verbes.js?v=119";
+import { fichesSeis, noterSeis } from "../progression.js?v=119";
+import { vibrer, son } from "../retours.js?v=119";
 
 const RETOUR = "#/dico/verbes";
 const FINS = { ar: ["o", "as", "a", "amos", "áis", "an"], er: ["o", "es", "e", "emos", "éis", "en"], ir: ["o", "es", "e", "imos", "ís", "en"] };

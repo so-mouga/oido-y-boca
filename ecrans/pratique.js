@@ -7,32 +7,32 @@
 // Sert aussi à la partie écrite d'un contrôle blanc (#/controle/U1/ecrit) : sans indice,
 // avec l'explication de la règle après chaque réponse, et un bilan par thème à la fin.
 
-import { esc, md, id, ICONES } from "../ui.js?v=118";
-import { lecon as trouver } from "../position.js?v=118";
-import { EXERCICES } from "../exercices.js?v=118";
-import { corriger } from "../corriger.js?v=118";
-import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon, difficile, garderAstuce } from "../progression.js?v=118";
-import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=118";
-import { jugerMot, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=118";
-import { dire } from "../voix.js?v=118";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=118";
-import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=118";
+import { esc, md, id, ICONES } from "../ui.js?v=119";
+import { lecon as trouver } from "../position.js?v=119";
+import { EXERCICES } from "../exercices.js?v=119";
+import { corriger, mots as decouperMots } from "../corriger.js?v=119";
+import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon, difficile, garderAstuce } from "../progression.js?v=119";
+import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=119";
+import { jugerMot, jugerPhrase, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=119";
+import { dire } from "../voix.js?v=119";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=119";
+import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=119";
 // Le micro « On me comprend ? » répond plus tard : l'écran se redessine par cet événement (écouté dans app.js).
 const redessiner = () => window.dispatchEvent(new Event("oyb-redessiner"));
-import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=118";
-import { RESERVE } from "../erreurs-phrases.js?v=118";
-import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=118";
-import { BONUS } from "../bonus.js?v=118";
-import { RESERVES } from "../grammaire-reserves.js?v=118";
-import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=118";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=118";
-import { entrerSiBloque, cleDe } from "../motsencours.js?v=118";
-import { phraseTouchable, marquesDe } from "../toucher.js?v=118";
-import { vibrer, son } from "../retours.js?v=118";
+import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=119";
+import { RESERVE } from "../erreurs-phrases.js?v=119";
+import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=119";
+import { BONUS } from "../bonus.js?v=119";
+import { RESERVES } from "../grammaire-reserves.js?v=119";
+import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=119";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=119";
+import { entrerSiBloque, cleDe } from "../motsencours.js?v=119";
+import { phraseTouchable, marquesDe, indexDe } from "../toucher.js?v=119";
+import { vibrer, son } from "../retours.js?v=119";
 import {
   enregistrementPossible, demarrerEnregistrement, arreterEnregistrement,
   effacerEnregistrement, aUnEnregistrement,
-} from "../enregistrement.js?v=118";
+} from "../enregistrement.js?v=119";
 
 const mouvementReduit = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -281,16 +281,17 @@ function vueEcrire(it, enTete) {
   const ok = r.niveau === "juste" || r.niveau === "accents";
   // « Presque : un mot » n'a pas de sens quand la réponse n'a qu'un mot (« Complète ») : c'est « Pas encore ».
   const unSeulMot = r.attendu.trim().split(/\s+/).length === 1;
-  const titre = { juste: s.indice ? "Juste, avec un indice" : "Juste", accents: "Juste, aux accents près", presque: unSeulMot ? "Pas encore" : "Presque : un mot", faux: "Pas encore", passe: "La réponse" }[r.niveau];
+  const titre = { juste: s.indice ? "Juste, avec un indice" : "Juste", accents: "Juste, aux accents près", presque: unSeulMot ? "Pas encore" : "Presque : un mot", faux: "Pas encore", passe: "La réponse", ...TITRES_PHRASE }[r.niveau];
   const surligne = (morceaux, cls) => morceaux.map(m => m.juste ? esc(m.brut) : `<mark class="${cls}">${esc(m.brut)}</mark>`).join(" ");
   const tape = s.saisie && r.tape ? `<p class="tape">${surligne(r.tape, "faux")}</p>` : s.saisie ? `<p class="tape">${esc(s.saisie)}</p>` : "";
   const bonne = trou ? (r.reponse ? surligne(r.reponse, "bon") : esc(r.attendu))
     : phraseTouchable(ctxVue, r.attendu, { marques: marquesDe(r.attendu, r.reponse, "bon") });
   return `${enTete}${consigne}${enonce}
     ${tape}
-    <div class="verdict ${ok ? "ok" : r.niveau === "passe" ? "ko passe" : "ko"}" role="status">
+    <div class="verdict ${ok ? "ok" : it.cle && r.note === 2 ? "mi" : r.niveau === "passe" ? "ko passe" : "ko"}" role="status">
       <b>${titre}</b>
       <div class="bonne">${ecouter(r.attendu)}<p lang="es">${bonne}</p></div>
+      ${it.cle ? aRevoir(r) : ""}
       ${r.niveau === "accents" ? `<p>Regarde les accents de la bonne réponse : à l'oral, ils disent où appuyer.</p>` : ""}
       ${r.astuce ? `<p>${esc(r.astuce)}</p>` : ""}
       ${it.controle || it.bonus || !ok ? explication(it, r) : ""}
@@ -300,6 +301,7 @@ function vueEcrire(it, enTete) {
     </div>
     ${it.cle ? blocTonAstuce(it.mot, ok) : ""}
     <div class="espace"></div>
+    ${it.cle ? ligneNote(it, it.cle) : ""}
     ${suiteErreur(it)}<button class="primaire" data-p="suivant">Suivant</button>`;
 }
 
@@ -594,6 +596,17 @@ function quandTexte(cle, note, repasse) {
   const j = INTERVALLES[f?.boite ?? 0];
   return j <= 1 ? "elle revient demain" : `elle revient dans ${j} jours`;
 }
+// 18 déc. : une carte note son mot, pas toute la phrase (oreille.js, jugerFautes). Le titre dit pourquoi, puis les mots à revoir.
+const TITRES_PHRASE = { mot: "Pas encore : le mot de la carte", forme: "Bon mot, mais mal écrit", ailleurs: "Le mot de la carte est juste" };
+const aRevoir = r => r.note === 2 && r.aRevoir?.length ? `<p>À revoir : <b lang="es">${r.aRevoir.map(esc).join(", ")}</b></p>` : "";
+// Ce que j'ai écrit est-il un autre vrai mot de l'appli (hombre pour hambre) ? Alors ce n'est pas une faute de frappe.
+const motConnu = ctx => w => formesVraies(ctx).has(w);
+let vraies = null; // { index, formes } : recalculé seulement quand l'index change
+function formesVraies(ctx) {
+  const index = indexDe(ctx);
+  if (vraies?.index !== index) vraies = { index, formes: new Set([...index.keys()].flatMap(k => decouperMots(k, true))) };
+  return vraies.formes;
+}
 const NOTES = { 1: "Non", 2: "Avec peine", 3: "Oui" };
 const ligneNote = (it, cle) => `<p class="suite-note">${it.repasse ? "On la revoit" : `Noté <b>${NOTES[s.resultat.note]}</b>`} · ${quandTexte(cle, s.resultat.note, it.repasse)}</p>`;
 
@@ -634,8 +647,8 @@ function vueMotEcrit(it, enTete) {
   }
   const r = s.resultat;
   const ok = r.niveau === "juste" || r.niveau === "accents";
-  const titre = { juste: s.indice ? "Juste, avec un indice" : "Juste", accents: s.indice ? "Juste, avec un indice" : "Juste, aux accents près", article: "Presque : l'article", faux: "Pas encore", passe: "La réponse" }[r.niveau];
-  const classe = ok ? "ok" : r.niveau === "article" ? "mi" : r.niveau === "passe" ? "ko passe" : "ko";
+  const titre = { juste: s.indice ? "Juste, avec un indice" : "Juste", accents: s.indice ? "Juste, avec un indice" : "Juste, aux accents près", article: "Presque : l'article", frappe: "Presque : une faute de frappe", presque: "Presque : un mot", faux: "Pas encore", passe: "La réponse" }[r.niveau];
+  const classe = ok ? "ok" : r.note === 2 ? "mi" : r.niveau === "passe" ? "ko passe" : "ko";
   const surligne = morceaux => morceaux.map(x => x.juste ? esc(x.brut) : `<mark class="faux">${esc(x.brut)}</mark>`).join(" ");
   const tape = !s.saisie || ok ? "" : `<p class="tape">${r.tape ? surligne(r.tape) : esc(s.saisie)}</p>`;
   const bonne = r.niveau === "article" ? esc(r.attendu).replace(/^(\S+)/, `<mark class="bon">$1</mark>`) : esc(m.es);
@@ -698,7 +711,7 @@ function vueOreille(it, enTete) {
   const r = s.resultat;
   const ok = r.niveau === "juste" || r.niveau === "accents";
   const titre = { juste: s.indice ? "Juste, avec un indice" : "Juste", accents: s.indice ? "Juste, avec un indice" : "Juste",
-    petit: "Presque : un petit mot", presque: "Presque : un mot", mot: "Pas encore : le mot de la carte", faux: "Pas encore", passe: "La phrase" }[r.niveau];
+    petit: "Presque : un petit mot", presque: "Presque : un mot", faux: "Pas encore", passe: "La phrase", ...TITRES_PHRASE }[r.niveau];
   const classe = ok ? "ok" : r.note === 2 ? "mi" : r.niveau === "passe" ? "ko passe" : "ko";
   const surligne = morceaux => morceaux.map(x => x.juste ? esc(x.brut) : `<mark class="faux">${esc(x.brut)}</mark>`).join(" ");
   const tape = s.saisie ? `<p class="ligne-o">Tu as écrit</p><p class="tape">${r.tape ? surligne(r.tape) : esc(s.saisie)}</p>` : "";
@@ -710,6 +723,7 @@ function vueOreille(it, enTete) {
     <div class="verdict ${classe}" role="status">
       <b>${titre}</b>
       <div class="bonne">${ecouter(it.phrase)}<p lang="es">${phraseTouchable(ctxVue, it.phrase, { marques: r.reponse ? marquesDe(it.phrase, r.reponse, "bon") : [] })}</p></div>
+      ${r.petits?.length ? "" : aRevoir(r)}
     </div>
     ${rappels ? `<p class="rappel-o">${rappels}</p>` : ""}
     ${blocTonAstuce(it.mot, ok)}
@@ -1008,8 +1022,8 @@ function noterCarteErreur(ctx, it, resultat, extra = {}) {
   s.resultats.push({ it, ok: resultat !== "rate", aide: resultat === "aide", peine: !!s.resultat?.peine, fiche, ...extra });
 }
 
-// Les cartes 3, 4, 5 de « Tes mots à revoir » (chantier 15) : juste du premier coup = Oui ; avec un indice ou à un mot près = Avec peine ;
-// faux ou « Je ne sais pas » = Non. Même mémoire que les cartes à dire.
+// Les cartes 3, 4, 5 de « Tes mots à revoir » (chantier 15) : juste du premier coup = Oui ; avec un indice, ou des fautes ailleurs que sur
+// le mot de la carte = Avec peine ; le mot de la carte faux, ou « Je ne sais pas » = Non (oreille.js). Même mémoire que les cartes à dire.
 // Un 2e passage (Q79) ne note rien : il compte seulement dans « Revues à la fin ».
 function noterCarteEcrite(ctx, it, n) {
   if (!apresNote(s.items, s.i, n)) { s.notes.repasse.push(n); return; }
@@ -1084,7 +1098,8 @@ export async function actionPratique(ctx, action, el) {
       s.saisie = document.getElementById("reponse")?.value.trim() || "";
       if (!s.saisie) return false;
       if (it.ecrite || it.type === "oreille") {
-        s.resultat = it.ecrite ? jugerMot(s.saisie, it.mot.es, { indice: !!s.indice }) : jugerOreille(s.saisie, it.phrase, it.motCarte, { indice: !!s.indice });
+        s.resultat = it.ecrite ? jugerMot(s.saisie, it.mot.es, { indice: !!s.indice, moi: !!it.mot.moi, connu: motConnu(ctx) })
+          : jugerOreille(s.saisie, it.phrase, it.motCarte, { indice: !!s.indice, m: it.mot, connu: motConnu(ctx) });
         if (it.ecrite) noterCarte1(ctx, it, s.resultat.note);
         else { if (s.indice) s.notes.aide.carte++; noterCarteEcrite(ctx, it, s.resultat.note); }
         arreterLecture();
@@ -1108,9 +1123,9 @@ export async function actionPratique(ctx, action, el) {
         vibrer(ok ? 12 : [8, 60, 8]); son(ok ? "juste" : "rate");
         return true;
       }
-      s.resultat = corriger(s.saisie, it.es);
+      s.resultat = it.cle ? jugerPhrase(s.saisie, it.es, it.mot, { indice: !!s.indice, connu: motConnu(ctx) }) : corriger(s.saisie, it.es);
       const ok = s.resultat.niveau === "juste" || s.resultat.niveau === "accents";
-      if (it.cle) noterCarteEcrite(ctx, it, ok ? (s.indice ? 2 : 3) : s.resultat.niveau === "presque" ? 2 : 1);
+      if (it.cle) noterCarteEcrite(ctx, it, s.resultat.note);
       s.notes.ecrire.push(ok);
       s.resultats.push({ it, ok, saisie: s.saisie });
       if (s.indice) s.notes.aide.ecrire++;
@@ -1151,7 +1166,7 @@ export async function actionPratique(ctx, action, el) {
         s.notes.ecrire.push(false); s.resultats.push({ it, ok: false, lignes }); s.phase = "reponse";
         return true;
       }
-      s.saisie = ""; s.resultat = { niveau: "passe", attendu: it.es[0] };
+      s.saisie = ""; s.resultat = { niveau: "passe", note: 1, attendu: it.es[0] };
       if (it.cle) noterCarteEcrite(ctx, it, 1);
       s.notes.ecrire.push(false); s.resultats.push({ it, ok: false, saisie: "" }); s.phase = "reponse";
       return true;

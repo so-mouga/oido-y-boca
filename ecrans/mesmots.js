@@ -4,12 +4,12 @@
 // - #/mes-mots/modifier/ID : corriger ou supprimer un mot (depuis une carte, une liste ou le Dico) ;
 // Un mot ajouté va dans « Tes mots à revoir » dès le lendemain, toujours appris : si je n'en veux plus, je le supprime.
 
-import { esc, ICONES, barreOnglets, dateCourte } from "../ui.js?v=118";
-import { mesMots, monMot, ajouterMonMot, modifierMonMot, supprimerMonMot, apprendreEnAvance, difficile, garderAstuce, etatRevision } from "../progression.js?v=118";
-import { memeMot, motVu } from "../dico.js?v=118";
-import { lecon as trouverLecon } from "../position.js?v=118";
-import { vibrer } from "../retours.js?v=118";
-import { cleDe } from "../motsencours.js?v=118";
+import { esc, ICONES, barreOnglets, dateCourte } from "../ui.js?v=119";
+import { mesMots, monMot, ajouterMonMot, modifierMonMot, supprimerMonMot, apprendreEnAvance, difficile, garderAstuce, etatRevision } from "../progression.js?v=119";
+import { memeMot, motVu } from "../dico.js?v=119";
+import { lecon as trouverLecon } from "../position.js?v=119";
+import { vibrer } from "../retours.js?v=119";
+import { cleDe } from "../motsencours.js?v=119";
 
 const svg = corps => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${corps}</svg>`;
 const CRAYON = svg('<path d="M4 20h4L19 9l-4-4L4 16z"/>');

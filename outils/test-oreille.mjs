@@ -66,7 +66,32 @@ egal(o5("Tengo una reunión en las diez"), ["presque", 2], "carte 5 : un petit m
 egal(o5("Tengo una reunión a la diez"), ["presque", 2], "carte 5 : une seule autre erreur = Avec peine");
 egal(o5("Tengo una region a las diez"), ["mot", 1], "carte 5 : le mot de la carte raté = Non");
 egal(o5("Tengo una a las diez"), ["mot", 1], "carte 5 : le mot de la carte oublié = Non");
-egal(o5("Tengo reunion las diez"), ["faux", 1], "carte 5 : 2 erreurs = Non");
+egal(o5("Tengo reunion las diez"), ["ailleurs", 2], "carte 5 : 2 fautes, mais le mot de la carte est juste = Avec peine (18 déc.)");
+egal(o5("reunion"), ["faux", 1], "carte 5 : le mot seul, plus de la moitié fausse = Non");
+egal(o5("Tengo una reunoin a las diez"), ["forme", 2], "carte 5 : faute de frappe sur le mot de la carte = Avec peine");
+// ——— 18 déc. : fautes de frappe, et les cartes 3 et 4 (jugerPhrase) ———
+for (const [a, b, v] of [["resturante", "restaurante", true], ["restuarante", "restaurante", true], ["restaurente", "restaurante", true], ["rstrante", "restaurante", false], ["peso", "beso", false], ["restaurante", "restaurante", false]])
+  ok(O.frappe(a, b) === v, `frappe : ${a} / ${b}`);
+ok(!O.frappe("hombre", "hambre", w => w === "hombre"), "frappe : un autre vrai mot n'est pas une faute de frappe");
+egal(m1("el resturante", "el restaurante"), ["frappe", 2], "carte 1 : faute de frappe = Avec peine");
+egal(m1("cansada", "cansado"), ["faux", 1], "carte 1 : la dernière lettre (le genre) = Non");
+egal(m1("el restaurente", "la restaurante"), ["faux", 1], "carte 1 : mauvais article et faute de frappe = Non");
+const moi = "Habláis con vuestras hermanas una vez al mes.";
+egal(m1("Habláis con vos hermanas una vez al mes", moi, { moi: true }), ["presque", 2], "ma phrase : une faute = Avec peine");
+egal(m1("Habláis con vos hermanas una vez a mes", moi, { moi: true }), ["faux", 1], "ma phrase : deux fautes = Non");
+egal(m1("Habláis con vos hermanas una vez al mes", moi), ["faux", 1], "une carte du livre ne change pas");
+const ph = (tape, es, m, o) => { const r = O.jugerPhrase(tape, [es], m, o); return [r.niveau, r.note]; };
+const antes = { es: "antes", categorie: "autre" }, volver = { es: "volver", categorie: "verbe" };
+const A = "Antes de vestirnos, Blanca y yo desayunamos en casa.", V = "Después de trabajar vuelvo a casa.";
+egal(ph("antes de vestirnos blanca y yo desayunamos en casa", A, antes), ["juste", 3], "phrase : juste");
+egal(ph("antes de vestirnos blanca y yo desayunamos en casa", A, antes, { indice: true }), ["juste", 2], "phrase : juste avec un indice");
+egal(ph("Antes de vestiramos, Blanca y yo desayunemos en casa", A, antes), ["ailleurs", 2], "phrase : mot juste, 2 fautes ailleurs = Avec peine");
+egal(O.jugerPhrase("Antes de vestiramos, Blanca y yo desayunemos en casa", [A], antes).aRevoir, ["vestirnos", "desayunamos"], "phrase : les mots à revoir");
+egal(ph("Después de vestirnos, Blanca y yo desayunamos en casa", A, antes), ["mot", 1], "phrase : mot de la carte faux = Non");
+egal(ph("antes", A, antes), ["faux", 1], "phrase : le mot seul = Non");
+egal(ph("Después de trabajar vuelve a casa", V, volver), ["forme", 2], "phrase : une autre forme du verbe = Avec peine");
+egal(ph("Después de trabajar voy a casa", V, volver), ["mot", 1], "phrase : un autre verbe = Non");
+egal(ph("Antes de vestirnos", "Nada que ver con esto.", antes), ["faux", 1], "phrase : mot introuvable, plusieurs fautes = Non");
 egal(o5("Tengo una reunión a las diez", P5, "reunión", { indice: true }), ["juste", 2], "carte 5 : avec un indice, Avec peine au mieux");
 egal(o5("Me llamo Kevin y mi pareja se llama Blanca", "Me llamo Kevin y mi pareja se llama Blanca.", "llamo"), ["juste", 3], "carte 5 : verbe conjugué");
 egal(o5("Me llamo Kevin y mi pareja llama Blanca", "Me llamo Kevin y mi pareja se llama Blanca.", "llamo"), ["petit", 2], "carte 5 : « se » oublié");

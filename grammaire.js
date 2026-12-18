@@ -13,8 +13,8 @@
 //   dans le carnet) tant qu'aucune série à 80 % ou plus n'a été faite depuis. Le prof peut faire descendre, jamais monter ;
 // - le tirage : les phrases ratées d'abord, puis celles vues il y a le plus longtemps.
 
-import { conjuguer, explicationConjugaison, PERSONNES } from "./controles.js?v=118";
-import { enLettres, MOIS } from "./nombres.js?v=118";
+import { conjuguer, explicationConjugaison, PERSONNES } from "./controles.js?v=119";
+import { enLettres, MOIS } from "./nombres.js?v=119";
 
 export const SEUIL = 0.8;
 export const ECART_ACQUISE = 3;   // jours entre deux séries réussies pour « Acquise »

@@ -1,12 +1,12 @@
 // « Le livre » : les 4 parties, les unités, les leçons. Le prof débloque en écrivant dans « Suivi » ;
 // ici on n'ouvre que les leçons faites. Une unité à la fois est dépliée (#/livre/U3).
 
-import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=118";
-import { PARTIES } from "../livre.js?v=118";
-import { etatLecon, uniteCourante, LECONS } from "../position.js?v=118";
-import { controlePret } from "./controle.js?v=118";
-import { carteLectures } from "./lectures.js?v=118";
-import { ligneLivre } from "./grammaire.js?v=118";
+import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=119";
+import { PARTIES } from "../livre.js?v=119";
+import { etatLecon, uniteCourante, LECONS } from "../position.js?v=119";
+import { controlePret } from "./controle.js?v=119";
+import { carteLectures } from "./lectures.js?v=119";
+import { ligneLivre } from "./grammaire.js?v=119";
 
 // Une leçon faite montre l'état de sa grammaire (chantier 34) : la pastille et « il y a N j ».
 function ligneLecon(ctx, l, pos) {
