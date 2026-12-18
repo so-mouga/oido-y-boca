@@ -7,31 +7,32 @@
 // Sert aussi à la partie écrite d'un contrôle blanc (#/controle/U1/ecrit) : sans indice,
 // avec l'explication de la règle après chaque réponse, et un bilan par thème à la fin.
 
-import { esc, md, id, ICONES } from "../ui.js?v=113";
-import { lecon as trouver } from "../position.js?v=113";
-import { EXERCICES } from "../exercices.js?v=113";
-import { corriger } from "../corriger.js?v=113";
-import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon, difficile, garderAstuce } from "../progression.js?v=113";
-import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=113";
-import { jugerMot, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=113";
-import { dire } from "../voix.js?v=113";
-import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=113";
-import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=113";
+import { esc, md, id, ICONES } from "../ui.js?v=114";
+import { lecon as trouver } from "../position.js?v=114";
+import { EXERCICES } from "../exercices.js?v=114";
+import { corriger } from "../corriger.js?v=114";
+import { noterMot, cocher, cases, noterControle, monMot, apprisEnAvance, fichesErreurs, noterErreur, fichesCartes, prendreCarte, compterNon, difficile, garderAstuce } from "../progression.js?v=114";
+import { cartesARevoir, cleCarte, nbCartes, departDe, phrasesDe, apresNote, compteSerie, ORE, INTERVALLES } from "../cartes.js?v=114";
+import { jugerMot, jugerOreille, reponsesMot, aideOreille } from "../oreille.js?v=114";
+import { dire } from "../voix.js?v=114";
+import { boutonSaisPas, armerSaisPas, apresErreur, arreterCompte, blocDeuxFois, zoneCompte } from "../apres-erreur.js?v=114";
+import { reconnaissancePossible, ecouter as ecouterMicro, ecouteEnCours, arreterEcoute, compris } from "../micro.js?v=114";
 // Le micro « On me comprend ? » répond plus tard : l'écran se redessine par cet événement (écouté dans app.js).
 const redessiner = () => window.dispatchEvent(new Event("oyb-redessiner"));
-import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=113";
-import { RESERVE } from "../erreurs-phrases.js?v=113";
-import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=113";
-import { BONUS } from "../bonus.js?v=113";
-import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=113";
-import { lancerLecture, arreterLecture } from "../lecture.js?v=113";
-import { entrerSiBloque, cleDe } from "../motsencours.js?v=113";
-import { phraseTouchable, marquesDe } from "../toucher.js?v=113";
-import { vibrer, son } from "../retours.js?v=113";
+import { carnetActuel, cartesDuJour, juger, jugerCases, decouper, nouvelleFiche, quandRevient, SUJETS, phraseATraduire, jugerTraduction } from "../carnet.js?v=114";
+import { RESERVE } from "../erreurs-phrases.js?v=114";
+import { CONTROLES, tirerEcrit, phraseJuste, explicationConjugaison, conjuguer, sixFormes, PERSONNES, formesSurlignees, regleVerbe, reglesVerbe, TEMPS } from "../controles.js?v=114";
+import { BONUS } from "../bonus.js?v=114";
+import { RESERVES } from "../grammaire-reserves.js?v=114";
+import { verbeDe, motsAMoi, origineMonMot, reglesDuMot, lignesConcernees } from "../dico.js?v=114";
+import { lancerLecture, arreterLecture } from "../lecture.js?v=114";
+import { entrerSiBloque, cleDe } from "../motsencours.js?v=114";
+import { phraseTouchable, marquesDe } from "../toucher.js?v=114";
+import { vibrer, son } from "../retours.js?v=114";
 import {
   enregistrementPossible, demarrerEnregistrement, arreterEnregistrement,
   effacerEnregistrement, aUnEnregistrement,
-} from "../enregistrement.js?v=113";
+} from "../enregistrement.js?v=114";
 
 const mouvementReduit = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -793,18 +794,15 @@ function vueFinBonus() {
     ${s.retour === "#/" ? versAujourdhui("secondaire") : `<a class="secondaire" href="${s.retour}" data-remplace>Revenir à la leçon</a>`}`;
 }
 
-// Le bloc « Encore 6 » sous le bilan d'une leçon qui a une réserve de bonus.
+// Sous le bilan d'une leçon qui a une réserve de grammaire (chantier 34) : « Pratiquer la grammaire », facultatif.
+// (L'ancien « Encore 6 pour t'entraîner » ; #/bonus/… mène maintenant à #/grammaire/…, voir app.js.)
 function blocBonus() {
-  const b = BONUS[s.lecon];
-  if (!b) return "";
-  const ex = b.phrases[0];
-  const exemple = ex.v && !ex.fr.includes("(") ? `${ex.fr} (${ex.v})` : ex.fr;
-  const jour = s.retour === "#/";
+  const r = RESERVES[s.lecon];
+  if (!r) return "";
   return `<div class="bonus">
-      <b>Encore 6 pour t'entraîner ?</b>
-      <p>${esc(b.desc)} ${jour ? "Facultatif : ta leçon est déjà faite." : "Facultatif."}</p>
-      <p class="ex">Ex. : <span lang="es">${esc(exemple)}</span></p>
-      <a class="secondaire" href="#/bonus/${s.lecon}/${jour ? "jour" : "lecon"}" data-remplace>Je m'entraîne · 6 phrases</a>
+      <b>Pratiquer la grammaire ?</b>
+      <p>${esc(r.desc)} : 6 phrases + 2 à l'écoute, 1-2 min. Facultatif.</p>
+      <a class="secondaire" href="#/grammaire/${s.lecon}" data-remplace>Pratiquer</a>
     </div>`;
 }
 

@@ -1,31 +1,32 @@
 // Oído y Boca : le livre dans ta poche.
 // Charge le tableau, calcule la position dans le livre, puis affiche l'écran demandé par l'adresse (#/…).
 
-import { chargerTableau } from "./donnees.js?v=113";
-import { calculerPosition, LECONS, isoDuJour } from "./position.js?v=113";
-import { cocher, cases, monterEcoute, modeApercu, exporter, lireSauvegarde, restaurer, prendreCarte } from "./progression.js?v=113";
-import { ECOUTES } from "./ecoute.js?v=113";
-import { preparerVoix } from "./voix.js?v=113";
-import { basculerLecture, arreterLecture } from "./lecture.js?v=113";
-import { vibrer } from "./retours.js?v=113";
-import { esc, dateCourte, barreOnglets } from "./ui.js?v=113";
-import { suivreClavier, marquerDebords } from "./clavier.js?v=113";
-import { actionToucher, envoiToucher, suivreBulle, fermerBulle } from "./ecrans/bulle.js?v=113";
-import { ecranAujourdhui } from "./ecrans/aujourdhui.js?v=113";
-import { ecranLivre } from "./ecrans/livre.js?v=113";
-import { ecranLecon } from "./ecrans/lecon.js?v=113";
-import { ecranSoir, ecranBlanca, ecranGuia, actionOtra, actionBlanca, envoiApunte, brouillonNota, guardarNota, leconDuSoir } from "./ecrans/soir.js?v=113";
-import { ecranPratique, ecranBonus, ecranErreurs, actionPratique, microAppui, microRelache } from "./ecrans/pratique.js?v=113";
-import { ecranControle, actionControle } from "./ecrans/controle.js?v=113";
-import { ecranDico, majRecherche, majRecherchePage, actionDico } from "./ecrans/dico.js?v=113";
-import { ecranVerbes, actionVerbes, verifierVerbe } from "./ecrans/verbes.js?v=113";
-import { verifierSeis } from "./ecrans/seis.js?v=113";
-import { ecranMots, actionMots, verifierMot } from "./ecrans/motsencours.js?v=113";
-import { ecranMesMots, envoiMesMots, actionMesMots } from "./ecrans/mesmots.js?v=113";
-import { ecranLectures } from "./ecrans/lectures.js?v=113";
-import { ecranNovela } from "./ecrans/novela.js?v=113";
-import { ecranJeux } from "./ecrans/jeux.js?v=113";
-import { envoyerGoogle, envoyerSoirs, surveillerGoogle, actionGoogle, rafraichirCarnet, brancherAstuces } from "./sauvegarde-google.js?v=113";
+import { chargerTableau } from "./donnees.js?v=114";
+import { calculerPosition, LECONS, isoDuJour } from "./position.js?v=114";
+import { cocher, cases, monterEcoute, modeApercu, exporter, lireSauvegarde, restaurer, prendreCarte } from "./progression.js?v=114";
+import { ECOUTES } from "./ecoute.js?v=114";
+import { preparerVoix } from "./voix.js?v=114";
+import { basculerLecture, arreterLecture } from "./lecture.js?v=114";
+import { vibrer } from "./retours.js?v=114";
+import { esc, dateCourte, barreOnglets } from "./ui.js?v=114";
+import { suivreClavier, marquerDebords } from "./clavier.js?v=114";
+import { actionToucher, envoiToucher, suivreBulle, fermerBulle } from "./ecrans/bulle.js?v=114";
+import { ecranAujourdhui } from "./ecrans/aujourdhui.js?v=114";
+import { ecranLivre } from "./ecrans/livre.js?v=114";
+import { ecranLecon } from "./ecrans/lecon.js?v=114";
+import { ecranSoir, ecranBlanca, ecranGuia, actionOtra, actionBlanca, envoiApunte, brouillonNota, guardarNota, leconDuSoir } from "./ecrans/soir.js?v=114";
+import { ecranPratique, ecranErreurs, actionPratique, microAppui, microRelache } from "./ecrans/pratique.js?v=114";
+import { ecranControle, actionControle } from "./ecrans/controle.js?v=114";
+import { ecranDico, majRecherche, majRecherchePage, actionDico } from "./ecrans/dico.js?v=114";
+import { ecranVerbes, actionVerbes, verifierVerbe } from "./ecrans/verbes.js?v=114";
+import { verifierSeis } from "./ecrans/seis.js?v=114";
+import { ecranGrammaire, verifierGrammaire, actionGrammaire } from "./ecrans/grammaire.js?v=114";
+import { ecranMots, actionMots, verifierMot } from "./ecrans/motsencours.js?v=114";
+import { ecranMesMots, envoiMesMots, actionMesMots } from "./ecrans/mesmots.js?v=114";
+import { ecranLectures } from "./ecrans/lectures.js?v=114";
+import { ecranNovela } from "./ecrans/novela.js?v=114";
+import { ecranJeux } from "./ecrans/jeux.js?v=114";
+import { envoyerGoogle, envoyerSoirs, surveillerGoogle, actionGoogle, rafraichirCarnet, brancherAstuces } from "./sauvegarde-google.js?v=114";
 
 const app = document.getElementById("app");
 let ctx = null;
@@ -65,7 +66,9 @@ const ECRANS = {
   pratique: ecranPratique,
   revision: ctx => ecranPratique(ctx, null),
   erreurs: ecranErreurs,
-  bonus: ecranBonus,
+  // L'ancien bonus « S'entraîner · 6 phrases » est devenu « Pratiquer la grammaire » (chantier 34) : les vieux liens y mènent.
+  bonus: (ctx, id) => { location.replace(`#/grammaire/${id}`); return { onglet: null, html: "" }; },
+  grammaire: ecranGrammaire,
   controle: ecranControle,
   dico: ecranDico,
   verbes: ecranVerbes,
@@ -145,6 +148,11 @@ app.addEventListener("submit", async e => {
     if (verifierVerbe()) afficher();
     return;
   }
+  if (e.target.matches("[data-g-form]")) {
+    e.preventDefault();
+    if (verifierGrammaire(ctx)) afficher();
+    return;
+  }
   if (e.target.matches("[data-s-form]")) {
     e.preventDefault();
     if (verifierSeis()) afficher();
@@ -210,6 +218,12 @@ app.addEventListener("click", async e => {
     afficher();
     window.scrollTo(0, y);
     app.querySelector(`[data-carte="${CSS.escape(prendre.dataset.prendre)}"]`)?.focus({ preventScroll: true });
+    return;
+  }
+  // Pratiquer la grammaire : « Quitter », « Pas de son maintenant », « Encore ».
+  const gram = actionGrammaire(ctx, e);
+  if (gram !== null) {
+    if (gram) afficher();
     return;
   }
   const action = e.target.closest("[data-p]");

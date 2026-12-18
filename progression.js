@@ -6,7 +6,7 @@
 const CLE = "oyb.v2";
 export const INTERVALLES = [0, 1, 3, 7, 14, 30, 60]; // jours avant de revoir une carte, selon sa boîte
 
-const VIDE = () => ({ mots: {}, jours: {}, ecoute: 0, controles: {}, presentations: {}, mesMots: [], avance: {}, verbes: { cours: {}, justes: {} }, lectures: {}, novela: {}, jeux: {}, erreurs: {}, difficiles: {} });
+const VIDE = () => ({ mots: {}, jours: {}, ecoute: 0, controles: {}, presentations: {}, mesMots: [], avance: {}, verbes: { cours: {}, justes: {} }, lectures: {}, novela: {}, jeux: {}, erreurs: {}, difficiles: {}, grammaire: {} });
 let etat = lire();
 
 function lire() {
@@ -313,6 +313,30 @@ export function remplacerErreurs(fiches) {
   sauver();
 }
 
+// « Pratiquer la grammaire » (chantier 34) : par leçon, { series: [{ le, ok, sur, ecoute: [ok, sur] }], phrases: { clé: { le, rate } },
+// formes: { forme: { le, rate } } }. L'état (⚪ 🟡 🔵 🟢) se calcule à partir des séries (grammaire.js).
+// « _alertes » : { clé d'une alerte du carnet (« U3-L3|e:… ») : le jour où l'appli l'a vue pour la première fois }, pour savoir
+// si une série réussie a été faite depuis (le carnet ne date pas ses lignes).
+const grammaire = () => etat.grammaire || (etat.grammaire = {});
+export const fichesGrammaire = idLecon => grammaire()[idLecon] || { series: [], phrases: {}, formes: {} };
+export const toutesGrammaire = () => grammaire();
+// resultat : { le, ok, sur, ecoute: [ok, sur] | null, phrases: { clé: true si juste }, formes: { forme: true si juste } }.
+export function noterGrammaire(idLecon, resultat) {
+  const f = fichesGrammaire(idLecon);
+  const phrases = { ...f.phrases }, formes = { ...f.formes };
+  for (const [cle, ok] of Object.entries(resultat.phrases || {})) phrases[cle] = { le: resultat.le, rate: !ok };
+  for (const [nom, ok] of Object.entries(resultat.formes || {})) formes[nom] = { le: resultat.le, rate: !ok };
+  const serie = { le: resultat.le, ok: resultat.ok, sur: resultat.sur, ...(resultat.ecoute && { ecoute: resultat.ecoute }) };
+  etat.grammaire = { ...grammaire(), [idLecon]: { series: [...(f.series || []), serie].slice(-30), phrases, formes } };
+  sauver();
+}
+export function dateAlerte(cle, aujourdhui) {
+  const a = grammaire()._alertes || {};
+  if (a[cle]) return a[cle];
+  if (!apercu) { etat.grammaire = { ...grammaire(), _alertes: { ...a, [cle]: aujourdhui } }; sauver(); }
+  return aujourdhui;
+}
+
 // Sauvegarde dans un fichier, à la demande. Le fichier porte sa date pour qu'on la montre avant de restaurer.
 const CLE_SAUVEGARDE = "oyb.sauvegarde"; // la date de la dernière sauvegarde, pour le rappeler à l'écran
 export function exporter(aujourdhui) {
@@ -349,6 +373,7 @@ export function lireSauvegarde(texte) {
     ...(objet(d.jeux) && { jeux: d.jeux }),
     ...(objet(d.erreurs) && { erreurs: d.erreurs }),
     ...(objet(d.difficiles) && { difficiles: d.difficiles }),
+    ...(objet(d.grammaire) && { grammaire: d.grammaire }),
     // « derniere » (la date de la dernière séance de chaque mot) était perdue à la restauration (Q26-22).
     ...(objet(d.verbes) && { verbes: { cours: objet(d.verbes.cours) ? d.verbes.cours : {}, justes: objet(d.verbes.justes) ? d.verbes.justes : {},
       ...(objet(d.verbes.derniere) && { derniere: d.verbes.derniere }) } }) } };

@@ -9,14 +9,14 @@
 // - Les 4 parties : leur titre ne se montre qu'une fois la partie commencée.
 // Les chapitres sont dans novela.js, fabriqué par roman/vers-appli.mjs.
 
-import { esc, ICONES, barreOnglets } from "../ui.js?v=113";
-import { CHAPITRES, PARTIES, TITRE, TOTAL, NOMS, FEMMES } from "../novela.js?v=113";
-import { phrases, morceaux } from "../lectures.js?v=113";
-import { etatNovela, noterNovela } from "../progression.js?v=113";
-import { phraseTouchable } from "../toucher.js?v=113";
-import { taire } from "../voix.js?v=113";
-import { vibrer } from "../retours.js?v=113";
-import { lecteur } from "./lectures.js?v=113";
+import { esc, ICONES, barreOnglets } from "../ui.js?v=114";
+import { CHAPITRES, PARTIES, TITRE, TOTAL, NOMS, FEMMES } from "../novela.js?v=114";
+import { phrases, morceaux } from "../lectures.js?v=114";
+import { etatNovela, noterNovela } from "../progression.js?v=114";
+import { phraseTouchable } from "../toucher.js?v=114";
+import { taire } from "../voix.js?v=114";
+import { vibrer } from "../retours.js?v=114";
+import { lecteur } from "./lectures.js?v=114";
 
 const svg = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ICONE_LIVRE = svg('<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>');

@@ -1,17 +1,20 @@
 // « Le livre » : les 4 parties, les unités, les leçons. Le prof débloque en écrivant dans « Suivi » ;
 // ici on n'ouvre que les leçons faites. Une unité à la fois est dépliée (#/livre/U3).
 
-import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=113";
-import { PARTIES } from "../livre.js?v=113";
-import { etatLecon, uniteCourante, LECONS } from "../position.js?v=113";
-import { controlePret } from "./controle.js?v=113";
-import { carteLectures } from "./lectures.js?v=113";
+import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=114";
+import { PARTIES } from "../livre.js?v=114";
+import { etatLecon, uniteCourante, LECONS } from "../position.js?v=114";
+import { controlePret } from "./controle.js?v=114";
+import { carteLectures } from "./lectures.js?v=114";
+import { ligneLivre } from "./grammaire.js?v=114";
 
-function ligneLecon(l, pos) {
+// Une leçon faite montre l'état de sa grammaire (chantier 34) : la pastille et « il y a N j ».
+function ligneLecon(ctx, l, pos) {
   const etat = etatLecon(l.id, pos);
   const nom = `<span class="nom">${id(l.id.replace(/^U\d+-/, ""))} · ${esc(l.titre)}</span>`;
   if (etat === "faite" || etat === "ici") {
-    return `<li><a class="lecon ${etat}" href="#/lecon/${l.id}"><span class="point" aria-hidden="true"></span>${nom}${ICONES.chevron}</a></li>`;
+    const gram = ligneLivre(ctx, l.id);
+    return `<li><a class="lecon ${etat}" href="#/lecon/${l.id}"><span class="point" aria-hidden="true"></span>${gram ? `<span class="nom-et-gram">${nom}${gram}</span>` : nom}${ICONES.chevron}</a></li>`;
   }
   const tag = etat === "prochaine" ? `<em>prochaine avec le prof</em>` : "";
   return `<li><span class="lecon ${etat}"><span class="point" aria-hidden="true"></span>${nom}${tag}</span></li>`;
@@ -28,7 +31,7 @@ function ligneControle(u, pos) {
   return `<li><span class="lecon controle ${etat}">${losange}</span></li>`;
 }
 
-function unite(u, pos, ouverte, courante) {
+function unite(ctx, u, pos, ouverte, courante) {
   const faites = u.lecons.filter(l => pos.faites.has(l.id)).length;
   const finie = faites === u.lecons.length && (!u.controle || pos.controleReussi(u.id));
   const etat = finie ? "finie" : u.id === courante.id ? "now" : faites ? "" : "fog";
@@ -41,7 +44,7 @@ function unite(u, pos, ouverte, courante) {
         <span class="num">${finie ? ICONES.coche : num}</span>
         <span class="txt"><b>${titre(u.titre)}</b><span>${detail}</span></span>
       </a>
-      ${ouverte ? `<p class="objectif">${esc(u.objectif)}</p><ul class="lecons">${u.lecons.map(l => ligneLecon(l, pos)).join("")}${ligneControle(u, pos)}</ul>` : ""}
+      ${ouverte ? `<p class="objectif">${esc(u.objectif)}</p><ul class="lecons">${u.lecons.map(l => ligneLecon(ctx, l, pos)).join("")}${ligneControle(u, pos)}</ul>` : ""}
     </li>`;
 }
 
@@ -57,7 +60,7 @@ export function ecranLivre(ctx, cible) {
         ${carteLectures(ctx)}
         ${PARTIES.map(p => `<section class="partie" aria-label="Partie ${p.n}">
             <h2>Partie ${p.n} · ${titre(p.titre)}</h2>
-            <ul>${p.unites.map(u => unite({ ...u, partie: p.n }, pos, u.id === ouverte, courante)).join("")}</ul>
+            <ul>${p.unites.map(u => unite(ctx, { ...u, partie: p.n }, pos, u.id === ouverte, courante)).join("")}</ul>
           </section>`).join("")}
       </main>${barreOnglets("livre")}`,
   };

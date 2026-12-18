@@ -15,21 +15,21 @@
 // Le moteur (mots, fausses réponses, points, records, guirlande) est dans jeux.js, sans écran, et se teste avec node.
 // Pendant une partie l'écran n'est pas redessiné : on change seulement ce qui bouge. Rien ici ne touche à la révision des mots.
 
-import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=113";
-import { UNITES } from "../position.js?v=113";
-import { conjuguer, TEMPS, PERSONNES } from "../controles.js?v=113";
-import { mesVerbes, verbesCours } from "../verbes.js?v=113";
-import { motsAMoi, motsAVenir } from "../dico.js?v=113";
-import { cases, apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=113";
-import { dire, taire } from "../voix.js?v=113";
-import { chispa } from "../mascotte.js?v=113";
-import * as J from "../jeux.js?v=113";
-import { ecranDeux } from "./deux.js?v=113";
-import { ecranCaseta, recordCaseta } from "./caseta.js?v=113";
-import { ecranChiringuito, recordChiringuito } from "./chiringuito.js?v=113";
-import { ecranCharla, standCharla } from "./charla.js?v=113";
-import { ecranMision, standMision } from "./missions.js?v=113";
-import { ecranNombres, standNombres } from "./nombres.js?v=113";
+import { esc, id, titre, ICONES, barreOnglets } from "../ui.js?v=114";
+import { UNITES } from "../position.js?v=114";
+import { conjuguer, TEMPS, PERSONNES } from "../controles.js?v=114";
+import { mesVerbes, verbesCours } from "../verbes.js?v=114";
+import { motsAMoi, motsAVenir } from "../dico.js?v=114";
+import { cases, apprisEnAvance, apprendreEnAvance, etatJeux, garderJeux } from "../progression.js?v=114";
+import { dire, taire } from "../voix.js?v=114";
+import { chispa } from "../mascotte.js?v=114";
+import * as J from "../jeux.js?v=114";
+import { ecranDeux } from "./deux.js?v=114";
+import { ecranCaseta, recordCaseta } from "./caseta.js?v=114";
+import { ecranChiringuito, recordChiringuito } from "./chiringuito.js?v=114";
+import { ecranCharla, standCharla } from "./charla.js?v=114";
+import { ecranMision, standMision } from "./missions.js?v=114";
+import { ecranNombres, standNombres } from "./nombres.js?v=114";
 
 let partie = null;    // la partie en cours
 let derniere = null;  // la dernière partie finie, pour l'écran de fin et le retour dans la salle
